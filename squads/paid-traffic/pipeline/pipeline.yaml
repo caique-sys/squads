@@ -5,19 +5,19 @@ updated: "2026-03-17"
 squad: "paid-traffic"
 
 description: >
-  Pipeline de estratégia de tráfego pago: planejamento de campanha, construção de
-  audiências, briefing de criativos e otimização contínua.
+  Paid traffic strategy pipeline: campaign planning, audience building,
+  creative briefing, and continuous optimization.
 
 mode: "alta-performance"
 
 steps:
   - id: step-01
-    name: "Briefing da Campanha"
+    name: "Campaign Briefing"
     type: checkpoint
     file: steps/step-01-briefing.md
 
   - id: step-02
-    name: "Estratégia de Campanha"
+    name: "Campaign Strategy"
     type: agent
     agent: campaign-strategist
     tasks:
@@ -27,7 +27,7 @@ steps:
     depends_on: step-01
 
   - id: step-03
-    name: "Construção de Audiências"
+    name: "Audience Building"
     type: agent
     agent: audience-builder
     tasks:
@@ -37,7 +37,7 @@ steps:
     depends_on: step-02
 
   - id: step-04
-    name: "Briefing de Criativos"
+    name: "Creative Briefing"
     type: agent
     agent: creative-director
     tasks:
@@ -47,13 +47,13 @@ steps:
     depends_on: step-03
 
   - id: step-05
-    name: "Aprovação da Campanha"
+    name: "Campaign Approval"
     type: checkpoint
     file: steps/step-05-approve.md
     depends_on: step-04
 
   - id: step-06
-    name: "Otimização e Performance"
+    name: "Optimization and Performance"
     type: agent
     agent: optimizer
     tasks:
@@ -63,7 +63,7 @@ steps:
     depends_on: step-05
 
   - id: step-07
-    name: "Fechar Task no ClickUp"
+    name: "Close Task in ClickUp"
     type: agent
     agent: pm
     squad_integration: project-management
@@ -71,8 +71,8 @@ steps:
     depends_on: step-06
 
 checkpoints:
-  - step-01  # Briefing: objetivo, budget, prazo, plataforma, produto/serviço
-  - step-05  # Aprovação: estratégia, audiências e criativos antes de subir
+  - step-01  # Briefing: objective, budget, deadline, platform, product/service
+  - step-05  # Approval: strategy, audiences, and creatives before going live
 
 output:
   artifacts:

@@ -2,53 +2,53 @@
 task: "Create Slides HTML"
 order: 2
 input:
-  - carousel_draft: output/carousel-draft.md (copy final de cada slide)
-  - design_system: output/design-system.md (sistema de design definido)
+  - carousel_draft: output/carousel-draft.md (final copy for each slide)
+  - design_system: output/design-system.md (the defined design system)
   - anti_patterns: pipeline/data/anti-patterns.md
 output:
-  - slide_html_files: Arquivos HTML individuais para cada slide em output/slides/
-  - slide_preview: Preview do slide 1 verificado visualmente antes do batch
+  - slide_html_files: Individual HTML files for each slide in output/slides/
+  - slide_preview: Slide 1 preview, visually verified before the batch
 ---
 
 # Create Slides HTML
 
-Cria os arquivos HTML auto-suficientes para cada slide do carrossel, seguindo rigorosamente o design system definido. Cada slide é um arquivo HTML independente de 1080×1440px.
+Create the self-contained HTML files for each carousel slide, strictly following the defined design system. Each slide is an independent 1080×1440px HTML file.
 
 ## Process
 
-1. **Carregar o design system.** Ler output/design-system.md. Copiar o CSS token block que será incluído no `<style>` de CADA arquivo HTML.
+1. **Load the design system.** Read output/design-system.md. Copy the CSS token block that will be included in the `<style>` of EVERY HTML file.
 
-2. **Criar o template base HTML.** O template base inclui:
+2. **Create the base HTML template.** The base template includes:
    - Doctype + meta viewport
-   - Import do Google Fonts via @import no CSS
-   - CSS reset mínimo (box-sizing, margin:0, padding:0)
-   - CSS tokens do design system
-   - Container fixo 1080×1440px com overflow:hidden
+   - Google Fonts import via @import in the CSS
+   - A minimal CSS reset (box-sizing, margin:0, padding:0)
+   - The design system's CSS tokens
+   - A fixed 1080×1440px container with overflow:hidden
 
-3. **Criar slide 1 (hook) como protótipo.** Implementar o slide 1 primeiro, com máxima atenção:
-   - O dado principal (hero data) em fonte máxima, cor accent
-   - Estrutura visual que comunica impacto imediato
-   - Indicação visual de scroll (ex: arrow icon SVG ou texto "↓")
-   - VERIFICAR VISUALMENTE antes de prosseguir
+3. **Create slide 1 (hook) as a prototype.** Implement slide 1 first, with maximum attention:
+   - The main data point (hero data) in the largest font, in the accent color
+   - A visual structure that communicates immediate impact
+   - A visual scroll cue (e.g., an arrow SVG icon or "↓" text)
+   - VERIFY IT VISUALLY before proceeding
 
-4. **Verificar slide 1 renderizado.** Usar a skill image-creator para renderizar o slide 1 como imagem. Verificar:
-   - Texto legível e fora das bordas?
-   - Contraste adequado?
-   - Dado âncora em destaque visual máximo?
-   - Layout equilibrado sem overflow?
-   Se algo estiver errado, corrigir antes de criar os demais slides.
+4. **Verify the rendered slide 1.** Use the image-creator skill to render slide 1 as an image. Check:
+   - Is the text legible and clear of the edges?
+   - Is the contrast adequate?
+   - Is the anchor data point at maximum visual prominence?
+   - Is the layout balanced with no overflow?
+   If anything is wrong, fix it before creating the remaining slides.
 
-5. **Criar slides 2 a N-1 (conteúdo).** Para cada slide de conteúdo:
-   - Reusar o template base e os tokens CSS
-   - Variar o layout (não o sistema de design) para manter ritmo visual
-   - Garantir que uma ideia por slide seja o princípio guia
-   - Fonte body sempre ≥ 28px
+5. **Create slides 2 through N-1 (content).** For each content slide:
+   - Reuse the base template and the CSS tokens
+   - Vary the layout (not the design system) to keep the visual rhythm
+   - Ensure "one idea per slide" is the guiding principle
+   - Body font always ≥ 28px
 
-6. **Criar slide de reflexão com tratamento especial.** Aplicar o tratamento visual definido no design system para o slide de reflexão (background alternativo ou layout espaçado diferenciado).
+6. **Create the reflection slide with special treatment.** Apply the visual treatment defined in the design system for the reflection slide (an alternate background or a distinct, spacious layout).
 
-7. **Criar slide CTA final.** CTA com elemento visual de destaque e dois ações claras (save + engajamento).
+7. **Create the final CTA slide.** A CTA with a prominent visual element and two clear actions (save + engagement).
 
-8. **Organizar e nomear arquivos.** Salvar todos em `output/slides/`:
+8. **Organize and name the files.** Save all of them in `output/slides/`:
    - `output/slides/slide-01.html`
    - `output/slides/slide-02.html`
    - ...
@@ -58,18 +58,18 @@ Cria os arquivos HTML auto-suficientes para cada slide do carrossel, seguindo ri
 
 ```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1080">
-  <title>Slide [N] — [Título do Carrossel]</title>
+  <title>Slide [N] — [Carousel Title]</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
     
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     :root {
-      /* [CSS tokens do design system — copiar do design-system.md] */
+      /* [CSS tokens from the design system — copy from design-system.md] */
     }
     
     body {
@@ -92,12 +92,12 @@ Cria os arquivos HTML auto-suficientes para cada slide do carrossel, seguindo ri
       overflow: hidden;
     }
     
-    /* Resto dos estilos específicos do slide */
+    /* Rest of the slide-specific styles */
   </style>
 </head>
 <body>
   <div class="slide">
-    <!-- Conteúdo do slide aqui -->
+    <!-- Slide content here -->
   </div>
 </body>
 </html>
@@ -105,28 +105,28 @@ Cria os arquivos HTML auto-suficientes para cada slide do carrossel, seguindo ri
 
 ## Critical Rules for This Task
 
-1. **NUNCA** usar JavaScript de qualquer tipo
-2. **NUNCA** referenciar imagens externas que não sejam do Google Fonts CDN
-3. **NUNCA** usar CSS frameworks externos (Bootstrap, Tailwind)
-4. **NUNCA** usar fontes locais — apenas Google Fonts via @import
-5. **SEMPRE** incluir o @import do Google Fonts no `<style>` de CADA arquivo HTML separadamente
-6. **SEMPRE** usar o container body de 1080×1440px fixo — nunca responsivo
-7. **SEMPRE** garantir que overflow: hidden está no body para evitar elementos cortados
+1. **NEVER** use JavaScript of any kind
+2. **NEVER** reference external images other than the Google Fonts CDN
+3. **NEVER** use external CSS frameworks (Bootstrap, Tailwind)
+4. **NEVER** use local fonts — only Google Fonts via @import
+5. **ALWAYS** include the Google Fonts @import in the `<style>` of EACH HTML file separately
+6. **ALWAYS** use the fixed 1080×1440px body container — never responsive
+7. **ALWAYS** ensure overflow: hidden is on the body to avoid clipped elements
 
 ## Quality Criteria
 
-- [ ] Slide 1 renderizado e verificado visualmente antes dos demais
-- [ ] Todos os slides usam os mesmos CSS tokens (mesma paleta, mesma fonte)
-- [ ] Nenhum texto em nenhum slide ultrapassa os limites do container
-- [ ] Font body ≥ 28px em todos os slides
-- [ ] Slide de reflexão tem tratamento visual diferenciado conforme design system
-- [ ] Nenhum JavaScript presente em nenhum arquivo
-- [ ] Todos os arquivos são auto-suficientes (sem dependências relativas entre si)
+- [ ] Slide 1 rendered and visually verified before the others
+- [ ] All slides use the same CSS tokens (same palette, same font)
+- [ ] No text on any slide exceeds the container bounds
+- [ ] Body font ≥ 28px on every slide
+- [ ] The reflection slide has a distinct visual treatment per the design system
+- [ ] No JavaScript present in any file
+- [ ] All files are self-contained (no relative dependencies between them)
 
 ## Veto Conditions
 
-Rejeitar e corrigir se:
-1. JavaScript encontrado em qualquer arquivo HTML
-2. Qualquer CDN externo além do Google Fonts
-3. Texto ultrapassando os limites do container (overflow visível)
-4. Contraste entre texto e fundo < 4.5:1 em qualquer slide
+Reject and fix if:
+1. JavaScript found in any HTML file
+2. Any external CDN other than Google Fonts
+3. Text exceeding the container bounds (visible overflow)
+4. Text-to-background contrast < 4.5:1 on any slide

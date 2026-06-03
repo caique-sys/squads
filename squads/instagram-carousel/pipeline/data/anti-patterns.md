@@ -2,124 +2,124 @@
 **Squad:** instagram-carousel
 **Updated:** 2026-03-03
 
-Este arquivo documenta os erros mais comuns na criação de carrosséis para audiência de tech/IA.
-Cada agente deve consultar este arquivo antes de entregar seu output.
+This file documents the most common mistakes in creating carousels for a tech/AI audience.
+Every agent should consult this file before delivering its output.
 
 ---
 
 ## NEVER DO — Copy Anti-Patterns
 
-### 1. Começar o slide 1 com apresentação ou meta-comentário
-❌ "Hoje vamos falar sobre inteligência artificial..."
-❌ "Conteúdo: Como usar IA no trabalho"
-❌ "Sem Codar apresenta: 5 dicas de IA"
+### 1. Starting slide 1 with an introduction or meta-comment
+❌ "Today we're going to talk about artificial intelligence..."
+❌ "Content: How to use AI at work"
+❌ "Sem Codar presents: 5 AI tips"
 
-**Por quê é prejudicial:** O leitor está em modo de scroll rápido. A primeira fração de segundo decide se ele para ou continua. Apresentações e anúncios de intenção não param scroll — dados e hooks concretos param.
+**Why it's harmful:** The reader is in fast-scroll mode. The first fraction of a second decides whether they stop or keep going. Introductions and statements of intent don't stop the scroll — concrete data and hooks do.
 
-✅ "67% dos CEOs já tomam decisões com apoio de IA. O seu chefe também. E você?"
-
----
-
-### 2. Afirmações factuais sem dado ou fonte
-❌ "A IA está mudando tudo no mercado de trabalho."
-❌ "Todo mundo está usando ferramentas de automação agora."
-❌ "A maioria das empresas já adotou IA."
-
-**Por quê é prejudicial:** Afirmações vagas não convencem ninguém. A audiência da Sem Codar é educada e cética — copy sem evidência é descartada como marketing genérico. Cada afirmação factual precisa de número específico ou fonte identificável.
-
-✅ "85% dos executivos afirmam que IA já é critério de promoção. (LinkedIn, 2024)"
+✅ "67% of CEOs already make decisions with AI support. Your boss too. And you?"
 
 ---
 
-### 3. Copy vazia que fala muito e diz pouco
-❌ "A inteligência artificial está transformando a forma como trabalhamos de maneiras que nunca vimos antes, criando novas oportunidades e desafios que precisamos entender para prosperar neste novo mundo digital."
+### 2. Factual claims without data or a source
+❌ "AI is changing everything in the job market."
+❌ "Everyone is using automation tools now."
+❌ "Most companies have already adopted AI."
 
-**Por quê é prejudicial:** Esse tipo de copy pode ser escrita por qualquer marca sobre qualquer tema — ela não diz nada específico. Cada frase deve carregar uma informação ou insight real. Se uma frase pode ser aplicada a qualquer contexto sem modificação, ela não pertence aqui.
+**Why it's harmful:** Vague claims convince no one. The Sem Codar audience is educated and skeptical — copy without evidence is dismissed as generic marketing. Every factual claim needs a specific number or an identifiable source.
 
-✅ "Em 2024, profissionais que usam IA completaram 40% mais tarefas por semana. (MIT Study, 2024)"
-
----
-
-### 4. Carrossel sem reflexão — só informação
-❌ Slide 1 dado → Slide 2 dado → Slide 3 dado → CTA
-
-**Por quê é prejudicial:** Dados sem impacto emocional são esquecidos em minutos. A memória é emocional — a reflexão que "toca na alma" é o que faz o leitor salvar, compartilhar e lembrar. Todo carrossel precisa de um momento de pausa reflexiva antes do CTA.
-
-✅ Inclua sempre um slide de "O que isso significa pra você na prática" antes do CTA.
+✅ "85% of executives say AI is already a promotion criterion. (LinkedIn, 2024)"
 
 ---
 
-### 5. CTA genérico desconectado do conteúdo
-❌ "Nos siga para mais conteúdo!"
-❌ "Acesse o link na bio pra saber mais."
-❌ "Salve este post." (sem contexto)
+### 3. Empty copy that says a lot and means little
+❌ "Artificial intelligence is transforming the way we work in ways we've never seen before, creating new opportunities and challenges that we need to understand in order to thrive in this new digital world."
 
-**Por quê é prejudicial:** CTAs genéricos revelam que o criador não pensou no próximo passo do leitor. Um bom CTA conecta o conteúdo do carrossel a uma ação específica e relevante para aquele leitor naquele momento.
+**Why it's harmful:** This kind of copy could be written by any brand about any topic — it says nothing specific. Every sentence must carry real information or insight. If a sentence can be applied to any context without modification, it doesn't belong here.
 
-✅ "Salva esse carrossel. Da próxima vez que alguém te disser que IA vai te substituir, você vai saber exatamente o que responder."
+✅ "In 2024, professionals who use AI completed 40% more tasks per week. (MIT Study, 2024)"
 
 ---
 
-### 6. Mais de 3 linhas de texto visível por slide
-❌ Parágrafos completos em slides de carrossel
-❌ Mais de 4 pontos por slide
-❌ Notas de rodapé e referências densas dentro do slide
+### 4. A carousel without reflection — just information
+❌ Slide 1 data → Slide 2 data → Slide 3 data → CTA
 
-**Por quê é prejudicial:** Carrosséis são consumidos em mobile, em movimento. Slides densos frustram o leitor e reduzem o tempo de swipe. Uma ideia por slide, expressa na menor quantidade de palavras possível.
+**Why it's harmful:** Data with no emotional impact is forgotten within minutes. Memory is emotional — the reflection that "touches the soul" is what makes the reader save, share, and remember. Every carousel needs a moment of reflective pause before the CTA.
 
-✅ Máximo de 4-5 linhas visíveis. Uma ideia. Um impacto.
+✅ Always include a "What this means for you in practice" slide before the CTA.
+
+---
+
+### 5. A generic CTA disconnected from the content
+❌ "Follow us for more content!"
+❌ "Visit the link in bio to learn more."
+❌ "Save this post." (no context)
+
+**Why it's harmful:** Generic CTAs reveal that the creator didn't think about the reader's next step. A good CTA connects the carousel's content to a specific action that's relevant to that reader in that moment.
+
+✅ "Save this carousel. The next time someone tells you AI will replace you, you'll know exactly what to say."
+
+---
+
+### 6. More than 3 visible lines of text per slide
+❌ Full paragraphs in carousel slides
+❌ More than 4 points per slide
+❌ Dense footnotes and references inside the slide
+
+**Why it's harmful:** Carousels are consumed on mobile, on the move. Dense slides frustrate the reader and reduce swipe time. One idea per slide, expressed in the fewest possible words.
+
+✅ Maximum 4-5 visible lines. One idea. One impact.
 
 ---
 
 ## NEVER DO — Design Anti-Patterns
 
-### 7. Texto sem contraste suficiente sobre imagens ou fundos complexos
-❌ Texto claro sobre foto sem overlay
-❌ Texto de cor similar ao fundo
-❌ Sombra de texto como única proteção de contraste
+### 7. Text without enough contrast over images or complex backgrounds
+❌ Light text over a photo with no overlay
+❌ Text in a color similar to the background
+❌ Text shadow as the only contrast protection
 
-**Por quê é prejudicial:** A legibilidade em mobile com brilho variável exige contraste mínimo de 4.5:1 (WCAG AA). Texto ilegível = slide ignorado = carrossel abandonado antes do fim.
-
----
-
-### 8. Sistema de design inconsistente entre slides
-❌ Fonte diferente no slide 3
-❌ Cor diferente no slide 5 sem justificativa narrativa
-❌ Espaçamento diferente que parece erro não erro intencional
-
-**Por quê é prejudicial:** Inconsistência visual cria a percepção de falta de profissionalismo. Cada slide deve ser imediatamente reconhecível como parte do mesmo carrossel.
+**Why it's harmful:** Legibility on mobile under variable brightness requires a minimum contrast of 4.5:1 (WCAG AA). Illegible text = ignored slide = carousel abandoned before the end.
 
 ---
 
-### 9. Slide 1 sem elemento visual de ancoragem
-❌ Apenas texto no slide 1 sem nenhum destaque visual
-❌ Fonte muito pequena no slide 1 para dar mais texto
-❌ Layout idêntico ao slide 2 — sem diferenciação do hook
+### 8. An inconsistent design system across slides
+❌ A different font on slide 3
+❌ A different color on slide 5 with no narrative justification
+❌ Different spacing that looks like a mistake rather than intentional
 
-**Por quê é prejudicial:** O slide 1 precisa ser visualmente diferente dos demais. Deve ter o maior destaque tipográfico (56px+ para o dado principal) e o máximo de impacto visual. É o único slide que compete contra todo o feed do Instagram.
+**Why it's harmful:** Visual inconsistency creates a perception of unprofessionalism. Every slide must be immediately recognizable as part of the same carousel.
 
 ---
 
-### 10. Dependências externas no HTML além de Google Fonts
-❌ Bootstrap, Tailwind, ou qualquer CDN de CSS
-❌ Imagens externas sem caminho absoluto verificado
-❌ JavaScript de qualquer tipo
-❌ Fontes locais referenciadas por caminho relativo
+### 9. Slide 1 without a visual anchoring element
+❌ Just text on slide 1 with no visual highlight
+❌ A font too small on slide 1 to fit more text
+❌ A layout identical to slide 2 — no differentiation of the hook
 
-**Por quê é prejudicial:** O rendering via Playwright não tem acesso a dependências externas não carregadas no momento da captura. Qualquer dependência não resolvida quebra o slide silenciosamente sem erro visível.
+**Why it's harmful:** Slide 1 must be visually different from the rest. It must have the largest typographic emphasis (56px+ for the main data point) and maximum visual impact. It's the only slide that competes against the entire Instagram feed.
+
+---
+
+### 10. External dependencies in the HTML beyond Google Fonts
+❌ Bootstrap, Tailwind, or any CSS CDN
+❌ External images without a verified absolute path
+❌ JavaScript of any kind
+❌ Local fonts referenced by a relative path
+
+**Why it's harmful:** Rendering via Playwright has no access to external dependencies not loaded at the moment of capture. Any unresolved dependency breaks the slide silently with no visible error.
 
 ---
 
 ## ALWAYS DO
 
-1. **Verifique o slide 1 como se você fosse um estranho no feed** — Você pararia de scrollar SEM saber o que é a Sem Codar? Se não, reescreva o hook.
+1. **Check slide 1 as if you were a stranger in the feed** — Would you stop scrolling WITHOUT knowing what Sem Codar is? If not, rewrite the hook.
 
-2. **Inclua pelo menos um dado com fonte em cada carrossel** — Dados verificáveis são a diferença entre autoridade e opinião. Uma fonte real transforma o carrossel em referência.
+2. **Include at least one data point with a source in every carousel** — Verifiable data is the difference between authority and opinion. A real source turns the carousel into a reference.
 
-3. **Renderize e verifique o slide 1 antes de renderizar todos os demais** — Um erro de espaçamento ou fonte no slide 1 se propaga por todo o carrossel se não for detectado cedo.
+3. **Render and verify slide 1 before rendering all the others** — A spacing or font error on slide 1 propagates across the whole carousel if it isn't caught early.
 
-4. **Mantenha a legenda abaixo de 2.000 caracteres** — Mesmo o limite sendo 2.200, hashtags ocupam espaço e a legenda precisa respirar. Mire em 1.500-1.800 caracteres.
+4. **Keep the caption under 2,000 characters** — Even though the limit is 2,200, hashtags take up space and the caption needs to breathe. Aim for 1,500-1,800 characters.
 
-5. **Documente o sistema de design antes de criar o primeiro slide HTML** — Cores, fontes, espaçamento. Esse documento é o contrato visual entre todos os slides.
+5. **Document the design system before creating the first HTML slide** — Colors, fonts, spacing. That document is the visual contract among all the slides.
 
-6. **Garanta que o penúltimo slide de conteúdo tenha uma reflexão** — Não apenas informação. Uma pergunta, uma afirmação que incomodar, ou uma perspectiva que o leitor não tinha antes.
+6. **Ensure the second-to-last content slide has a reflection** — Not just information. A question, a statement that unsettles, or a perspective the reader didn't have before.

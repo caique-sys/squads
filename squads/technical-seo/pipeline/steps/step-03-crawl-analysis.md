@@ -1,39 +1,39 @@
 ---
 step: "03"
-name: "Análise de Crawl"
+name: "Crawl Analysis"
 type: agent
 agent: crawler
 outputFile: squads/technical-seo/output/crawl-issues.md
 ---
 
-# Step 03: Análise de Crawl
+# Step 03: Crawl Analysis
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Ativar o **Carlos Crawler** (🕷️) para analisar os dados exportados no Step 02 (ou um CSV
-de Screaming Frog fornecido pelo usuário como fallback), classificando todos os erros
-técnicos por severidade (P1–P4) e impacto de negócio.
+Activate **Carlos Crawler** (🕷️) to analyze the data exported in Step 02 (or a Screaming Frog
+CSV provided by the user as a fallback), classifying every technical error by severity
+(P1–P4) and business impact.
 
-Executar a task: `agents/crawler/tasks/analyze-crawl.md`.
+Run the task: `agents/crawler/tasks/analyze-crawl.md`.
 
 ## Inputs
 
-- `output/crawl-export/` — relatórios e exports do Step 02.
-- `output/crawl-export/crawl-summary.md` — números do crawl.
-- (fallback) export CSV do Screaming Frog colado pelo usuário.
+- `output/crawl-export/` — reports and exports from Step 02.
+- `output/crawl-export/crawl-summary.md` — crawl numbers.
+- (fallback) a Screaming Frog CSV export pasted by the user.
 
-## Procedimento (resumo — detalhe na task)
+## Procedure (summary — details in the task)
 
-1. Percorrer o **Checklist de Erros Técnicos** do agente (P1 críticos → P4 backlog).
-2. Para cada erro encontrado: contar páginas afetadas e **contextualizar com valor de negócio**
-   (ex.: "47 das 342 imagens sem alt estão em páginas de produto que ranqueiam para keywords
-   comerciais — priorizar essas 47").
-3. Identificar problemas de **crawl budget** em sites grandes (parâmetros, faceted nav, duplicação).
-4. Consolidar em `output/crawl-issues.md` com erros agrupados por prioridade.
+1. Work through the agent's **Technical Error Checklist** (P1 critical → P4 backlog).
+2. For each error found: count the affected pages and **contextualize it with business value**
+   (e.g., "47 of the 342 images without alt text are on product pages that rank for commercial
+   keywords — prioritize those 47").
+3. Identify **crawl budget** problems on large sites (parameters, faceted nav, duplication).
+4. Consolidate into `output/crawl-issues.md` with errors grouped by priority.
 
-## Output esperado
+## Expected Output
 
-`output/crawl-issues.md` — tabela de erros por prioridade (P1–P4), cada um com páginas
-afetadas, impacto e exemplos. Sem despejar tudo numa tabela única sem priorização.
+`output/crawl-issues.md` — a table of errors by priority (P1–P4), each with affected pages,
+impact, and examples. Don't dump everything into a single table without prioritization.
 
-Avançar para o Step 04 (Análise GSC) — que pode rodar em paralelo, pois depende apenas do Step 01.
+Proceed to Step 04 (GSC Analysis) — which can run in parallel, since it depends only on Step 01.

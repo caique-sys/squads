@@ -1,10 +1,10 @@
 name: "Technical SEO"
 code: "technical-seo"
 description: >
-  Time de SEO técnico especializado em identificar e corrigir erros que impedem
-  o crescimento orgânico. Analisa crawls do Screaming Frog, integra com Google
-  Search Console, identifica problemas de indexação, performance, estrutura e
-  implementa correções com precisão técnica.
+  Technical SEO team specialized in identifying and fixing errors that block
+  organic growth. Analyzes Screaming Frog crawls, integrates with Google
+  Search Console, identifies indexing, performance, and structure issues, and
+  implements fixes with technical precision.
 icon: "⚙️"
 version: "2.0.0"
 created: "2026-03-16"
@@ -15,7 +15,7 @@ company: "_opensquad/_memory/company.md"
 preferences: "_opensquad/_memory/preferences.md"
 memory: "_memory/memories.md"
 
-target_audience: "Clientes da GoodySEO com problemas técnicos de SEO"
+target_audience: "GoodySEO clients with technical SEO issues"
 platform: "Google Search, Screaming Frog, Google Search Console"
 performance_mode: "alta-performance"
 
@@ -23,10 +23,10 @@ skills:
   - web_search
   - web_fetch
   - apify
-  - screaming-frog   # SEO Spider v24+ via MCP nativo (SSE 127.0.0.1:11435) — execução do crawl no Step 02
+  - screaming-frog   # SEO Spider v24+ via native MCP (SSE 127.0.0.1:11435) — crawl execution in Step 02
 
 integrations:
-  - screaming-frog   # MCP SSE local; requer app aberto + licença + Configuration > MCP Server habilitado
+  - screaming-frog   # local MCP SSE; requires app open + license + Configuration > MCP Server enabled
 
 agents:
   - id: crawler

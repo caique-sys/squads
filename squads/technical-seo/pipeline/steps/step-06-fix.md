@@ -1,39 +1,39 @@
 ---
 step: "06"
-name: "Implementação de Correções"
+name: "Fix Implementation"
 type: agent
 agent: fixer
 outputFile: squads/technical-seo/output/fix-log.md
 ---
 
-# Step 06: Implementação de Correções
+# Step 06: Fix Implementation
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Ativar o **Felipe Fix** (🔧) para implementar as correções **aprovadas** na matriz do Step 05,
-gerando código/configuração/instruções precisas por plataforma, sempre com aprovação prévia
-para mudanças em produção.
+Activate **Felipe Fix** (🔧) to implement the fixes **approved** in the Step 05 matrix,
+producing precise code/configuration/instructions per platform, always with prior approval
+for changes in production.
 
-Executar a task: `agents/fixer/tasks/implement-fixes.md`.
+Run the task: `agents/fixer/tasks/implement-fixes.md`.
 
 ## Inputs
 
-- `output/priority-matrix.md` — apenas os itens aprovados pelo usuário.
-- `output/crawl-issues.md` e `output/gsc-analysis.md` — contexto técnico de cada erro.
+- `output/priority-matrix.md` — only the items approved by the user.
+- `output/crawl-issues.md` and `output/gsc-analysis.md` — technical context for each error.
 
-## Procedimento (resumo — detalhe na task)
+## Procedure (summary — details in the task)
 
-1. Para cada correção aprovada, entregar: **onde** (arquivo/linha/painel), **o que** mudar
-   (antes → depois), e **como verificar** que funcionou.
-2. Adaptar por plataforma (WordPress/Yoast, Next.js generateMetadata, Shopify theme.liquid,
-   Webflow, HTML estático).
-3. Para mudanças que afetam indexação em massa, **apresentar e aguardar aprovação explícita**.
-4. Redirects sempre **diretos** (301 A→C, nunca cascata A→B→C).
-5. Documentar **rollback** para cada mudança significativa.
+1. For each approved fix, deliver: **where** (file/line/panel), **what** to change
+   (before → after), and **how to verify** that it worked.
+2. Adapt per platform (WordPress/Yoast, Next.js generateMetadata, Shopify theme.liquid,
+   Webflow, static HTML).
+3. For changes that affect indexing at scale, **present and wait for explicit approval**.
+4. Always use **direct** redirects (301 A→C, never a chain A→B→C).
+5. Document a **rollback** for each significant change.
 
-## Output esperado
+## Expected Output
 
-`output/fix-log.md` — log de cada correção: erro, ação, código/config, método de validação e
-plano de rollback. Marcar o que foi aplicado vs. o que é recomendação para o usuário aplicar.
+`output/fix-log.md` — a log of each fix: error, action, code/config, validation method, and
+rollback plan. Mark what was applied vs. what is a recommendation for the user to apply.
 
-Avançar para o Step 07 (Relatório Técnico).
+Proceed to Step 07 (Technical Report).

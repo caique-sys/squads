@@ -1,4 +1,4 @@
-# Squad Memory — Instagram Carrossel
+# Squad Memory — Instagram Carousel
 
 > The Pipeline Runner records patterns and learnings here after each run.
 > Keep this file free of sensitive data (API keys, account IDs, tokens).

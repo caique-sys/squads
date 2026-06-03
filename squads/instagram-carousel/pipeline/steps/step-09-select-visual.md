@@ -1,61 +1,61 @@
 ---
 step: "09"
-name: "Seleção de Identidade Visual"
+name: "Visual Identity Selection"
 type: checkpoint
 depends_on: step-08
 ---
 
-# 🛑 Checkpoint: Seleção de Identidade Visual
+# 🛑 Checkpoint: Visual Identity Selection
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar ao usuário as 3 identidades visuais propostas pelo Davi Design e aguardar seleção.
+Present the user with the 3 visual identities proposed by Davi Design and wait for a selection.
 
-## Formato de Apresentação ao Usuário
+## Presentation Format for the User
 
-Ler `output/visual-identities.yaml` e apresentar no formato:
+Read `output/visual-identities.yaml` and present in the format:
 
 ```
-🎨 Davi Design propôs 3 identidades visuais para o carrossel.
+🎨 Davi Design proposed 3 visual identities for the carousel.
 
 ---
-1️⃣ [Nome da identidade 1] — [mood]
-🎨 Fundo: [bg_color] | Acento: [accent_color] | Fonte: [font_family]
-👁️ Visual: [preview_description — descreve como vai parecer]
+1️⃣ [Name of identity 1] — [mood]
+🎨 Background: [bg_color] | Accent: [accent_color] | Font: [font_family]
+👁️ Visual: [preview_description — describes how it will look]
 
 ---
-2️⃣ [Nome da identidade 2] — [mood]
+2️⃣ [Name of identity 2] — [mood]
 ...
 
 ---
-3️⃣ [Nome da identidade 3] — [mood]
+3️⃣ [Name of identity 3] — [mood]
 ...
 
 ---
-Qual identidade visual prefere para este carrossel? (responda com o número)
-Ou: descreva o que mudaria em alguma das opções
+Which visual identity do you prefer for this carousel? (reply with the number)
+Or: describe what you would change in one of the options
 ```
 
-## Ação do Pipeline Runner após Seleção
+## Pipeline Runner Action After Selection
 
-1. Registrar a identidade selecionada e qualquer ajuste
-2. Salvar em `output/selected-visual.yaml`:
+1. Record the selected identity and any adjustment
+2. Save to `output/selected-visual.yaml`:
 
 ```yaml
 visual_id: 1
-name: "Nome da identidade"
-mood: "mood da identidade"
+name: "Identity name"
+mood: "identity mood"
 bg_color: "#000000"
 accent_color: "#FF4757"
 font_family: "Inter"
-preview_description: "descrição do visual"
-user_adjustments: "[ajustes solicitados, ou vazio]"
+preview_description: "visual description"
+user_adjustments: "[requested adjustments, or empty]"
 selected_at: "YYYY-MM-DD HH:MM"
 ```
 
-3. Avançar para Step 10 (Davi Design — Criação dos Slides)
+3. Advance to Step 10 (Davi Design — Slide Creation)
 
-## Opções Especiais
+## Special Options
 
-- **"outra"** → Solicitar ao Davi Design que proponha 3 novas identidades. Voltar ao Step 08.
-- **"[número] + ajuste"** → Registrar o ajuste em `user_adjustments` antes de avançar
+- **"another"** → Ask Davi Design to propose 3 new identities. Return to Step 08.
+- **"[number] + adjustment"** → Record the adjustment in `user_adjustments` before advancing

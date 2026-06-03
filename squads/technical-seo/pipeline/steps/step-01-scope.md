@@ -1,79 +1,79 @@
 ---
 step: "01"
-name: "Definição do Escopo Técnico"
+name: "Technical Scope Definition"
 type: checkpoint
 outputFile: squads/technical-seo/output/intake-brief.md
 ---
 
-# 🛑 Checkpoint: Definição do Escopo Técnico
+# 🛑 Checkpoint: Technical Scope Definition
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este checkpoint coleta tudo que os steps seguintes precisam **antes** de iniciar o crawl.
-O Carlos Crawler (Step 02 — execução do crawl e Step 03 — análise) e a Giovana GSC
-(Step 04) dependem dessas respostas. Não avance sem elas.
-
----
-
-## Contexto do Squad
-
-**Technical SEO** é o time de SEO técnico da **{company_name}**. Identifica e corrige
-erros que impedem o crescimento orgânico, combinando o crawl real do site (Screaming Frog)
-com os dados do Google Search Console.
+This checkpoint gathers everything the following steps need **before** the crawl starts.
+Carlos Crawler (Step 02 — crawl execution and Step 03 — analysis) and Giovana GSC
+(Step 04) depend on these answers. Do not proceed without them.
 
 ---
 
-## Perguntas ao Usuário
+## Squad Context
 
-**1. Qual é o domínio (ou subdomínio/seção) a auditar?**
-Ex.: `https://www.cliente.com` — informe o protocolo e se deve incluir subdomínios.
-
-**2. Qual o tipo de auditoria?**
-1. Auditoria completa (crawl do site inteiro + GSC)
-2. Auditoria focada (uma seção/diretório específico)
-3. Re-auditoria (comparar com auditoria anterior em `output/`)
-
-**3. O site depende de JavaScript para renderizar conteúdo?** (decisivo para o crawl)
-- **Não / site server-side** → posso rodar o crawl headless direto pelo MCP (`sf_crawl`).
-- **Sim / SPA (React, Vue, Next client-side), faceted navigation, ou área logada** →
-  o crawl headless usa config padrão **sem** JS rendering. Nesse caso peça ao usuário para
-  **configurar e rodar o crawl na GUI do Screaming Frog** (com JS Rendering ligado) e salvar
-  o arquivo `.seospider`; o Step 02 então carrega via `sf_load_crawl`.
-
-**4. Há limites de escopo?**
-Limite de URLs, exclusão de parâmetros/diretórios, ou crawl de staging atrás de auth?
-
-**5. Você tem o Screaming Frog conectado?** (necessário para o Step 02)
-Confirme: SEO Spider **v24+**, licença paga ativa, **Configuration → MCP Server** habilitado,
-e o app **aberto**. O Step 02 valida a conexão com `sf_list_crawls` antes de crawlear.
-Se não tiver, o squad pode operar com export CSV manual do Screaming Frog como fallback.
-
-**6. Você tem exportações do Google Search Console?** (para o Step 04)
-Performance, Cobertura/Indexação, Core Web Vitals — CSV ou print. Opcional mas recomendado.
-
-**7. Esta auditoria tem uma task no ClickUp?** (opcional)
-Informe o ID (`app.clickup.com/t/[ID]`) para o pipeline fechá-la ao final. Senão, `skip`.
+**Technical SEO** is **{company_name}**'s technical SEO team. It identifies and fixes
+errors that hold back organic growth, combining a real crawl of the site (Screaming Frog)
+with data from Google Search Console.
 
 ---
 
-## Ação do Pipeline Runner
+## Questions for the User
 
-1. Registrar as respostas.
-2. Determinar o **modo de crawl** (headless `sf_crawl` vs. GUI + `sf_load_crawl`) a partir da resposta 3.
-3. Salvar em `output/intake-brief.md` no formato abaixo.
-4. Avançar para o Step 02 (Carlos Crawler — Execução do Crawl).
+**1. What domain (or subdomain/section) should be audited?**
+E.g., `https://www.client.com` — specify the protocol and whether subdomains should be included.
 
-## Formato de Salvamento
+**2. What type of audit is this?**
+1. Full audit (whole-site crawl + GSC)
+2. Focused audit (a specific section/directory)
+3. Re-audit (compare against a previous audit in `output/`)
+
+**3. Does the site rely on JavaScript to render content?** (decisive for the crawl)
+- **No / server-side site** → I can run the crawl headless directly via MCP (`sf_crawl`).
+- **Yes / SPA (React, Vue, client-side Next), faceted navigation, or logged-in area** →
+  the headless crawl uses the default config **without** JS rendering. In that case, ask the user to
+  **configure and run the crawl in the Screaming Frog GUI** (with JS Rendering enabled) and save
+  the `.seospider` file; Step 02 then loads it via `sf_load_crawl`.
+
+**4. Are there any scope limits?**
+A URL cap, excluded parameters/directories, or a staging crawl behind auth?
+
+**5. Do you have Screaming Frog connected?** (required for Step 02)
+Confirm: SEO Spider **v24+**, an active paid license, **Configuration → MCP Server** enabled,
+and the app **open**. Step 02 validates the connection with `sf_list_crawls` before crawling.
+If you don't, the squad can operate with a manual Screaming Frog CSV export as a fallback.
+
+**6. Do you have Google Search Console exports?** (for Step 04)
+Performance, Coverage/Indexing, Core Web Vitals — CSV or screenshot. Optional but recommended.
+
+**7. Does this audit have a ClickUp task?** (optional)
+Provide the ID (`app.clickup.com/t/[ID]`) so the pipeline can close it at the end. Otherwise, `skip`.
+
+---
+
+## Pipeline Runner Action
+
+1. Record the answers.
+2. Determine the **crawl mode** (headless `sf_crawl` vs. GUI + `sf_load_crawl`) from answer 3.
+3. Save to `output/intake-brief.md` in the format below.
+4. Proceed to Step 02 (Carlos Crawler — Crawl Execution).
+
+## Save Format
 
 ```markdown
 # Intake Brief — Technical SEO
 
-**Domínio:** [url + escopo de subdomínios]
-**Tipo de auditoria:** [completa / focada / re-auditoria]
-**JS rendering necessário:** [sim/não]
-**Modo de crawl:** [headless sf_crawl | GUI + sf_load_crawl]
-**Limites de escopo:** [limite de URLs / exclusões / staging]
-**Screaming Frog conectado:** [sim/não — versão/licença confirmadas?]
-**Dados GSC disponíveis:** [sim/não — quais relatórios]
-**ClickUp task_id:** [id ou "skip"]
+**Domain:** [url + subdomain scope]
+**Audit type:** [full / focused / re-audit]
+**JS rendering required:** [yes/no]
+**Crawl mode:** [headless sf_crawl | GUI + sf_load_crawl]
+**Scope limits:** [URL cap / exclusions / staging]
+**Screaming Frog connected:** [yes/no — version/license confirmed?]
+**GSC data available:** [yes/no — which reports]
+**ClickUp task_id:** [id or "skip"]
 ```

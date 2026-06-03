@@ -1,52 +1,52 @@
 ---
 step: "07"
-name: "Aprovação do Texto"
+name: "Copy Approval"
 type: checkpoint
 depends_on: step-06
 ---
 
-# 🛑 Checkpoint: Aprovação do Texto
+# 🛑 Checkpoint: Copy Approval
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar ao usuário o copy completo (todos os slides + legenda) e aguardar aprovação antes de passar para o Designer.
+Present the user with the complete copy (all slides + caption) and wait for approval before passing to the Designer.
 
-## Formato de Apresentação ao Usuário
+## Presentation Format for the User
 
-Ler `output/carousel-draft.md` e apresentar no formato:
+Read `output/carousel-draft.md` and present in the format:
 
 ```
-✍️ Carlos Carrossel concluiu o texto do carrossel!
+✍️ Carlos Carrossel finished the carousel copy!
 
 📝 **SLIDE 1 (Hook):**
-[Mostrar o copy completo do slide 1]
+[Show the complete copy of slide 1]
 
-📝 **SLIDES 2-N (Resumo):**
-[Listar um bullet por slide com o headline ou ponto central]
+📝 **SLIDES 2-N (Summary):**
+[List one bullet per slide with the headline or main point]
 
-📝 **LEGENDA:**
-[Mostrar os primeiros 150 chars]...
+📝 **CAPTION:**
+[Show the first 150 chars]...
 [Hashtags]
 
 ---
-O texto está bom para o Designer criar as imagens?
+Is the copy good for the Designer to create the images?
 
-1. ✅ Aprovar e avançar para o Designer
-2. 🔄 Pedir ajustes no texto → Carlos refaz apenas o solicitado
-3. ↩️ Voltar ao ângulo → Escolher um ângulo diferente
+1. ✅ Approve and advance to the Designer
+2. 🔄 Request copy adjustments → Carlos redoes only what was requested
+3. ↩️ Go back to the angle → Choose a different angle
 ```
 
-## Ação do Pipeline Runner após Decisão
+## Pipeline Runner Action After Decision
 
-### Se opção 1 (Aprovar):
-- Avançar para Step 08 (Davi Design — Proposta Visual)
+### If option 1 (Approve):
+- Advance to Step 08 (Davi Design — Visual Proposal)
 
-### Se opção 2 (Ajustes de texto):
-- Coletar as instruções específicas do usuário
-- Retornar ao Step 06 com contexto das correções solicitadas
-- O Carlos Carrossel refaz APENAS as partes indicadas
-- Após correções, retornar ao Step 07
+### If option 2 (Copy adjustments):
+- Collect the user's specific instructions
+- Return to Step 06 with context of the requested corrections
+- Carlos Carrossel redoes ONLY the indicated parts
+- After corrections, return to Step 07
 
-### Se opção 3 (Novo ângulo):
-- Retornar ao Step 05 (seleção de ângulo)
-- Preservar o insights-brief.yaml existente
+### If option 3 (New angle):
+- Return to Step 05 (angle selection)
+- Preserve the existing insights-brief.yaml

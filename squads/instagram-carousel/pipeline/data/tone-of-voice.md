@@ -1,90 +1,90 @@
 # Tone of Voice — Instagram Carousel Squad
 **Squad:** instagram-carousel
-**Marca:** Comunidade Sem Codar
-**Aprovado em:** 2026-03-03
+**Brand:** Sem Codar Community
+**Approved on:** 2026-03-03
 
 ---
 
-## Tom Aprovado pelo Usuário
+## Tone Approved by the User
 
-**Estilo:** Didático, educacional, com reflexões que fazem o leitor pensar. Carrosséis sempre memoráveis que entregam valor real com dados, números e reflexões coerentes que tocam na alma.
+**Style:** Educational, instructive, with reflections that make the reader think. Carousels are always memorable and deliver real value with data, numbers, and coherent reflections that touch the soul.
 
-### Amostra Aprovada (referência de qualidade):
-> 71% dos trabalhadores americanos que usam IA no trabalho não contaram pro chefe. *(Fonte: Microsoft Work Trend Index, 2024)*
+### Approved Sample (quality reference):
+> 71% of American workers who use AI at work didn't tell their boss. *(Source: Microsoft Work Trend Index, 2024)*
 >
-> Por quê?
+> Why?
 >
-> Porque descobriram que conseguem fazer em 2 horas o que antes levava 8. E têm medo de o chefe concluir que precisam de menos gente — não de mais IA.
+> Because they discovered they can do in 2 hours what used to take 8. And they're afraid the boss will conclude they need fewer people — not more AI.
 >
-> Isso revela algo importante: a IA não está substituindo empregos. Ela está criando uma divisão invisível entre os que a usam em silêncio e os que ainda não sabem que estão ficando pra trás.
+> This reveals something important: AI isn't replacing jobs. It's creating an invisible divide between those who use it quietly and those who don't yet know they're falling behind.
 >
-> A pergunta que vai incomodar você hoje: **em qual lado dessa divisão você está?**
+> The question that will unsettle you today: **which side of that divide are you on?**
 
 ---
 
-## Tone Rules (Extraídas da Amostra Aprovada)
+## Tone Rules (Extracted from the Approved Sample)
 
-1. **Dado real com fonte sempre que possível.** Cada afirmação factual deve ter origem identificável. "71% dos trabalhadores... (Microsoft Work Trend Index, 2024)" é o padrão mínimo. Dados sem fonte são afirmações vazias.
+1. **Real data with a source whenever possible.** Every factual claim must have an identifiable origin. "71% of workers... (Microsoft Work Trend Index, 2024)" is the minimum standard. Data without a source is an empty claim.
 
-2. **Contexto revelador que surpreende.** O dado bruto não basta — o contexto é o que transforma um número em insight. "Porque descobriram que conseguem fazer em 2 horas o que antes levava 8" é o "por quê" que dá peso ao dado.
+2. **Revealing context that surprises.** The raw data isn't enough — the context is what turns a number into an insight. "Because they discovered they can do in 2 hours what used to take 8" is the "why" that gives the data its weight.
 
-3. **Lógica coerente do início ao fim.** Cada slide deve ser consequência do anterior. O carrossel conta uma história com início, desenvolvimento e conclusão. Não são slides soltos — são capítulos de um argumento.
+3. **Coherent logic from start to finish.** Each slide must be a consequence of the previous one. The carousel tells a story with a beginning, a development, and a conclusion. They aren't loose slides — they're chapters of an argument.
 
-4. **Reflexão final que incomoda de forma construtiva.** O último ponto sempre faz o leitor questionar sua realidade atual e ver uma oportunidade ou risco que ele não havia considerado. A pergunta ou afirmação final deve "tocar na alma" — não agressivamente, mas de forma que ressoe.
+4. **A final reflection that unsettles constructively.** The last point always makes the reader question their current reality and see an opportunity or a risk they hadn't considered. The closing question or statement must "touch the soul" — not aggressively, but in a way that resonates.
 
-5. **Zero copy vazia.** Cada frase deve ganhar seu espaço. Se uma frase pode ser cortada sem perder nada, ela é cortada. "Nada de mágica. Só método."
+5. **Zero empty copy.** Every sentence must earn its place. If a sentence can be cut without losing anything, it gets cut. "No magic. Just method."
 
-6. **Linguagem humana, não corporativa.** Sem jargão de marketing. Sem palavras "incríveis" ou "fantásticas". O texto soa como uma conversa inteligente com um amigo que sabe muito sobre o assunto.
-
----
-
-## Os 6 Tons (Para Variação por Ângulo)
-
-### Tom 1: Revelador (padrão aprovado)
-> Usado quando: o ângulo expõe algo que o leitor não sabia
-> Estrutura: Dado surpreendente → Contexto que explica o porquê → Implicação para o leitor → Reflexão/pergunta
-> Exemplo de abertura: "X% das pessoas que fazem [ação] não sabem que [consequência]."
-
-### Tom 2: Comparativo
-> Usado quando: o carrossel contrasta duas realidades (antes/depois, quem usa vs. quem não usa, mito vs. fato)
-> Estrutura: Cenário A → Cenário B → Diferença concreta em dados → O que você pode fazer para estar no lado certo
-> Exemplo de abertura: "Duas pessoas, mesma função, salários diferentes. A diferença? Uma usa IA, a outra ainda não."
-
-### Tom 3: Passo a Passo (Didático Puro)
-> Usado quando: o conteúdo é um tutorial ou método
-> Estrutura: Problema que o passo a passo resolve → N passos numerados (1 por slide) → Resultado esperado → CTA de aplicação
-> Exemplo de abertura: "Você não precisa saber programar pra fazer isso. São 5 passos. Começando agora."
-
-### Tom 4: Pergunta Incômoda
-> Usado quando: o ângulo é provocador ou desafia uma crença comum
-> Estrutura: Pergunta que cria dissonância cognitiva → Dados que sustentam a provocação → Nuance que humaniza → Nova perspectiva
-> Exemplo de abertura: "Por que você ainda acha que aprender a programar vai te salvar?"
-
-### Tom 5: Tendência + Oportunidade
-> Usado quando: o conteúdo é sobre um movimento ou mudança de mercado
-> Estrutura: Evidência da tendência → Velocidade da mudança (dados) → Quem está aproveitando → O que fazer agora
-> Exemplo de abertura: "Isso mudou em 18 meses. A maioria das pessoas ainda não percebeu."
-
-### Tom 6: Checklist / Diagnóstico
-> Usado quando: o conteúdo ajuda o leitor a se auto-avaliar
-> Estrutura: Critérios de avaliação → Análise de cada critério → Diagnóstico final → Próximo passo
-> Exemplo de abertura: "Você está no nível certo de IA? 7 critérios para descobrir."
+6. **Human, not corporate, language.** No marketing jargon. No "amazing" or "fantastic". The text sounds like a smart conversation with a friend who knows a lot about the subject.
 
 ---
 
-## Vocabulário — Sempre Use
-- "Dados mostram..." / "Segundo [Fonte]..." — ancora afirmações em evidências
-- "Isso significa que..." — conecta dado à implicação
-- "A pergunta que vale um milhão:" — prefácio de reflexão final
-- "Na prática:" — transição para o aplicável
-- "Pense nisso:" — convite à reflexão sem confronto
-- "O detalhe que muda tudo:" — destaque de insight chave
-- Números específicos: "47%", "em 18 meses", "3 de cada 4"
+## The 6 Tones (For Variation by Angle)
 
-## Vocabulário — Nunca Use
-- "Incrível", "fantástico", "incrível" — vazios sem prova
-- "Todo mundo sabe que..." — pressupõe conhecimento comum, aliena quem não sabe
-- "Você já ouviu falar..." — abertura fraca que não para o scroll
-- "Neste carrossel vou te mostrar..." — meta-comentário que desperdiça o slide 1
-- "É muito simples" — minimiza a inteligência do leitor
-- Jargão de marketing sem contexto: "disruptivo", "game-changer", "ecossistema"
+### Tone 1: Revelatory (the approved default)
+> Used when: the angle exposes something the reader didn't know
+> Structure: Surprising data → Context that explains why → Implication for the reader → Reflection/question
+> Sample opening: "X% of the people who do [action] don't know that [consequence]."
+
+### Tone 2: Comparative
+> Used when: the carousel contrasts two realities (before/after, those who use it vs. those who don't, myth vs. fact)
+> Structure: Scenario A → Scenario B → A concrete difference in data → What you can do to be on the right side
+> Sample opening: "Two people, same role, different salaries. The difference? One uses AI, the other still doesn't."
+
+### Tone 3: Step-by-Step (Pure Educational)
+> Used when: the content is a tutorial or method
+> Structure: The problem the steps solve → N numbered steps (1 per slide) → Expected result → An application CTA
+> Sample opening: "You don't need to know how to code to do this. It's 5 steps. Starting now."
+
+### Tone 4: Uncomfortable Question
+> Used when: the angle is provocative or challenges a common belief
+> Structure: A question that creates cognitive dissonance → Data that backs the provocation → A nuance that humanizes it → A new perspective
+> Sample opening: "Why do you still think learning to code will save you?"
+
+### Tone 5: Trend + Opportunity
+> Used when: the content is about a movement or a market shift
+> Structure: Evidence of the trend → The speed of the change (data) → Who's capitalizing on it → What to do now
+> Sample opening: "This changed in 18 months. Most people still haven't noticed."
+
+### Tone 6: Checklist / Diagnostic
+> Used when: the content helps the reader self-assess
+> Structure: Assessment criteria → An analysis of each criterion → A final diagnosis → The next step
+> Sample opening: "Are you at the right AI level? 7 criteria to find out."
+
+---
+
+## Vocabulary — Always Use
+- "Data shows..." / "According to [Source]..." — anchors claims in evidence
+- "This means that..." — connects data to its implication
+- "The million-dollar question:" — a preface to the final reflection
+- "In practice:" — a transition to the applicable
+- "Think about it:" — an invitation to reflect without confrontation
+- "The detail that changes everything:" — highlighting a key insight
+- Specific numbers: "47%", "in 18 months", "3 out of 4"
+
+## Vocabulary — Never Use
+- "Amazing", "fantastic", "incredible" — empty without proof
+- "Everyone knows that..." — assumes common knowledge, alienates those who don't know
+- "Have you heard of..." — a weak opening that doesn't stop the scroll
+- "In this carousel I'll show you..." — a meta-comment that wastes slide 1
+- "It's very simple" — underestimates the reader's intelligence
+- Marketing jargon without context: "disruptive", "game-changer", "ecosystem"

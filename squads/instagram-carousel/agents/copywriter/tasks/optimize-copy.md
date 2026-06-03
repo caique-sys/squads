@@ -2,80 +2,80 @@
 task: "Optimize Copy"
 order: 2
 input:
-  - carousel_draft: output/carousel-draft.md (copy criado na tarefa create-slides.md)
+  - carousel_draft: output/carousel-draft.md (copy created in the create-slides.md task)
   - tone_guide: pipeline/data/tone-of-voice.md
   - anti_patterns: pipeline/data/anti-patterns.md
   - examples: pipeline/data/output-examples.md
 output:
-  - optimized_copy: Copy otimizado com melhorias identificadas e aplicadas
-  - optimization_log: Registro de todas as mudanças feitas e por quê
-  - final_carousel_path: output/carousel-draft.md (atualizado)
+  - optimized_copy: Optimized copy with the identified improvements applied
+  - optimization_log: A record of every change made and why
+  - final_carousel_path: output/carousel-draft.md (updated)
 ---
 
 # Optimize Copy
 
-Revisa e otimiza o copy rascunho aplicando a checklist de qualidade e eliminando qualquer anti-padrão identificado. Garante que cada slide está no padrão máximo antes de ir para o design.
+Review and optimize the draft copy by applying the quality checklist and eliminating any identified anti-pattern. Ensure every slide is at peak quality before it goes to design.
 
 ## Process
 
-1. **Leitura crítica completa.** Ler o carousel-draft.md do início ao fim como se fosse um leitor do Instagram — sem saber o que vem a seguir. Anotar os pontos de perda de atenção, as frases que "travam", e as transições fracas.
+1. **Full critical read.** Read carousel-draft.md from start to finish as if you were an Instagram reader — without knowing what comes next. Note the points where attention drops, the sentences that "stall", and the weak transitions.
 
-2. **Aplicar os 6 Tone Rules como filtro.** Para cada slide, verificar:
-   - Todo dado tem fonte identificável?
-   - O contexto revelador está presente (não só o dado bruto)?
-   - A lógica slide-a-slide está coerente?
-   - A reflexão "toca na alma" de forma genuína?
-   - Há copy vazias que podem ser cortadas sem perder sentido?
-   - A linguagem é humana, não corporativa?
+2. **Apply the 6 Tone Rules as a filter.** For each slide, check:
+   - Does every data point have an identifiable source?
+   - Is the revealing context present (not just the raw data)?
+   - Is the slide-by-slide logic coherent?
+   - Does the reflection genuinely "touch the soul"?
+   - Is there any empty copy that can be cut without losing meaning?
+   - Is the language human, not corporate?
 
-3. **Testar o hook com o scroll-stop test.** Reler o slide 1 como se estivesse scrollando o feed sem qualquer contexto sobre a Sem Codar. Se a resposta honesta for "eu continuaria scrollando", reescrever o hook. Esta é a melhoria mais crítica desta tarefa.
+3. **Test the hook with the scroll-stop test.** Reread slide 1 as if you were scrolling the feed with no context about Sem Codar. If the honest answer is "I'd keep scrolling", rewrite the hook. This is the most critical improvement in this task.
 
-4. **Verificar anti-patterns.** Comparar cada slide com a lista em `pipeline/data/anti-patterns.md`. Marcar e corrigir qualquer padrão identificado.
+4. **Check anti-patterns.** Compare each slide against the list in `pipeline/data/anti-patterns.md`. Flag and fix any identified pattern.
 
-5. **Otimizar transições entre slides.** Cada slide deve terminar com um micro-gancho que faz o leitor querer ver o próximo. Não precisa ser explícito ("veja no próximo slide") — pode ser uma pergunta aberta, um dado incompleto deliberadamente, ou uma implicação ainda não respondida.
+5. **Optimize transitions between slides.** Each slide should end with a micro-hook that makes the reader want to see the next one. It need not be explicit ("see the next slide") — it can be an open question, a deliberately incomplete data point, or an implication not yet answered.
 
-6. **Revisar a legenda.** A abertura (primeiros 125 chars) deve ser forte o suficiente para que o leitor clique "ver mais". O corpo deve ser complementar ao carrossel, não repetitivo. Hashtags verificados: 5-8, todos relevantes para o nicho.
+6. **Review the caption.** The opening (first 125 chars) must be strong enough for the reader to click "see more". The body should complement the carousel, not repeat it. Verify hashtags: 5-8, all relevant to the niche.
 
-7. **Salvar versão otimizada e log.** Atualizar o carousel-draft.md com as melhorias aplicadas. Incluir um `optimization_log` ao final do documento com as mudanças feitas.
+7. **Save the optimized version and the log.** Update carousel-draft.md with the applied improvements. Include an `optimization_log` at the end of the document with the changes made.
 
 ## Optimization Priority Order
 
-1. Hook do slide 1 (maior impacto no engajamento)
-2. Reflexão (impacto no save e share)
-3. CTA (impacto em comentário e próxima ação)
-4. Transições entre slides (impacto no tempo de retenção)
-5. Qualidade dos dados e fontes (impacto em credibilidade)
-6. Abertura da legenda (impacto em click "ver mais")
+1. Slide 1 hook (greatest impact on engagement)
+2. Reflection (impact on saves and shares)
+3. CTA (impact on comments and the next action)
+4. Transitions between slides (impact on retention time)
+5. Quality of data and sources (impact on credibility)
+6. Caption opening (impact on "see more" clicks)
 
 ## Optimization Log Format
 
-Adicionar ao final do carousel-draft.md:
+Add to the end of carousel-draft.md:
 
 ```
 ---
 ## Optimization Log
 
-### Mudanças Aplicadas
-- [Slide X]: [O que mudou] → [Por que mudou]
-- [Caption]: [O que mudou] → [Por que mudou]
+### Changes Applied
+- [Slide X]: [What changed] → [Why it changed]
+- [Caption]: [What changed] → [Why it changed]
 
-### Anti-Patterns Corrigidos
-- [Padrão identificado em qual slide] → [Como foi corrigido]
+### Anti-Patterns Fixed
+- [Pattern identified, and in which slide] → [How it was fixed]
 
 ### Self-Assessment
-- Scroll-stop test: PASS / FAIL (e justificativa)
-- Reflexão presente: SIM / NÃO
-- CTA específico: SIM / NÃO
-- Todos os dados com fonte: SIM / NÃO (listar exceções)
+- Scroll-stop test: PASS / FAIL (with justification)
+- Reflection present: YES / NO
+- Specific CTA: YES / NO
+- All data with a source: YES / NO (list exceptions)
 ```
 
 ## Quality Criteria
 
-- [ ] Self-assessment mostra PASS em scroll-stop test
-- [ ] Nenhum anti-pattern da lista ainda presente no output final
-- [ ] Optimization log documenta todas as mudanças feitas
-- [ ] Copy final é visivelmente melhor que o rascunho inicial — não apenas revisão superficial
+- [ ] Self-assessment shows PASS on the scroll-stop test
+- [ ] No anti-pattern from the list remains in the final output
+- [ ] The optimization log documents every change made
+- [ ] The final copy is visibly better than the initial draft — not just a superficial review
 
 ## Note
 
-Se o rascunho inicial já estiver em alto nível sem issues identificáveis, o log deve documentar isso explicitamente: "Nenhuma mudança significativa necessária — rascunho em nível de qualidade esperado." Não fabricar mudanças onde não existem.
+If the initial draft is already at a high level with no identifiable issues, the log must document this explicitly: "No significant changes needed — draft already at the expected quality level." Do not fabricate changes where none exist.

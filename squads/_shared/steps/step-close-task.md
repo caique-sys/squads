@@ -1,94 +1,94 @@
 ---
 step: "close-task"
-name: "Fechar Task no ClickUp"
+name: "Close Task in ClickUp"
 type: agent
 agent: pm
 squad_integration: project-management
 description: >
-  Step final obrigatório de todos os squads. Marca a task do ClickUp como
-  concluída e registra o resumo da entrega como comentário.
+  Mandatory final step for all squads. Marks the ClickUp task as
+  complete and records the delivery summary as a comment.
 ---
 
-# Step Final: Fechar Task no ClickUp
+# Final Step: Close Task in ClickUp
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este é o último step de qualquer pipeline. Após a entrega ser concluída e aprovada,
-este step notifica o squad de project-management fechando a task no ClickUp.
+This is the last step of any pipeline. Once the delivery is completed and approved,
+this step notifies the project-management squad by closing the task in ClickUp.
 
-**Este step é obrigatório.** Nenhum pipeline está concluído sem ele.
+**This step is mandatory.** No pipeline is complete without it.
 
-## Inputs Necessários
+## Required Inputs
 
-Recuperar o `task_id` do ClickUp do arquivo `output/intake-brief.md`.
+Retrieve the ClickUp `task_id` from the `output/intake-brief.md` file.
 
-Se o arquivo não contiver o task_id, ou se não existir, perguntar ao usuário:
+If the file does not contain the task_id, or if it does not exist, ask the user:
 
-> 📋 Para fechar esta tarefa no ClickUp, preciso do **ID da task**.
-> Você pode encontrar o ID na URL da task: `app.clickup.com/t/[ID]`
-> Qual é o ID? (Ex: `86ag7kzcf` — se não houver task, digite `skip`)
+> 📋 To close this task in ClickUp, I need the **task ID**.
+> You can find the ID in the task URL: `app.clickup.com/t/[ID]`
+> What is the ID? (e.g., `86ag7kzcf` — if there is no task, type `skip`)
 
-Se o usuário digitar `skip`, registrar a entrega somente localmente e finalizar.
+If the user types `skip`, record the delivery locally only and finish.
 
-## Ações do Pipeline Runner
+## Pipeline Runner Actions
 
-### 1. Buscar a task (se task_id disponível)
+### 1. Fetch the task (if task_id is available)
 
-Usar `mcp__claude_ai_ClickUp__clickup_get_task` com o task_id para confirmar
-que a task existe e está no workspace correto.
+Use `mcp__claude_ai_ClickUp__clickup_get_task` with the task_id to confirm
+that the task exists and is in the correct workspace.
 
-### 2. Adicionar comentário de entrega
+### 2. Add a delivery comment
 
-Usar `mcp__claude_ai_ClickUp__clickup_create_task_comment` com o task_id e o
-seguinte template de comentário:
+Use `mcp__claude_ai_ClickUp__clickup_create_task_comment` with the task_id and the
+following comment template:
 
 ```
-✅ Entrega concluída pelo squad [NOME DO SQUAD]
+✅ Delivery completed by the [SQUAD NAME] squad
 
-**Resumo da entrega:**
-[Descrever em 2-4 linhas o que foi produzido/entregue]
+**Delivery summary:**
+[Describe in 2-4 lines what was produced/delivered]
 
-**Artefatos gerados:**
-[Listar os principais outputs: arquivos, links, URLs, etc.]
+**Generated artifacts:**
+[List the main outputs: files, links, URLs, etc.]
 
-**Data de conclusão:** [YYYY-MM-DD]
-**Squad:** [nome do squad]
+**Completion date:** [YYYY-MM-DD]
+**Squad:** [squad name]
 ```
 
-### 3. Marcar como concluída
+### 3. Mark as complete
 
-Usar `mcp__claude_ai_ClickUp__clickup_update_task` com:
-- `task_id`: o ID da task
+Use `mcp__claude_ai_ClickUp__clickup_update_task` with:
+- `task_id`: the task ID
 - `status`: `"complete"`
 
-### 4. Confirmar ao usuário
+### 4. Confirm to the user
 
-Exibir mensagem de confirmação:
+Display a confirmation message:
 
 ```
-✅ Task [NOME DA TASK] fechada no ClickUp!
+✅ Task [TASK NAME] closed in ClickUp!
 🔗 https://app.clickup.com/t/[task_id]
 
-Pipeline encerrado com sucesso.
+Pipeline completed successfully.
 ```
 
-## Tratamento de Erros
+## Error Handling
 
-- Se a task não for encontrada: informar ao usuário e finalizar sem erro
-- Se o status já for `complete`: apenas registrar o comentário e informar
-- Se o MCP ClickUp não estiver disponível: salvar o registro em `output/clickup-pending.md`
-  para fechamento manual posterior
+- If the task is not found: inform the user and finish without error
+- If the status is already `complete`: just record the comment and inform the user
+- If the ClickUp MCP is not available: save the record to `output/clickup-pending.md`
+  for later manual closing
 
-## Formato de Fallback (output/clickup-pending.md)
+## Fallback Format (output/clickup-pending.md)
 
 ```markdown
-# ClickUp — Fechamento Pendente
+# ClickUp — Pending Closure
 
-**Task ID:** [task_id ou "desconhecido"]
-**Pipeline:** [nome do squad]
-**Data:** YYYY-MM-DD
-**Status:** Pendente de fechamento manual
+**Task ID:** [task_id or "unknown"]
+**Pipeline:** [squad name]
+**Date:** YYYY-MM-DD
+**Status:** Pending manual closure
 
-## Entrega
-[resumo da entrega]
+## Delivery
+[delivery summary]
 ```

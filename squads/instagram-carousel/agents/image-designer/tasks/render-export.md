@@ -2,48 +2,48 @@
 task: "Render and Export"
 order: 3
 input:
-  - slide_html_files: output/slides/slide-0*.html (todos os arquivos HTML gerados)
+  - slide_html_files: output/slides/slide-0*.html (all generated HTML files)
   - image_creator_skill: skills/image-creator/SKILL.md
 output:
-  - rendered_images: Imagens PNG renderizadas de cada slide em output/slides/rendered/
-  - export_manifest: output/slides/rendered/manifest.json com lista de imagens prontas
+  - rendered_images: Rendered PNG images of each slide in output/slides/rendered/
+  - export_manifest: output/slides/rendered/manifest.json with the list of ready images
 ---
 
 # Render and Export
 
-Renderiza todos os slides HTML como imagens PNG usando a skill image-creator via Playwright. Verifica cada imagem renderizada e produz o manifesto final pronto para o Publisher.
+Render all the HTML slides as PNG images using the image-creator skill via Playwright. Verify each rendered image and produce the final manifest, ready for the Publisher.
 
 ## Process
 
-1. **Ler a skill image-creator.** Carregar `skills/image-creator/SKILL.md` para entender o protocolo exato de chamada. Seguir as instruções da skill ao pé da letra.
+1. **Read the image-creator skill.** Load `skills/image-creator/SKILL.md` to understand the exact call protocol. Follow the skill's instructions to the letter.
 
-2. **Criar diretório de output.** Garantir que `output/slides/rendered/` existe. Se não existir, criar.
+2. **Create the output directory.** Ensure `output/slides/rendered/` exists. If it does not, create it.
 
-3. **Renderizar slide 1 primeiro.** Chamar a skill image-creator para renderizar `output/slides/slide-01.html` → `output/slides/rendered/slide-01.png`. 
-   - Verificar o resultado visualmente após o primeiro render
-   - Confirmar: dimensões corretas (1080×1440), texto legível, sem overflow
-   - Se houver problema, identificar a causa no HTML e corrigir antes de continuar
+3. **Render slide 1 first.** Call the image-creator skill to render `output/slides/slide-01.html` → `output/slides/rendered/slide-01.png`.
+   - Verify the result visually after the first render
+   - Confirm: correct dimensions (1080×1440), legible text, no overflow
+   - If there is a problem, identify the cause in the HTML and fix it before continuing
 
-4. **Renderizar todos os slides em sequência.** Após confirmar que o slide 1 está correto, renderizar todos os demais:
+4. **Render all slides in sequence.** Once slide 1 is confirmed correct, render all the rest:
    - slide-02.html → slide-02.png
    - slide-03.html → slide-03.png
-   - ... (todos os slides)
+   - ... (all slides)
 
-5. **Verificação de qualidade do batch.** Para cada imagem renderizada:
-   - Arquivo existe e não está corrompido?
-   - Dimensões: 1080×1440px?
-   - Tamanho do arquivo: abaixo de 30MB (limite da API Instagram)?
-   - Visualmente: texto legível, sem elementos cortados?
+5. **Batch quality check.** For each rendered image:
+   - Does the file exist and is it uncorrupted?
+   - Dimensions: 1080×1440px?
+   - File size: under 30MB (the Instagram API limit)?
+   - Visually: legible text, no clipped elements?
 
-6. **Gerar manifest.json.** Criar o arquivo de manifesto que o Publisher vai ler para executar o upload.
+6. **Generate manifest.json.** Create the manifest file that the Publisher will read to run the upload.
 
 ## Manifest Format
 
-Salvar em `output/slides/rendered/manifest.json`:
+Save to `output/slides/rendered/manifest.json`:
 
 ```json
 {
-  "carousel_title": "[Título do carrossel]",
+  "carousel_title": "[Carousel title]",
   "render_date": "YYYY-MM-DD",
   "slide_count": 7,
   "format": "PNG",
@@ -74,27 +74,27 @@ Salvar em `output/slides/rendered/manifest.json`:
 
 ## Critical Notes
 
-1. **A skill image-creator é o mecanismo de rendering.** Ler e seguir EXATAMENTE o protocolo descrito em `skills/image-creator/SKILL.md`. Não tentar fazer rendering de outra forma.
+1. **The image-creator skill is the rendering mechanism.** Read and follow EXACTLY the protocol described in `skills/image-creator/SKILL.md`. Do not attempt to render any other way.
 
-2. **O slide 1 é a validação antes do batch.** Um erro sistêmico (como falta de fonte ou overflow de container) vai aparecer no slide 1. Corrigi-lo antes de renderizar os demais economiza tempo.
+2. **Slide 1 is the validation before the batch.** A systemic error (such as a missing font or container overflow) will show up on slide 1. Fixing it before rendering the rest saves time.
 
-3. **Arquivo acima de 30MB é erro crítico para o Publisher.** Se qualquer slide PNG estiver acima de 30MB, reportar imediatamente — a API do Instagram rejeita o upload.
+3. **A file over 30MB is a critical error for the Publisher.** If any slide PNG is over 30MB, report it immediately — the Instagram API rejects the upload.
 
-4. **⚠️ Atenção ao aspect ratio para a API:*** O formato 1080×1440px (3:4) pode precisar ser validado contra o Instagram Graph API. Se o Publisher reportar problema de aspect ratio, informar que o slide pode precisar ser reexportado em 1080×1350px (4:5). Registrar este ponto no campo "notes" do manifest.
+4. **⚠️ Watch the aspect ratio for the API:*** The 1080×1440px (3:4) format may need to be validated against the Instagram Graph API. If the Publisher reports an aspect ratio problem, note that the slide may need to be re-exported at 1080×1350px (4:5). Record this point in the manifest's "notes" field.
 
 ## Quality Criteria
 
-- [ ] Todos os slides renderizados com dimensões corretas
-- [ ] Nenhum arquivo de slide acima de 30MB
-- [ ] Manifest.json gerado com lista completa e status de cada slide
-- [ ] ready_to_publish: true somente se TODOS os slides passaram na verificação
-- [ ] Slide 1 verificado visualmente antes do batch completo
+- [ ] All slides rendered with the correct dimensions
+- [ ] No slide file over 30MB
+- [ ] manifest.json generated with the complete list and the status of each slide
+- [ ] ready_to_publish: true only if ALL slides passed the check
+- [ ] Slide 1 visually verified before the full batch
 
 ## Error Handling
 
-| Erro | Ação |
+| Error | Action |
 |------|------|
-| Fonte não carregada (texto sistema) | Verificar @import no HTML, corrigir e rerenderizar |
-| Texto fora do container | Corrigir CSS do slide problemático e rerenderizar |
-| Arquivo acima de 30MB | Comprimir ou converter para JPEG antes de continuar |
-| Render falha completamente | Verificar se Playwright/image-creator está disponível |
+| Font not loaded (system text) | Check the @import in the HTML, fix it, and re-render |
+| Text outside the container | Fix the CSS of the problem slide and re-render |
+| File over 30MB | Compress or convert to JPEG before continuing |
+| Render fails completely | Check whether Playwright/image-creator is available |

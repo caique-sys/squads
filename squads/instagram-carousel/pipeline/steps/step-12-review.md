@@ -1,6 +1,6 @@
 ---
 step: "12"
-name: "Revisão de Qualidade"
+name: "Quality Review"
 type: agent
 agent: reviewer
 optional: true
@@ -10,46 +10,46 @@ tasks:
 depends_on: step-11
 ---
 
-# Step 12: Vera Veredito — Revisão de Qualidade (Opcional)
+# Step 12: Vera Veredito — Quality Review (Optional)
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este step é **opcional**. Executar apenas se não foi pulado pelo usuário ou pelo sistema.
+This step is **optional**. Run it only if it was not skipped by the user or the system.
 
-Executar as duas tasks da Vera Veredito em sequência:
+Run Vera Veredito's two tasks in sequence:
 
-1. **score-content**: Avalia copy e visual usando a rubrica de qualidade, com scroll-stop test em peso 1.5×
-2. **generate-feedback**: Consolida o score em feedback acionável e emite o veredicto (APPROVE ou REJECT)
+1. **score-content**: Evaluates the copy and visuals using the quality rubric, with the scroll-stop test weighted at 1.5×
+2. **generate-feedback**: Consolidates the score into actionable feedback and issues the verdict (APPROVE or REJECT)
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/carousel-draft.md` → copy final para revisão
-- `output/slides/rendered/*.png` → imagens renderizadas para revisão visual
-- `pipeline/data/quality-criteria.md` → rubrica de critérios com pesos
-- `pipeline/data/tone-of-voice.md` → guia de tom para avaliar brand voice
-- `pipeline/data/anti-patterns.md` → checklist de anti-padrões a verificar
+- `output/carousel-draft.md` → final copy for review
+- `output/slides/rendered/*.png` → rendered images for visual review
+- `pipeline/data/quality-criteria.md` → criteria rubric with weights
+- `pipeline/data/tone-of-voice.md` → tone guide to evaluate brand voice
+- `pipeline/data/anti-patterns.md` → anti-pattern checklist to verify
 
 ## Expected Outputs
 
-- `output/review-score.md` → notas por critério e média ponderada
-- `output/review-final.md` → veredicto final + feedback acionável
+- `output/review-score.md` → scores per criterion and weighted average
+- `output/review-final.md` → final verdict + actionable feedback
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills:** Nenhuma
+- **Mode:** Inline
+- **Skills:** None
 
 ## Quality Gate
 
-Antes de avançar para o Step 13:
-- [ ] review-final.md existe
-- [ ] Veredicto está claramente declarado como APPROVE ou REJECT
+Before advancing to Step 13:
+- [ ] review-final.md exists
+- [ ] The verdict is clearly stated as APPROVE or REJECT
 
-### Se APPROVE:
-- Avançar para Step 13 (Publicação)
+### If APPROVE:
+- Advance to Step 13 (Publishing)
 
-### Se REJECT:
-- Analisar as Rejection Instructions em review-final.md
-- Se problemas de copy → retornar ao Step 06 com instruções específicas
-- Se problemas visuais → retornar ao Step 10 com instruções específicas
-- Após correções, retornar ao Step 12 para nova revisão
+### If REJECT:
+- Analyze the Rejection Instructions in review-final.md
+- If copy issues → return to Step 06 with specific instructions
+- If visual issues → return to Step 10 with specific instructions
+- After corrections, return to Step 12 for a new review

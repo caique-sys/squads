@@ -1,59 +1,59 @@
 ---
 step: "03"
-name: "Seleção de Notícia"
+name: "News Selection"
 type: checkpoint
 depends_on: step-02
 ---
 
-# 🛑 Checkpoint: Seleção de Notícia
+# 🛑 Checkpoint: News Selection
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar ao usuário as notícias encontradas pelo Pesquisador e aguardar seleção antes de avançar para o Copywriter.
+Present the user with the news stories found by the Researcher and wait for a selection before advancing to the Copywriter.
 
-## Formato de Apresentação ao Usuário
+## Presentation Format for the User
 
-Ler `output/ranked-stories.yaml` e apresentar no formato:
+Read `output/ranked-stories.yaml` and present in the format:
 
 ```
-🔍 Pesquisador encontrou [N] notícias sobre [tema].
+🔍 Researcher found [N] news stories about [topic].
 
-Aqui estão as mais interessantes, ranqueadas por potencial de engajamento:
+Here are the most interesting ones, ranked by engagement potential:
 
 ---
-1️⃣ [Título da notícia 1]
-📰 [Fonte] — [Data]
+1️⃣ [Title of story 1]
+📰 [Source] — [Date]
 🔗 [URL]
-📝 [Resumo em 1-2 linhas]
-⚡ Por que é viral: [why_interesting]
+📝 [Summary in 1-2 lines]
+⚡ Why it's viral: [why_interesting]
 
 ---
-2️⃣ [Título da notícia 2]
+2️⃣ [Title of story 2]
 ...
 
 ---
-Qual notícia quer transformar em carrossel? (responda com o número)
-Ou: "busca mais" se nenhuma te interessou
+Which story do you want to turn into a carousel? (reply with the number)
+Or: "search more" if none interested you
 ```
 
-## Ação do Pipeline Runner após Seleção
+## Pipeline Runner Action After Selection
 
-1. Registrar a notícia escolhida
-2. Salvar em `output/selected-story.yaml`:
+1. Record the chosen story
+2. Save to `output/selected-story.yaml`:
 
 ```yaml
 story_id: 1
-title: "Título exato da notícia"
-source: "Nome da fonte"
-url: "URL da notícia"
-date: "Data da notícia"
-summary: "Resumo de 2-3 linhas"
+title: "Exact title of the story"
+source: "Source name"
+url: "Story URL"
+date: "Story date"
+summary: "2-3 line summary"
 selected_at: "YYYY-MM-DD HH:MM"
 ```
 
-3. Avançar para Step 04 (Copywriter — Geração de Ângulos)
+3. Advance to Step 04 (Copywriter — Angle Generation)
 
-## Opções Especiais
+## Special Options
 
-- **"busca mais"** → Solicitar que o Pesquisador faça novas buscas com perspectivas diferentes. Voltar ao Step 02.
-- **"[número] + ajuste"** → Registrar o ajuste junto com a seleção em `user_notes` no selected-story.yaml
+- **"search more"** → Ask the Researcher to run new searches from different perspectives. Return to Step 02.
+- **"[number] + adjustment"** → Record the adjustment alongside the selection in `user_notes` in selected-story.yaml

@@ -2,84 +2,84 @@
 task: "implement-fixes"
 order: 1
 agent: fixer
-input: "output/priority-matrix.md (itens aprovados) + crawl-issues.md + gsc-analysis.md"
+input: "output/priority-matrix.md (approved items) + crawl-issues.md + gsc-analysis.md"
 output: "output/fix-log.md"
 ---
 
-# Task: Implementação de Correções Técnicas
+# Task: Technical Fix Implementation
 
 ## Process
 
-1. **Filtrar pelos itens aprovados** na `priority-matrix.md`. Não implementar nada fora do que
-   o usuário aprovou no checkpoint do Step 05.
+1. **Filter by the approved items** in `priority-matrix.md`. Do not implement anything beyond what
+   the user approved at the Step 05 checkpoint.
 
-2. **Para cada correção**, entregar sem ambiguidade:
-   - **Onde:** arquivo + linha, ou painel de admin específico.
-   - **O que:** código/configuração **antes → depois**.
-   - **Como verificar:** URL de teste no GSC, validador de schema, PageSpeed Insights, etc.
+2. **For each fix**, deliver it unambiguously:
+   - **Where:** file + line, or the specific admin panel.
+   - **What:** code/configuration **before → after**.
+   - **How to verify:** a test URL in GSC, a schema validator, PageSpeed Insights, etc.
 
-3. **Adaptar por plataforma:**
+3. **Adapt per platform:**
    - **WordPress:** Yoast/RankMath (meta), `.htaccess` (redirects), `functions.php` (canonicals).
    - **Next.js:** `generateMetadata`/`next/head` (meta), `next.config.js` (redirects).
-   - **Shopify:** `theme.liquid` (meta), URL redirects no admin.
-   - **Webflow:** SEO settings por página, código custom no head.
-   - **HTML estático:** edição direta + regras de servidor.
+   - **Shopify:** `theme.liquid` (meta), URL redirects in the admin.
+   - **Webflow:** per-page SEO settings, custom code in the head.
+   - **Static HTML:** direct editing + server rules.
 
-4. **Mudanças de indexação em massa** (robots.txt, sitemaps, canonical global) → **apresentar e
-   aguardar aprovação explícita** antes de aplicar.
+4. **Indexing changes at scale** (robots.txt, sitemaps, global canonical) → **present and
+   wait for explicit approval** before applying.
 
-5. **Redirects sempre diretos** — 301 de A→C, nunca cascata A→B→C.
+5. **Always use direct redirects** — 301 from A→C, never a chain A→B→C.
 
-6. **Rollback plan** documentado para cada mudança significativa.
+6. **Rollback plan** documented for each significant change.
 
-7. Marcar cada item como **Aplicado** (quando o usuário deu acesso) ou **Recomendado**
-   (instrução para o usuário aplicar).
+7. Mark each item as **Applied** (when the user granted access) or **Recommended**
+   (an instruction for the user to apply).
 
 ## Output Format
 
 ```yaml
 type: fix_log
 fixes:
-  - error: "[erro corrigido]"
+  - error: "[error fixed]"
     platform: "wordpress | nextjs | shopify | webflow | html"
-    location: "[arquivo/linha ou painel]"
-    before: "[código/config atual]"
-    after: "[código/config novo]"
-    verify: "[como validar]"
-    rollback: "[como reverter]"
-    status: "aplicado | recomendado"
+    location: "[file/line or panel]"
+    before: "[current code/config]"
+    after: "[new code/config]"
+    verify: "[how to validate]"
+    rollback: "[how to revert]"
+    status: "applied | recommended"
     mass_index_change: false
 ```
 
 ## Output Example
 
 ```markdown
-## Correção 1 — Remover noindex acidental (P1)
-**Plataforma:** WordPress (Yoast) · **Status:** Recomendado (requer acesso)
-**Onde:** Yoast → Search Appearance → Taxonomies → Categories
-**Antes:** `Show Categories in search results? = No` (gera `noindex`)
-**Depois:** `= Yes`
-**Verificar:** URL Inspection no GSC nas 12 categorias → "Indexação permitida? Sim"
-**Rollback:** reverter o toggle.
-**Indexação em massa:** sim → confirmado com usuário antes de aplicar.
+## Fix 1 — Remove accidental noindex (P1)
+**Platform:** WordPress (Yoast) · **Status:** Recommended (requires access)
+**Where:** Yoast → Search Appearance → Taxonomies → Categories
+**Before:** `Show Categories in search results? = No` (generates `noindex`)
+**After:** `= Yes`
+**Verify:** URL Inspection in GSC on the 12 categories → "Indexing allowed? Yes"
+**Rollback:** revert the toggle.
+**Indexing at scale:** yes → confirmed with the user before applying.
 
-## Correção 2 — Encadear redirects diretos (P2)
-**Plataforma:** Next.js · **Onde:** next.config.js → redirects()
-**Antes:** /a→/b, /b→/c, /c→/d (cadeia) **Depois:** /a→/d, /b→/d, /c→/d (diretos, 301)
-**Verificar:** `curl -I` retorna 301 direto para /d.
-**Rollback:** restaurar as regras antigas (em comentário no PR).
+## Fix 2 — Flatten redirects to direct (P2)
+**Platform:** Next.js · **Where:** next.config.js → redirects()
+**Before:** /a→/b, /b→/c, /c→/d (chain) **After:** /a→/d, /b→/d, /c→/d (direct, 301)
+**Verify:** `curl -I` returns a direct 301 to /d.
+**Rollback:** restore the old rules (in a comment in the PR).
 ```
 
 ## Quality Criteria
 
-- [ ] Só itens aprovados na matriz foram implementados
-- [ ] Cada correção tem onde + antes/depois + como verificar + rollback
-- [ ] Mudanças de indexação em massa tiveram aprovação explícita
-- [ ] Redirects diretos, sem cascata
-- [ ] Status (aplicado/recomendado) claro por item
+- [ ] Only items approved in the matrix were implemented
+- [ ] Each fix has where + before/after + how to verify + rollback
+- [ ] Indexing changes at scale had explicit approval
+- [ ] Direct redirects, no chains
+- [ ] Status (applied/recommended) clear per item
 
 ## Veto Conditions
 
-- Implementar item não aprovado na matriz → remover
-- Mudança de robots/canonical global sem aprovação explícita → parar e perguntar
-- Redirect em cascata → refazer como direto
+- Implementing an item not approved in the matrix → remove
+- A global robots/canonical change without explicit approval → stop and ask
+- A redirect chain → redo it as direct

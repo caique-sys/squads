@@ -1,6 +1,6 @@
 ---
 step: "13"
-name: "Publicação no Instagram"
+name: "Publish to Instagram"
 type: agent
 agent: publisher
 tasks:
@@ -8,71 +8,71 @@ tasks:
 depends_on: step-12
 ---
 
-# Step 13: Paula Post — Publicação no Instagram
+# Step 13: Paula Post — Publish to Instagram
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar a task validate-publish da Paula Post para publicar o carrossel no Instagram.
+Run Paula Post's validate-publish task to publish the carousel to Instagram.
 
-**ATENÇÃO: Este step só é executado após aprovação explícita do usuário no Step 11.**
+**ATTENTION: This step only runs after explicit user approval in Step 11.**
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/slides/rendered/manifest.json` → lista de imagens prontas para upload
-- `output/carousel-draft.md` → legenda final e hashtags
-- `output/review-final.md` → confirmação de aprovação da qualidade (se Step 12 foi executado)
-- `skills/instagram-publisher/SKILL.md` → protocolo de publicação
+- `output/slides/rendered/manifest.json` → list of images ready for upload
+- `output/carousel-draft.md` → final caption and hashtags
+- `output/review-final.md` → confirmation of quality approval (if Step 12 was run)
+- `skills/instagram-publisher/SKILL.md` → publishing protocol
 
 ## Expected Outputs
 
-- `output/publish-report.md` → relatório completo da publicação com URL do post
+- `output/publish-report.md` → complete publishing report with the post URL
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills:** instagram-publisher (principal), sem outras skills
+- **Mode:** Inline
+- **Skills:** instagram-publisher (primary), no other skills
 
 ## Quality Gate
 
-Antes de iniciar o processo de publicação:
-- [ ] manifest.json tem ready_to_publish: true
-- [ ] Aprovação do usuário no Step 11 foi registrada
-- [ ] Se Step 12 foi executado: review-final.md tem veredicto APPROVE
+Before starting the publishing process:
+- [ ] manifest.json has ready_to_publish: true
+- [ ] User approval in Step 11 was recorded
+- [ ] If Step 12 was run: review-final.md has an APPROVE verdict
 
-Se qualquer gate falhar, PARAR e reportar ao usuário. Nunca publicar sem todos os gates passando.
+If any gate fails, STOP and report to the user. Never publish without all gates passing.
 
-## Após a Publicação
+## After Publishing
 
-### Sucesso:
+### Success:
 ```
-🎉 Carrossel publicado no Instagram!
+🎉 Carousel published to Instagram!
 
-📱 URL do post: https://www.instagram.com/p/[id]/
-⏰ Publicado em: YYYY-MM-DD HH:MM (horário de Brasília)
-📊 Slides publicados: N
+📱 Post URL: https://www.instagram.com/p/[id]/
+⏰ Published at: YYYY-MM-DD HH:MM (Brasília time)
+📊 Slides published: N
 
-O relatório completo está salvo em output/publish-report.md.
+The complete report is saved in output/publish-report.md.
 
-Quer criar um novo carrossel?
+Want to create a new carousel?
 ```
 
-### Falha:
+### Failure:
 ```
-❌ Falha na publicação.
+❌ Publishing failed.
 
-Erro: [mensagem exata da API]
-Causa provável: [análise]
-O que fazer agora: [próximo passo específico]
+Error: [exact API message]
+Likely cause: [analysis]
+What to do now: [specific next step]
 
-Os arquivos estão salvos em output/ e podem ser publicados
-manualmente ou após corrigir o problema.
+The files are saved in output/ and can be published
+manually or after fixing the problem.
 ```
 
 ## Post-Execution: Memory Update
 
-Após publicação bem-sucedida, registrar em `_memory/memories.md`:
-- Data e título do carrossel publicado
-- Notícia fonte + ângulo utilizado
-- Score da revisão (se Step 12 foi executado)
-- URL do post
-- Observações sobre o que funcionou bem
+After successful publishing, record in `_memory/memories.md`:
+- Date and title of the published carousel
+- Source story + angle used
+- Review score (if Step 12 was run)
+- Post URL
+- Notes on what worked well

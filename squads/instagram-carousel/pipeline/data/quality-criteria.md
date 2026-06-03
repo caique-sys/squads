@@ -6,115 +6,115 @@
 
 ## Scoring System
 
-Cada critério é avaliado em escala 1-10.
-- **APPROVE**: Média ≥ 7/10 e nenhum critério abaixo de 4/10
-- **REJECT**: Média < 7/10 OU qualquer critério abaixo de 4/10
-- **Critério com peso 1.5×**: Scroll-Stop Test (critério prioritário definido na calibração)
+Each criterion is rated on a 1-10 scale.
+- **APPROVE**: Average ≥ 7/10 and no criterion below 4/10
+- **REJECT**: Average < 7/10 OR any criterion below 4/10
+- **Criterion with 1.5× weight**: Scroll-Stop Test (the priority criterion defined in the calibration)
 
 ---
 
 ## Copy Quality Criteria
 
-### C1: Scroll-Stop Test ⭐ (PESO 1.5×)
-**Pergunta:** O slide 1 faria uma pessoa parar de scrollar no feed?
-- 9-10: Dado surpreendente + visual impactante. Para qualquer scroll sem esforço.
-- 7-8: Hook forte, mas pode ser melhorado. Para a maioria dos scrolls.
-- 5-6: Hook mediano. Apenas pessoas já interessadas no tema parariam.
-- 3-4: Hook genérico. Não para scroll. Começa com apresentação ou "hoje vamos falar".
-- 1-2: Nenhum hook. Slide 1 é decorativo ou apenas nome/logo.
+### C1: Scroll-Stop Test ⭐ (WEIGHT 1.5×)
+**Question:** Would slide 1 make a person stop scrolling in the feed?
+- 9-10: Surprising data + an impactful visual. Stops any scroll effortlessly.
+- 7-8: Strong hook, but could be improved. Stops most scrolls.
+- 5-6: Average hook. Only people already interested in the topic would stop.
+- 3-4: Generic hook. Doesn't stop the scroll. Starts with an introduction or "today we're going to talk about".
+- 1-2: No hook. Slide 1 is decorative or just a name/logo.
 
-**Veto condition**: Score ≤ 3 → REJECT automático independente das demais notas.
+**Veto condition**: Score ≤ 3 → automatic REJECT regardless of the other scores.
 
 ### C2: Data Integrity
-**Pergunta:** Todas as afirmações factuais têm dado concreto ou fonte identificável?
-- 9-10: Todos os dados têm fonte clara. Números específicos (não "a maioria" ou "muitos").
-- 7-8: Maioria dos dados tem fonte. Um ou dois pontos são opinião claramente marcada.
-- 5-6: Mix de dados e afirmações não verificadas, mas a essência é correta.
-- 3-4: Afirmações factuais sem evidência. "Todo mundo sabe que..." ou "É fato que..."
-- 1-2: Dados inventados ou absolutamente não verificáveis.
+**Question:** Do all factual claims have concrete data or an identifiable source?
+- 9-10: All data has a clear source. Specific numbers (not "most" or "many").
+- 7-8: Most data has a source. One or two points are clearly marked as opinion.
+- 5-6: A mix of data and unverified claims, but the essence is correct.
+- 3-4: Factual claims without evidence. "Everyone knows that..." or "It's a fact that..."
+- 1-2: Invented or entirely unverifiable data.
 
 ### C3: Story Coherence
-**Pergunta:** Os slides contam uma história coerente do início ao fim?
-- 9-10: Cada slide é consequência do anterior. Narrativa clara com começo, meio e fim.
-- 7-8: Boa progressão com uma ou duas transições que poderiam ser mais suaves.
-- 5-6: Maioria dos slides conectados, mas alguns parecem isolados.
-- 3-4: Slides desconectados. Poderiam ser embaralhados sem perda de sentido.
-- 1-2: Slides aleatórios. Nenhuma narrativa identificável.
+**Question:** Do the slides tell a coherent story from start to finish?
+- 9-10: Each slide is a consequence of the previous one. A clear narrative with a beginning, middle, and end.
+- 7-8: Good progression with one or two transitions that could be smoother.
+- 5-6: Most slides are connected, but some feel isolated.
+- 3-4: Disconnected slides. They could be shuffled with no loss of meaning.
+- 1-2: Random slides. No identifiable narrative.
 
-### C4: Reflexão Final
-**Pergunta:** O penúltimo ou último slide de conteúdo entrega uma reflexão memorável?
-- 9-10: Reflexão que "toca na alma" — provoca o leitor de forma construtiva e memorável.
-- 7-8: Reflexão presente e relevante, mas poderia ser mais impactante.
-- 5-6: Tentativa de reflexão mas vaga ou previsível.
-- 3-4: Sem momento de reflexão. O carrossel termina o conteúdo sem impacto emocional.
-- 1-2: O carrossel vai direto para o CTA sem entrega emocional.
+### C4: Final Reflection
+**Question:** Does the second-to-last or last content slide deliver a memorable reflection?
+- 9-10: A reflection that "touches the soul" — provokes the reader constructively and memorably.
+- 7-8: Reflection present and relevant, but could be more impactful.
+- 5-6: An attempt at reflection, but vague or predictable.
+- 3-4: No moment of reflection. The carousel ends its content without emotional impact.
+- 1-2: The carousel goes straight to the CTA with no emotional payoff.
 
 ### C5: CTA Specificity
-**Pergunta:** O CTA é específico, acionável e conectado ao conteúdo?
-- 9-10: CTA específico e inteligente. "Salva pra aplicar amanhã" / "Comenta o número do passo que você vai começar"
-- 7-8: CTA presente e específico, mas poderia ser mais criativo ou conectado ao conteúdo.
-- 5-6: CTA genérico mas existente. "Salve este post" sem contextualização.
-- 3-4: CTA de auto-promoção desconectada. "Nos siga para mais".
-- 1-2: Sem CTA.
+**Question:** Is the CTA specific, actionable, and connected to the content?
+- 9-10: A specific, smart CTA. "Save it to apply tomorrow" / "Comment the number of the step you'll start with"
+- 7-8: CTA present and specific, but could be more creative or connected to the content.
+- 5-6: A generic but present CTA. "Save this post" with no context.
+- 3-4: A disconnected self-promotion CTA. "Follow us for more".
+- 1-2: No CTA.
 
 ### C6: Brand Voice Alignment
-**Pergunta:** O copy está no tom aprovado (didático, dados reais, reflexão profunda)?
-- 9-10: Tom perfeitamente alinhado. Lê exatamente como Sem Codar soa.
-- 7-8: Majoritariamente alinhado. Um ou dois momentos poderiam ser mais "Sem Codar".
-- 5-6: Tom correto mas escrita genérica. Poderia ser de qualquer marca.
-- 3-4: Tom errado. Muito formal, muito casual, ou copy vazia sem substância.
-- 1-2: Tom completamente fora do padrão da marca.
+**Question:** Is the copy in the approved tone (educational, real data, deep reflection)?
+- 9-10: Tone perfectly aligned. Reads exactly like Sem Codar sounds.
+- 7-8: Mostly aligned. One or two moments could be more "Sem Codar".
+- 5-6: Correct tone but generic writing. Could be from any brand.
+- 3-4: Wrong tone. Too formal, too casual, or empty copy with no substance.
+- 1-2: Tone completely off the brand standard.
 
 ---
 
 ## Visual Quality Criteria
 
 ### V1: Design System Consistency
-**Pergunta:** Todos os slides usam o mesmo sistema de design (cores, fontes, espaçamento)?
-- 9-10: Sistema perfeitamente consistente. Qualquer slide reconhecível como parte do carrossel.
-- 7-8: Consistência alta com uma ou duas pequenas variações aceitáveis.
-- 5-6: Maioria consistente mas alguns slides "fogem" do sistema.
-- 3-4: Inconsistências visíveis. Fontes ou cores diferentes sem justificativa.
-- 1-2: Sem sistema de design. Cada slide parece de um carrossel diferente.
+**Question:** Do all slides use the same design system (colors, fonts, spacing)?
+- 9-10: A perfectly consistent system. Any slide is recognizable as part of the carousel.
+- 7-8: High consistency with one or two acceptable minor variations.
+- 5-6: Mostly consistent but some slides "stray" from the system.
+- 3-4: Visible inconsistencies. Different fonts or colors with no justification.
+- 1-2: No design system. Each slide looks like it's from a different carousel.
 
 ### V2: Readability
-**Pergunta:** O texto é legível em tela de celular (tamanho mínimo de fonte respeitado)?
-- 9-10: Todos os textos ≥ 28px body, ≥ 56px hero. Contraste WCAG AA em todos os slides.
-- 7-8: Maioria dentro dos limites. Um ou dois elementos borderline mas legíveis.
-- 5-6: Alguns textos abaixo do mínimo mas ainda legíveis em telas maiores.
-- 3-4: Textos claramente muito pequenos para tela de celular.
-- 1-2: Ilegível em mobile.
+**Question:** Is the text legible on a phone screen (minimum font size respected)?
+- 9-10: All text ≥ 28px body, ≥ 56px hero. WCAG AA contrast on every slide.
+- 7-8: Mostly within the limits. One or two borderline but legible elements.
+- 5-6: Some text below the minimum but still legible on larger screens.
+- 3-4: Text clearly too small for a phone screen.
+- 1-2: Illegible on mobile.
 
 ### V3: Visual Impact (Bold & Colorful)
-**Pergunta:** O visual é bold, colorido e impactante — adequado para audiência tech/IA?
-- 9-10: Visual que para o scroll. Alto contraste, energia visual, slides memoráveis.
-- 7-8: Visual forte e coerente com a identidade definida.
-- 5-6: Visual mediano. Nem fraco nem impactante.
-- 3-4: Visual fraco ou sem identidade. Genérico e sem personalidade.
-- 1-2: Visual que ativamente prejudica o conteúdo.
+**Question:** Is the visual bold, colorful, and impactful — suited to a tech/AI audience?
+- 9-10: A visual that stops the scroll. High contrast, visual energy, memorable slides.
+- 7-8: A strong visual, coherent with the defined identity.
+- 5-6: An average visual. Neither weak nor impactful.
+- 3-4: A weak visual or one with no identity. Generic and without personality.
+- 1-2: A visual that actively undermines the content.
 
 ---
 
 ## Technical Quality Criteria (Publishing)
 
 ### T1: Image Specs
-- [ ] Formato: JPEG (ou PNG aceito)
-- [ ] Dimensões consistentes entre todos os slides
-- [ ] Tamanho máximo: 30MB por arquivo
-- [ ] Número de slides: 2-10
+- [ ] Format: JPEG (or PNG accepted)
+- [ ] Consistent dimensions across all slides
+- [ ] Max size: 30MB per file
+- [ ] Number of slides: 2-10
 
 ### T2: Caption
-- [ ] Comprimento: máximo 2.200 caracteres
-- [ ] Hashtags: 5-8 ao final (nunca na legenda principal)
-- [ ] Abertura: primeiras 125 chars devem incluir o hook principal
+- [ ] Length: maximum 2,200 characters
+- [ ] Hashtags: 5-8 at the end (never in the main caption)
+- [ ] Opening: the first 125 chars must include the main hook
 
 ---
 
 ## Veto Conditions (Auto-REJECT)
 
-1. **Slide 1 começa com o nome da marca ou "Hoje vamos falar sobre"** — destruição garantida do scroll-stop test
-2. **Afirmação factual central sem dado ou fonte** — falha de integridade editorial
-3. **Menos de 6 slides ou mais de 10 slides** — fora do range de performance ótima
-4. **Caption com mais de 2.200 caracteres** — falha técnica de API
-5. **HTML não renderizável ou texto cortado nos slides** — falha de design técnica
-6. **Todos os slides com mesmo layout sem variação** — carrossel visualmente monótono
+1. **Slide 1 starts with the brand name or "Today we're going to talk about"** — guaranteed destruction of the scroll-stop test
+2. **A central factual claim with no data or source** — editorial integrity failure
+3. **Fewer than 6 slides or more than 10 slides** — outside the optimal performance range
+4. **Caption over 2,200 characters** — API technical failure
+5. **Non-renderable HTML or clipped text in the slides** — technical design failure
+6. **All slides with the same layout and no variation** — a visually monotonous carousel

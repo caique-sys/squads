@@ -1,49 +1,49 @@
 ---
 step: "02"
-name: "Execução do Crawl (Screaming Frog MCP)"
+name: "Crawl Execution (Screaming Frog MCP)"
 type: agent
 agent: crawler
 outputFile: squads/technical-seo/output/crawl-export/
 ---
 
-# Step 02: Execução do Crawl com Screaming Frog (MCP)
+# Step 02: Crawl Execution with Screaming Frog (MCP)
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Ativar o **Carlos Crawler** (🕷️) para executar o crawl real do site usando o servidor MCP
-nativo do Screaming Frog SEO Spider. Este step **produz os dados**; o Step 03 os analisa.
+Activate **Carlos Crawler** (🕷️) to run a real crawl of the site using the native MCP
+server of Screaming Frog SEO Spider. This step **produces the data**; Step 03 analyzes it.
 
-Executar a task: `agents/crawler/tasks/run-screaming-frog-crawl.md`.
+Run the task: `agents/crawler/tasks/run-screaming-frog-crawl.md`.
 
-Pré-requisito: a skill **screaming-frog** (`skills/screaming-frog/SKILL.md`). Leia-a se ainda
-não conhece os nomes das tools (`sf_*`) e as limitações.
+Prerequisite: the **screaming-frog** skill (`skills/screaming-frog/SKILL.md`). Read it if you
+don't yet know the tool names (`sf_*`) and the limitations.
 
 ## Inputs
 
-- `output/intake-brief.md` — domínio, modo de crawl (headless vs. GUI), limites de escopo.
+- `output/intake-brief.md` — domain, crawl mode (headless vs. GUI), scope limits.
 
-## Procedimento (resumo — detalhe na task)
+## Procedure (summary — details in the task)
 
-1. **Validar a conexão** com `sf_list_crawls`. Se falhar, parar e instruir o usuário
-   (app aberto? v24+? licença? Configuration → MCP Server habilitado?). **Não** estimar dados.
-2. **Iniciar o crawl** conforme o modo definido no brief:
-   - **Headless:** `sf_crawl(url=...)` com os limites de escopo aplicáveis.
-   - **GUI/JS:** o usuário rodou o crawl na GUI; carregar com `sf_load_crawl`.
-3. **Monitorar** com `sf_crawl_progress` até 100% (sites grandes levam minutos — avisar o usuário).
-4. **Exportar os relatórios-chave** (`sf_list_available_reports` → `sf_generate_report`) e os
-   dados brutos (`sf_export_seo_element_urls` / `sf_generate_bulk_export`) para
+1. **Validate the connection** with `sf_list_crawls`. If it fails, stop and instruct the user
+   (is the app open? v24+? license? Configuration → MCP Server enabled?). Do **not** estimate data.
+2. **Start the crawl** according to the mode defined in the brief:
+   - **Headless:** `sf_crawl(url=...)` with the applicable scope limits.
+   - **GUI/JS:** the user ran the crawl in the GUI; load it with `sf_load_crawl`.
+3. **Monitor** with `sf_crawl_progress` until 100% (large sites take minutes — warn the user).
+4. **Export the key reports** (`sf_list_available_reports` → `sf_generate_report`) and the
+   raw data (`sf_export_seo_element_urls` / `sf_generate_bulk_export`) to
    `output/crawl-export/`.
-5. **Registrar o sumário do crawl** (URLs encontradas, % por response code, tempo) em
+5. **Record the crawl summary** (URLs found, % by response code, time) in
    `output/crawl-export/crawl-summary.md`.
 
-## Checkpoint humano implícito
+## Implicit Human Checkpoint
 
-Se o crawl exceder os limites de escopo ou o site exigir JS rendering não previsto no brief,
-**pausar e confirmar com o usuário** antes de continuar — não desperdiçar tempo/banda.
+If the crawl exceeds the scope limits or the site requires JS rendering not anticipated in the brief,
+**pause and confirm with the user** before continuing — don't waste time/bandwidth.
 
-## Output esperado
+## Expected Output
 
-- `output/crawl-export/` com os relatórios e exports brutos do Screaming Frog.
-- `output/crawl-export/crawl-summary.md` com os números do crawl.
+- `output/crawl-export/` with the Screaming Frog reports and raw exports.
+- `output/crawl-export/crawl-summary.md` with the crawl numbers.
 
-Avançar para o Step 03 (Análise de Crawl).
+Proceed to Step 03 (Crawl Analysis).

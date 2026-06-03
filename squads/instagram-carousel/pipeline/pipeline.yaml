@@ -1,24 +1,24 @@
-name: "Pipeline — Fábrica de Carrosséis"
+name: "Pipeline — Carousel Factory"
 version: "2.1.0"
 created: "2026-03-03"
 updated: "2026-03-17"
 squad: "instagram-carousel"
 
 description: >
-  Pipeline completo para transformar um tema em carrossel de Instagram publicado
-  automaticamente. 7 checkpoints de controle garantem que o usuário aprova cada
-  decisão crítica antes de avançar.
+  Complete pipeline to transform a topic into an Instagram carousel published
+  automatically. 7 control checkpoints ensure the user approves every
+  critical decision before moving forward.
 
 mode: "alta-performance"
 
 steps:
   - id: step-01
-    name: "Entrada de Conteúdo"
+    name: "Content Input"
     type: checkpoint
     file: steps/step-01-input-content.md
 
   - id: step-02
-    name: "Pesquisa de Notícias"
+    name: "News Research"
     type: agent
     agent: researcher
     tasks:
@@ -27,13 +27,13 @@ steps:
     depends_on: step-01
 
   - id: step-03
-    name: "Seleção de Notícia"
+    name: "News Selection"
     type: checkpoint
     file: steps/step-03-select-story.md
     depends_on: step-02
 
   - id: step-04
-    name: "Geração de Ângulos"
+    name: "Angle Generation"
     type: agent
     agent: copywriter
     tasks:
@@ -42,13 +42,13 @@ steps:
     depends_on: step-03
 
   - id: step-05
-    name: "Seleção de Ângulo"
+    name: "Angle Selection"
     type: checkpoint
     file: steps/step-05-select-angle.md
     depends_on: step-04
 
   - id: step-06
-    name: "Criação do Copy"
+    name: "Copy Creation"
     type: agent
     agent: copywriter
     tasks:
@@ -58,13 +58,13 @@ steps:
     depends_on: step-05
 
   - id: step-07
-    name: "Aprovação do Texto"
+    name: "Copy Approval"
     type: checkpoint
     file: steps/step-07-approve-copy.md
     depends_on: step-06
 
   - id: step-08
-    name: "Proposta Visual"
+    name: "Visual Proposal"
     type: agent
     agent: image-designer
     tasks:
@@ -73,13 +73,13 @@ steps:
     depends_on: step-07
 
   - id: step-09
-    name: "Seleção de Identidade Visual"
+    name: "Visual Identity Selection"
     type: checkpoint
     file: steps/step-09-select-visual.md
     depends_on: step-08
 
   - id: step-10
-    name: "Criação dos Slides"
+    name: "Slide Creation"
     type: agent
     agent: image-designer
     tasks:
@@ -89,13 +89,13 @@ steps:
     depends_on: step-09
 
   - id: step-11
-    name: "Aprovação das Imagens"
+    name: "Image Approval"
     type: checkpoint
     file: steps/step-11-approve-images.md
     depends_on: step-10
 
   - id: step-12
-    name: "Revisão de Qualidade"
+    name: "Quality Review"
     type: agent
     agent: reviewer
     optional: true
@@ -106,7 +106,7 @@ steps:
     depends_on: step-11
 
   - id: step-13
-    name: "Publicação no Instagram"
+    name: "Publish to Instagram"
     type: agent
     agent: publisher
     tasks:
@@ -115,7 +115,7 @@ steps:
     depends_on: step-12
 
   - id: step-14
-    name: "Fechar Task no ClickUp"
+    name: "Close Task in ClickUp"
     type: agent
     agent: pm
     squad_integration: project-management
@@ -123,12 +123,12 @@ steps:
     depends_on: step-13
 
 checkpoints:
-  - step-01  # Input: tema + prazo
-  - step-03  # Seleção de notícia
-  - step-05  # Seleção de ângulo
-  - step-07  # Aprovação do texto
-  - step-09  # Seleção de identidade visual
-  - step-11  # Aprovação das imagens
+  - step-01  # Input: topic + deadline
+  - step-03  # News selection
+  - step-05  # Angle selection
+  - step-07  # Copy approval
+  - step-09  # Visual identity selection
+  - step-11  # Image approval
 
 output:
   artifacts:

@@ -5,21 +5,21 @@ updated: "2026-06-03"
 squad: "technical-seo"
 
 description: >
-  Pipeline de auditoria técnica SEO: execução do crawl com Screaming Frog (MCP),
-  análise de crawl, análise do GSC, priorização de erros, implementação de
-  correções e relatório técnico. O crawl real é executado dentro do fluxo via o
-  servidor MCP nativo do Screaming Frog SEO Spider (v24+).
+  Technical SEO audit pipeline: crawl execution with Screaming Frog (MCP),
+  crawl analysis, GSC analysis, issue prioritization, fix implementation,
+  and a technical report. The actual crawl runs inside the flow via the
+  native MCP server of Screaming Frog SEO Spider (v24+).
 
 mode: "alta-performance"
 
 steps:
   - id: step-01
-    name: "Definição do Escopo Técnico"
+    name: "Technical Scope Definition"
     type: checkpoint
     file: steps/step-01-scope.md
 
   - id: step-02
-    name: "Execução do Crawl (Screaming Frog MCP)"
+    name: "Crawl Execution (Screaming Frog MCP)"
     type: agent
     agent: crawler
     tasks:
@@ -28,7 +28,7 @@ steps:
     depends_on: step-01
 
   - id: step-03
-    name: "Análise de Crawl"
+    name: "Crawl Analysis"
     type: agent
     agent: crawler
     tasks:
@@ -38,7 +38,7 @@ steps:
     depends_on: step-02
 
   - id: step-04
-    name: "Análise do Google Search Console"
+    name: "Google Search Console Analysis"
     type: agent
     agent: gsc-analyst
     tasks:
@@ -48,7 +48,7 @@ steps:
     depends_on: step-01
 
   - id: step-05
-    name: "Priorização de Erros"
+    name: "Issue Prioritization"
     type: checkpoint
     file: steps/step-05-prioritize.md
     depends_on:
@@ -56,7 +56,7 @@ steps:
       - step-04
 
   - id: step-06
-    name: "Implementação de Correções"
+    name: "Fix Implementation"
     type: agent
     agent: fixer
     tasks:
@@ -66,7 +66,7 @@ steps:
     depends_on: step-05
 
   - id: step-07
-    name: "Relatório Técnico SEO"
+    name: "Technical SEO Report"
     type: agent
     agent: reporter
     tasks:
@@ -75,7 +75,7 @@ steps:
     depends_on: step-06
 
   - id: step-08
-    name: "Fechar Task no ClickUp"
+    name: "Close Task in ClickUp"
     type: agent
     agent: pm
     squad_integration: project-management
@@ -83,16 +83,16 @@ steps:
     depends_on: step-07
 
 checkpoints:
-  - step-01  # Escopo: domínio, tipo de auditoria, JS rendering, acesso GSC
-  - step-05  # Priorização: quais erros corrigir primeiro
+  - step-01  # Scope: domain, audit type, JS rendering, GSC access
+  - step-05  # Prioritization: which issues to fix first
 
-# Pré-requisito de skill para o step-02 (execução do crawl)
+# Skill prerequisite for step-02 (crawl execution)
 requires_skill:
-  - screaming-frog  # SEO Spider v24+ com Configuration > MCP Server habilitado
+  - screaming-frog  # SEO Spider v24+ with Configuration > MCP Server enabled
 
 output:
   artifacts:
-    - output/crawl-export/        # exportações brutas do Screaming Frog
+    - output/crawl-export/        # raw exports from Screaming Frog
     - output/crawl-issues.md
     - output/gsc-analysis.md
     - output/priority-matrix.md

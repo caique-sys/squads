@@ -2,110 +2,110 @@
 task: "Generate Angles"
 order: 1
 input:
-  - selected_story: Notícia escolhida pelo usuário (lida de output/selected-story.yaml)
-  - domain_framework: pipeline/data/domain-framework.md (framework de ângulos)
+  - selected_story: News item chosen by the user (read from output/selected-story.yaml)
+  - domain_framework: pipeline/data/domain-framework.md (angle framework)
   - company_context: _opensquad/_memory/company.md
   - tone_of_voice: pipeline/data/tone-of-voice.md
 output:
-  - insights_brief: Fatos e tensão central extraídos da notícia (output/insights-brief.yaml)
-  - angles_brief: 5 ângulos virais distintos com hook rascunho (output/angles-brief.yaml)
+  - insights_brief: Core facts and tension extracted from the news (output/insights-brief.yaml)
+  - angles_brief: 5 distinct viral angles with a draft hook (output/angles-brief.yaml)
 ---
 
 # Generate Angles
 
-Lê a notícia selecionada, extrai os insights mais fortes e gera 5 ângulos virais distintos para o carrossel de Instagram. Esta task combina pesquisa e criatividade editorial — o Copywriter sabe quais fatos extrair porque já sabe como vai enquadrá-los.
+Read the selected news item, extract the strongest insights, and generate 5 distinct viral angles for the Instagram carousel. This task combines research and editorial creativity — the Copywriter knows which facts to extract because they already know how they will frame them.
 
 ## Process
 
-### Parte 1: Extrair Insights da Notícia
+### Part 1: Extract Insights from the News
 
-1. **Acessar a notícia.** Usar web_fetch na URL de `output/selected-story.yaml` para ler o conteúdo completo. Se a URL não estiver acessível, usar o summary do selected-story.yaml como base.
+1. **Access the news item.** Use web_fetch on the URL from `output/selected-story.yaml` to read the full content. If the URL is not accessible, use the summary from selected-story.yaml as a basis.
 
-2. **Inventariar todos os dados concretos.** Extrair: estatísticas, percentuais, datas, nomes, empresas, quantidades, prazos, resultados. Registrar cada um com contexto.
+2. **Inventory every concrete data point.** Extract: statistics, percentages, dates, names, companies, quantities, deadlines, results. Record each one with its context.
 
-3. **Identificar o fato central (core tension).** O fato mais surpreendente, contraintuitivo ou revelador. É a "virada" que pode mudar a perspectiva do leitor.
+3. **Identify the core tension.** The most surprising, counterintuitive, or revealing fact. It is the "turn" that can shift the reader's perspective.
 
-4. **Selecionar hook candidates.** Os 3-5 dados mais fortes para o slide 1. Priorizar: números impactantes, revelações contraintuitivas, paradoxos.
+4. **Select hook candidates.** The 3-5 strongest data points for slide 1. Prioritize: impactful numbers, counterintuitive revelations, paradoxes.
 
-5. **Salvar em `output/insights-brief.yaml`.**
+5. **Save to `output/insights-brief.yaml`.**
 
-### Parte 2: Gerar 5 Ângulos Virais
+### Part 2: Generate 5 Viral Angles
 
-6. **Consultar o angle framework.** Ler `pipeline/data/domain-framework.md` para os tipos de ângulo disponíveis.
+6. **Consult the angle framework.** Read `pipeline/data/domain-framework.md` for the available angle types.
 
-7. **Construir exatamente 5 ângulos distintos.** Cada ângulo é a MESMA notícia contada com uma lente emocional diferente. Para cada um:
-   - Título (2-4 palavras que capturam a lente emocional)
-   - Tipo (Revelador / Comparativo / Pergunta Incômoda / Tendência / Passo a Passo)
-   - Hook rascunho para slide 1 (usando o dado âncora mais adequado para esse ângulo)
-   - Estrutura sugerida de slides (slide 2 a slide N)
-   - Trigger emocional primário
-   - Força e risco do ângulo
+7. **Build exactly 5 distinct angles.** Each angle is the SAME news item told through a different emotional lens. For each one:
+   - Title (2-4 words that capture the emotional lens)
+   - Type (Revelatory / Comparative / Uncomfortable Question / Trend / Step-by-Step)
+   - Draft hook for slide 1 (using the anchor data point best suited to that angle)
+   - Suggested slide structure (slide 2 through slide N)
+   - Primary emotional trigger
+   - The angle's strength and risk
 
-8. **Selecionar o ângulo recomendado.** Com base na audiência da empresa, indicar qual tem maior potencial. Justificar.
+8. **Select the recommended angle.** Based on the company's audience, indicate which one has the greatest potential. Justify it.
 
-9. **Salvar em `output/angles-brief.yaml`.**
+9. **Save to `output/angles-brief.yaml`.**
 
 ## Output Format — insights-brief.yaml
 
 ```yaml
-source_title: "Título da notícia"
+source_title: "News title"
 source_url: "URL"
 source_date: "YYYY-MM-DD"
 
 key_facts:
-  - fact: "Afirmação factual exata"
-    data: "Número ou dado específico"
-    source: "Nome da fonte"
+  - fact: "Exact factual claim"
+    data: "Specific number or data point"
+    source: "Source name"
     confidence: "HIGH | MEDIUM | LOW"
 
-core_tension: "A revelação ou conflito central — a 'virada' do conteúdo"
+core_tension: "The central revelation or conflict — the 'turn' of the content"
 
 hook_candidates:
-  - data: "Dado específico"
-    hook_draft: "Rascunho de como poderia aparecer no slide 1"
-    emotional_trigger: "SURPRESA | FOMO | DISSONÂNCIA | URGÊNCIA | CURIOSIDADE"
+  - data: "Specific data point"
+    hook_draft: "Draft of how it could appear on slide 1"
+    emotional_trigger: "SURPRISE | FOMO | DISSONANCE | URGENCY | CURIOSITY"
 ```
 
 ## Output Format — angles-brief.yaml
 
 ```yaml
-content_summary: "Resumo da notícia em 1 linha"
+content_summary: "One-line summary of the news"
 
 angles:
   - id: 1
-    title: "Nome do ângulo"
-    type: "Revelador | Comparativo | Pergunta Incômoda | Tendência | Passo a Passo"
-    emotional_trigger: "SURPRESA | FOMO | DISSONÂNCIA | URGÊNCIA"
+    title: "Angle name"
+    type: "Revelatory | Comparative | Uncomfortable Question | Trend | Step-by-Step"
+    emotional_trigger: "SURPRISE | FOMO | DISSONANCE | URGENCY"
     hook_draft: |
-      [Rascunho completo do slide 1 — 2-4 linhas]
+      [Full draft of slide 1 — 2-4 lines]
     slide_structure:
-      - slide_2: "Tema do slide 2"
-      - slide_3: "Tema do slide 3"
-      - slide_4: "Tema do slide 4"
-      - slide_5: "Tema do slide 5"
-      - slide_6: "Reflexão"
+      - slide_2: "Slide 2 theme"
+      - slide_3: "Slide 3 theme"
+      - slide_4: "Slide 4 theme"
+      - slide_5: "Slide 5 theme"
+      - slide_6: "Reflection"
       - slide_7: "CTA"
-    strength: "Por que esse ângulo funciona para essa audiência"
-    weakness: "Risco ou limitação desse ângulo"
+    strength: "Why this angle works for this audience"
+    weakness: "The risk or limitation of this angle"
 
 recommended_angle: 1
-recommendation_reason: "Justificativa baseada na audiência da empresa"
+recommendation_reason: "Justification based on the company's audience"
 ```
 
 ## Quality Criteria
 
-- [ ] insights-brief.yaml tem pelo menos 3 key_facts com dados concretos
-- [ ] core_tension captura a "virada" mais impactante, não é paráfrase genérica
-- [ ] angles-brief.yaml tem exatamente 5 ângulos
-- [ ] Os 5 ângulos são tipos distintos — não dois "Reveladores" com palavras diferentes
-- [ ] Cada hook_draft usa dado específico do brief (nunca afirmação vaga)
-- [ ] Ângulo recomendado tem justificativa baseada na audiência da empresa
-- [ ] Strengths e weaknesses são honestos — não todos perfeitos sem risco
+- [ ] insights-brief.yaml has at least 3 key_facts with concrete data
+- [ ] core_tension captures the most impactful "turn", not a generic paraphrase
+- [ ] angles-brief.yaml has exactly 5 angles
+- [ ] The 5 angles are distinct types — not two "Revelatory" angles with different wording
+- [ ] Each hook_draft uses a specific data point from the brief (never a vague claim)
+- [ ] The recommended angle has a justification based on the company's audience
+- [ ] Strengths and weaknesses are honest — not all perfect and risk-free
 
 ## Veto Conditions
 
-Rejeitar e refazer se:
-1. Dois ou mais ângulos são essencialmente o mesmo com redação diferente
-2. Algum hook_draft não usa dado específico do brief
-3. O core_tension é uma paráfrase genérica, não a tensão real
-4. Menos de 5 ângulos gerados
+Reject and redo if:
+1. Two or more angles are essentially the same with different wording
+2. Any hook_draft does not use a specific data point from the brief
+3. The core_tension is a generic paraphrase rather than the real tension
+4. Fewer than 5 angles generated

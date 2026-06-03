@@ -1,10 +1,10 @@
 name: "Paid Traffic Strategy"
 code: "paid-traffic"
 description: >
-  Time especializado em estratégia e gestão de tráfego pago para Google Ads e Meta Ads.
-  Planeja campanhas orientadas a conversão, constrói audiências qualificadas, direciona
-  criativos de alta performance, otimiza continuamente para maximizar ROAS e minimizar CPA.
-  Opera sempre em parceria com o usuário para configuração e acesso às plataformas.
+  A team specialized in paid traffic strategy and management for Google Ads and Meta Ads.
+  It plans conversion-driven campaigns, builds qualified audiences, directs high-performance
+  creatives, and continuously optimizes to maximize ROAS and minimize CPA.
+  It always works in partnership with the user for platform setup and access.
 icon: "💰"
 version: "1.0.0"
 created: "2026-03-16"
@@ -14,7 +14,7 @@ company: "_opensquad/_memory/company.md"
 preferences: "_opensquad/_memory/preferences.md"
 memory: "_memory/memories.md"
 
-target_audience: "Clientes da GoodySEO com budget para tráfego pago"
+target_audience: "GoodySEO clients with a budget for paid traffic"
 platform: "Google Ads, Meta Ads (Facebook/Instagram)"
 performance_mode: "alta-performance"
 

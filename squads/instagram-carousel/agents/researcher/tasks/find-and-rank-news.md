@@ -2,56 +2,56 @@
 task: "Find and Rank News"
 order: 1
 input:
-  - research_focus: Tema e período de pesquisa do usuário (lido de output/research-focus.md)
-  - company_context: Perfil da empresa em _opensquad/_memory/company.md
+  - research_focus: The user's research topic and time period (read from output/research-focus.md)
+  - company_context: The company profile in _opensquad/_memory/company.md
 output:
-  - ranked_stories: Lista de 5-7 notícias ranqueadas por potencial viral, salva em output/ranked-stories.yaml
+  - ranked_stories: A list of 5-7 news items ranked by viral potential, saved to output/ranked-stories.yaml
 ---
 
 # Find and Rank News
 
-Recebe o tema e período de pesquisa e encontra as notícias mais interessantes e com maior potencial de engajamento para o público da empresa. Entrega uma lista ranqueada para o usuário escolher.
+Take the research topic and time period and find the most interesting news with the highest engagement potential for the company's audience. Deliver a ranked list for the user to choose from.
 
 ## Process
 
-1. **Ler o research-focus.md.** Identificar o tema exato e o período de pesquisa. Esta é a âncora de toda a busca.
+1. **Read research-focus.md.** Identify the exact topic and the research time period. This is the anchor for the entire search.
 
-2. **Fazer pelo menos 3 buscas com ângulos diferentes.** Exemplos de ângulos de busca para o tema "IA":
-   - Notícias recentes: "IA inteligência artificial notícias [período]"
-   - Dados e pesquisas: "IA relatório estudo dados [período]"
-   - Eventos e lançamentos: "IA ferramenta lançamento novidade [período]"
-   - Adaptar os ângulos conforme o tema específico.
+2. **Run at least 3 searches with different angles.** Example search angles for the topic "AI":
+   - Recent news: "AI artificial intelligence news [period]"
+   - Data and research: "AI report study data [period]"
+   - Events and launches: "AI tool launch release [period]"
+   - Adapt the angles to the specific topic.
 
-3. **Coletar 10-15 candidatos.** Para cada resultado relevante, registrar: título, fonte, URL, data, e um resumo de 1-2 linhas. Focar em fontes verificáveis (veículos de mídia, pesquisas, comunicados oficiais).
+3. **Collect 10-15 candidates.** For each relevant result, record: title, source, URL, date, and a 1-2 line summary. Focus on verifiable sources (media outlets, research studies, official announcements).
 
-4. **Avaliar cada candidato pelo potencial viral.** Para cada notícia, atribuir um `viral_potential_score` de 1-10 baseado em:
-   - **Surpresa/contraintuitivo** (0-3 pts): o dado ou fato vai surpreender o leitor?
-   - **Relevância para o público** (0-3 pts): o público No-Code/IA vai se importar?
-   - **Acionabilidade** (0-2 pts): dá para transformar em conselho prático?
-   - **Atualidade** (0-2 pts): está dentro do período solicitado e é recente?
+4. **Evaluate each candidate's viral potential.** For each news item, assign a `viral_potential_score` from 1-10 based on:
+   - **Surprise/counterintuitive** (0-3 pts): will the data or fact surprise the reader?
+   - **Audience relevance** (0-3 pts): will the No-Code/AI audience care?
+   - **Actionability** (0-2 pts): can it be turned into practical advice?
+   - **Timeliness** (0-2 pts): is it within the requested period and recent?
 
-5. **Selecionar as 5-7 melhores.** Ordenar por `viral_potential_score` decrescente. Se houver empate, preferir a mais recente e a que tem dado numérico verificável.
+5. **Select the 5-7 best.** Sort by `viral_potential_score` descending. In a tie, prefer the more recent one and the one with verifiable numerical data.
 
-6. **Salvar o resultado.** Escrever `output/ranked-stories.yaml` com as notícias ranqueadas.
+6. **Save the result.** Write `output/ranked-stories.yaml` with the ranked news items.
 
 ## Output Format
 
 ```yaml
-research_topic: "Tema pesquisado"
-time_range: "Período pesquisado"
+research_topic: "Researched topic"
+time_range: "Researched period"
 search_date: "YYYY-MM-DD"
 total_found: 12
 
 stories:
   - rank: 1
-    title: "Título exato da notícia"
-    source: "Nome do veículo ou publicação"
-    url: "https://url-da-noticia.com"
+    title: "Exact news title"
+    source: "Outlet or publication name"
+    url: "https://news-url.com"
     date: "YYYY-MM-DD"
-    summary: "Resumo em 2-3 linhas explicando o que é a notícia e por que importa"
+    summary: "A 2-3 line summary explaining what the news is and why it matters"
     viral_potential_score: 9
-    why_interesting: "Frase explicando por que essa notícia vai engajar o público"
-    key_data: "Dado ou número mais forte da notícia (se houver)"
+    why_interesting: "A sentence explaining why this news will engage the audience"
+    key_data: "The strongest data point or number in the news (if any)"
 
   - rank: 2
     title: "..."
@@ -60,46 +60,46 @@ stories:
 ## Output Example
 
 ```yaml
-research_topic: "IA para empreendedores"
-time_range: "Últimas 24 horas"
+research_topic: "AI for entrepreneurs"
+time_range: "Last 24 hours"
 search_date: "2026-03-03"
 total_found: 11
 
 stories:
   - rank: 1
-    title: "OpenAI lança GPT-5 com capacidade de raciocínio 10x superior"
+    title: "OpenAI launches GPT-5 with 10x stronger reasoning capability"
     source: "TechCrunch"
     url: "https://techcrunch.com/2026/03/03/openai-gpt5"
     date: "2026-03-03"
-    summary: "OpenAI lançou o GPT-5 com benchmark de raciocínio matemático 10x acima do GPT-4. O modelo já está disponível via API e no ChatGPT Plus."
+    summary: "OpenAI released GPT-5 with a mathematical reasoning benchmark 10x above GPT-4. The model is already available via the API and in ChatGPT Plus."
     viral_potential_score: 9
-    why_interesting: "Lançamento de produto com dado concreto (10x) + relevante para quem usa IA no dia a dia"
-    key_data: "10x superior em raciocínio matemático"
+    why_interesting: "A product launch with a concrete data point (10x) + relevant for anyone using AI day to day"
+    key_data: "10x stronger at mathematical reasoning"
 
   - rank: 2
-    title: "Pesquisa: 67% dos freelancers brasileiros usam IA mas cobram como se não usassem"
+    title: "Survey: 67% of Brazilian freelancers use AI but charge as if they don't"
     source: "Exame"
     url: "https://exame.com/carreira/freelancers-ia-2026"
     date: "2026-03-02"
-    summary: "Levantamento com 2.400 freelancers mostra que 67% já usam IA para produzir trabalho, mas apenas 12% ajustaram seus preços para cima."
+    summary: "A survey of 2,400 freelancers shows that 67% already use AI to produce work, but only 12% have raised their prices."
     viral_potential_score: 8
-    why_interesting: "Dado surpreendente (67%) + implicação prática direta para freelancers + dissonância cognitiva"
-    key_data: "67% usam IA, só 12% aumentaram preços"
+    why_interesting: "A surprising data point (67%) + a direct practical implication for freelancers + cognitive dissonance"
+    key_data: "67% use AI, only 12% raised prices"
 ```
 
 ## Quality Criteria
 
-- [ ] Pelo menos 3 buscas realizadas com termos diferentes
-- [ ] Todas as URLs foram verificadas (acessíveis e com data dentro do período)
-- [ ] Cada notícia tem viral_potential_score com justificativa coerente
-- [ ] As 5-7 notícias selecionadas são claramente distintas entre si
-- [ ] Pelo menos uma notícia tem dado numérico verificável em key_data
-- [ ] Notícias estão ordenadas por viral_potential_score decrescente
+- [ ] At least 3 searches run with different terms
+- [ ] All URLs verified (accessible and with a date within the period)
+- [ ] Each news item has a viral_potential_score with a coherent justification
+- [ ] The 5-7 selected news items are clearly distinct from one another
+- [ ] At least one news item has verifiable numerical data in key_data
+- [ ] News items are sorted by viral_potential_score descending
 
 ## Veto Conditions
 
-Rejeitar e refazer se:
-1. Menos de 5 notícias encontradas — refazer com termos de busca mais amplos
-2. Todas as notícias são do mesmo veículo ou mesma fonte — diversificar
-3. Alguma URL não está acessível — substituir por notícia verificada
-4. Notícias fora do período solicitado — refazer com filtro de data mais rigoroso
+Reject and redo if:
+1. Fewer than 5 news items found — redo with broader search terms
+2. All news items are from the same outlet or source — diversify
+3. Any URL is not accessible — replace it with a verified news item
+4. News items outside the requested period — redo with a stricter date filter

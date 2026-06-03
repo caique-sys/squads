@@ -2,90 +2,90 @@
 task: "Generate Feedback"
 order: 2
 input:
-  - score_report: output/review-score.md (score e veredicto da tarefa anterior)
+  - score_report: output/review-score.md (score and verdict from the previous task)
   - carousel_draft: output/carousel-draft.md
   - rendered_slides: output/slides/rendered/*.png
 output:
-  - final_review: Relatório de feedback completo consolidado em output/review-final.md
-  - verdict: APPROVE (entrega ao checkpoint) | REJECT (retorna ao agente certo com instruções)
+  - final_review: A complete feedback report consolidated in output/review-final.md
+  - verdict: APPROVE (deliver to the checkpoint) | REJECT (return to the right agent with instructions)
 ---
 
 # Generate Feedback
 
-Consolida o score em um relatório de feedback acionável e entrega o veredicto final para o Pipeline Runner. Se APPROVE, prepara o handoff para o checkpoint. Se REJECT, produz instruções precisas para o agente correto corrigir o problema.
+Consolidate the score into an actionable feedback report and deliver the final verdict to the Pipeline Runner. If APPROVE, prepare the handoff to the checkpoint. If REJECT, produce precise instructions for the correct agent to fix the problem.
 
 ## Process
 
-1. **Ler o score report.** Carregar output/review-score.md. Confirmar o veredicto e entender cada issue identificado.
+1. **Read the score report.** Load output/review-score.md. Confirm the verdict and understand each identified issue.
 
-2. **Condensar o feedback em formato acionável.** O feedback nunca é só "está ruim porque X" — é sempre "está ruim porque X, e para corrigir faça Y especificamente em Z". Cada issue tem um caminho claro de resolução.
+2. **Condense the feedback into an actionable format.** Feedback is never just "it's bad because X" — it is always "it's bad because X, and to fix it do Y specifically in Z". Each issue has a clear path to resolution.
 
-3. **Identificar qual agente deve receber o feedback de rejeição.** Problemas de copy → Carlos Carrossel. Problemas visuais (HTML, design) → Davi Design. Problemas de dados/ângulos → Ângela Ângulo. Nunca redirecionar ao agente errado.
+3. **Identify which agent should receive the rejection feedback.** Copy problems → Carlos Carrossel. Visual problems (HTML, design) → Davi Design. Data/angle problems → Ângela Ângulo. Never redirect to the wrong agent.
 
-4. **Formatar o relatório final.** Combinar score + feedback em output/review-final.md.
+4. **Format the final report.** Combine score + feedback in output/review-final.md.
 
-5. **Entregar o veredicto ao Pipeline Runner.** O veredicto determina o próximo step do pipeline:
-   - APPROVE → Pipeline Runner apresenta ao usuário no checkpoint de aprovação final
-   - REJECT → Pipeline Runner retorna ao agente específico com as instruções de correção
+5. **Deliver the verdict to the Pipeline Runner.** The verdict determines the next step of the pipeline:
+   - APPROVE → the Pipeline Runner presents it to the user at the final approval checkpoint
+   - REJECT → the Pipeline Runner returns it to the specific agent with the correction instructions
 
 ## Output Format
 
-Salvar em `output/review-final.md`:
+Save to `output/review-final.md`:
 
 ```markdown
-# Review Final — [Título do Carrossel]
+# Review Final — [Carousel Title]
 **Reviewer:** Vera Veredito
-**Data:** YYYY-MM-DD
+**Date:** YYYY-MM-DD
 
-## Veredicto Final: APPROVE ✅ | REJECT ❌
+## Final Verdict: APPROVE ✅ | REJECT ❌
 
 ## Score Summary
-- **Scroll-Stop Test:** X/10 (peso 1.5×)
+- **Scroll-Stop Test:** X/10 (weight 1.5×)
 - **Data Integrity:** X/10
 - **Story Coherence:** X/10
-- **Reflexão Final:** X/10
+- **Final Reflection:** X/10
 - **CTA Specificity:** X/10
 - **Brand Voice:** X/10
 - **Design Consistency:** X/10
 - **Readability:** X/10
 - **Visual Impact:** X/10
-- **Média ponderada:** X.X/10
+- **Weighted average:** X.X/10
 
-## ✅ O que está funcionando bem
-- [Ponto forte específico #1]
-- [Ponto forte específico #2]
-- [Ponto forte específico #3]
+## ✅ What is working well
+- [Specific strength #1]
+- [Specific strength #2]
+- [Specific strength #3]
 
-## 🔧 Itens para corrigir (se REJECT)
-### Carlos Carrossel — Correções de Copy
-- **[Issue específico]**: [Onde está, o que está errado, como corrigir]
+## 🔧 Items to fix (if REJECT)
+### Carlos Carrossel — Copy Corrections
+- **[Specific issue]**: [Where it is, what is wrong, how to fix it]
 
-### Davi Design — Correções Visuais
-- **[Issue específico]**: [Onde está, o que está errado, como corrigir]
+### Davi Design — Visual Corrections
+- **[Specific issue]**: [Where it is, what is wrong, how to fix it]
 
-## 📋 Aprovação Condicional (se score ≥ 7.0 com issues menores)
-Se aprovado com ressalvas, listar os melhorias recomendadas (não obrigatórias):
-- [Sugestão de melhoria opcional]
+## 📋 Conditional Approval (if score ≥ 7.0 with minor issues)
+If approved with reservations, list the recommended (non-mandatory) improvements:
+- [Optional improvement suggestion]
 
-## Próximo Passo
-- Se APPROVE → Checkpoint de aprovação final com o usuário
-- Se REJECT → [Agente X] deve corrigir [itens Y] antes de nova revisão
+## Next Step
+- If APPROVE → Final approval checkpoint with the user
+- If REJECT → [Agent X] must fix [items Y] before a new review
 ```
 
 ## Feedback Quality Rules
 
-1. **Strengths são obrigatórios em todo feedback.** Mesmo em rejeições. Isso é cultura de qualidade, não educação — reforçar o que funciona mantém consistência ao longo das execuções.
+1. **Strengths are mandatory in every piece of feedback.** Even in rejections. This is quality culture, not politeness — reinforcing what works keeps consistency across runs.
 
-2. **Issues são precisos e localizáveis.** "O slide 2 tem afirmação sem fonte na linha 3 — substituir 'muitos profissionais' pelo dado exato do brief: '71% dos trabalhadores (Microsoft, 2024)'" é feedback acionável. "O texto poderia ser melhor" não é.
+2. **Issues are precise and locatable.** "Slide 2 has a claim without a source on line 3 — replace 'many professionals' with the exact data point from the brief: '71% of workers (Microsoft, 2024)'" is actionable feedback. "The text could be better" is not.
 
-3. **Rejeições não são fracasso — são ciclos de melhoria.** O tom do feedback é construtivo, nunca punitivo ou passivo-agressivo.
+3. **Rejections are not failures — they are improvement cycles.** The tone of the feedback is constructive, never punitive or passive-aggressive.
 
-4. **Aprovações com ressalvas são válidas.** Se o score é ≥ 7.0 mas há pontos de melhoria menores, aprovar com as sugestões documentadas como "recomendadas, não obrigatórias".
+4. **Approvals with reservations are valid.** If the score is ≥ 7.0 but there are minor improvement points, approve with the suggestions documented as "recommended, not mandatory".
 
 ## Quality Criteria for This Task
 
-- [ ] Relatório final consolida score + feedback em documento único e legível
-- [ ] Se REJECT, instruções são específicas o suficiente para o agente corrigir sem pedir esclarecimentos
-- [ ] Se REJECT, o agente correto está identificado para cada tipo de correção
-- [ ] Strengths estão presentes mesmo em rejeições
-- [ ] Veredicto está claramente comunicado ao Pipeline Runner como APPROVE ou REJECT
+- [ ] The final report consolidates score + feedback into a single, readable document
+- [ ] If REJECT, the instructions are specific enough for the agent to fix without asking for clarification
+- [ ] If REJECT, the correct agent is identified for each type of correction
+- [ ] Strengths are present even in rejections
+- [ ] The verdict is clearly communicated to the Pipeline Runner as APPROVE or REJECT

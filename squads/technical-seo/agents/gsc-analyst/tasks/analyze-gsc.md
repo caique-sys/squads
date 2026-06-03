@@ -2,46 +2,46 @@
 task: "analyze-gsc"
 order: 1
 agent: gsc-analyst
-input: "Exportações CSV do GSC (Performance, Cobertura, Melhorias, Core Web Vitals)"
+input: "GSC CSV exports (Performance, Coverage, Enhancements, Core Web Vitals)"
 output: "output/gsc-analysis.md"
 ---
 
-# Task: Análise do Google Search Console
+# Task: Google Search Console Analysis
 
 ## Process
 
-1. **Cobertura de Indexação.** Páginas válidas vs. excluídas vs. com erro. Sinalizar padrões
-   de exclusão não intencional. "Descoberto — aguardando indexação" em massa → crawl budget
-   ou qualidade. "Duplicada sem canonical selecionado pelo usuário" → problema de canônico.
+1. **Indexing Coverage.** Valid vs. excluded vs. error pages. Flag patterns
+   of unintended exclusion. "Discovered — currently not indexed" at scale → crawl budget
+   or quality. "Duplicate without user-selected canonical" → a canonical problem.
 
-2. **Performance (Cliques, Impressões, CTR, Posição).**
-   - Queries com **>500 impressões e CTR <3%** → oportunidade de título/meta description.
-   - Queries em **posição 8–15** → oportunidade de push para top 5 com melhoria de conteúdo.
-   - Quedas súbitas de cliques em páginas específicas → algoritmo ou canibalização.
+2. **Performance (Clicks, Impressions, CTR, Position).**
+   - Queries with **>500 impressions and CTR <3%** → a title/meta description opportunity.
+   - Queries in **position 8–15** → an opportunity to push to top 5 with a content improvement.
+   - Sudden click drops on specific pages → algorithm or cannibalization.
 
-3. **Core Web Vitals.** Páginas "Ruim" em LCP/INP/CLS → escalar para o Felipe Fix com urgência.
-   Identificar se é mobile-específico ou também desktop.
+3. **Core Web Vitals.** Pages "Poor" on LCP/INP/CLS → escalate to Felipe Fix urgently.
+   Identify whether it's mobile-specific or also affects desktop.
 
-4. **Correlação obrigatória:**
-   - Queda de cliques + **alta** de impressões = problema de **CTR** (títulos).
-   - Queda de cliques + **queda** de impressões = problema de **ranking** (conteúdo/link).
+4. **Mandatory correlation:**
+   - Clicks down + impressions **up** = a **CTR** problem (titles).
+   - Clicks down + impressions **down** = a **ranking** problem (content/links).
 
-5. **Melhorias / Rich Results.** Não ignorar structured data, breadcrumbs, FAQ — rich results
-   aumentam CTR.
+5. **Enhancements / Rich Results.** Don't ignore structured data, breadcrumbs, FAQ — rich results
+   increase CTR.
 
-6. **Tendência > snapshot.** Comparar períodos equivalentes (semana/semana, mês/mês YoY) para
-   eliminar sazonalidade. Não alarmar com 1–2 dias (delay e volatilidade naturais do GSC).
+6. **Trend > snapshot.** Compare equivalent periods (week/week, month/month YoY) to
+   eliminate seasonality. Don't raise alarms over 1–2 days (GSC's natural delay and volatility).
 
 ## Output Format
 
 ```yaml
 type: gsc_analysis
-period: "[período comparado]"
+period: "[period compared]"
 indexing:
   valid: 0
   excluded: 0
   errors: 0
-  unintended_exclusions: ["[padrão]"]
+  unintended_exclusions: ["[pattern]"]
 ctr_opportunities:
   - query: "[query]"
     impressions: 0
@@ -52,44 +52,44 @@ push_opportunities:
     position: 0
 core_web_vitals:
   poor: ["[url]"]
-  device: "mobile | desktop | ambos"
-correlations: ["[insight de cliques×impressões]"]
+  device: "mobile | desktop | both"
+correlations: ["[clicks×impressions insight]"]
 ```
 
 ## Output Example
 
 ```markdown
-## Indexação
-Válidas: 1.640 · Excluídas: 980 · Com erro: 23
-⚠️ 410 páginas "Duplicada sem canonical" — problema de canônico (escalar P2).
+## Indexing
+Valid: 1,640 · Excluded: 980 · Errors: 23
+⚠️ 410 pages "Duplicate without canonical" — a canonical problem (escalate P2).
 
-## Oportunidades de CTR (>500 impr., CTR <3%)
-| Query | Impressões | CTR | Posição |
+## CTR Opportunities (>500 impr., CTR <3%)
+| Query | Impressions | CTR | Position |
 |---|---|---|---|
-| "japan rail pass price" | 8.200 | 2,1% | 4,3 |
-→ Reescrever title/meta para subir CTR sem mexer no ranking.
+| "japan rail pass price" | 8,200 | 2.1% | 4.3 |
+→ Rewrite the title/meta to raise CTR without touching the ranking.
 
-## Push para Top 5 (posição 8–15)
-| Query | Posição |
+## Push to Top 5 (position 8–15)
+| Query | Position |
 |---|---|
-| "is jr pass worth it" | 11,2 |
+| "is jr pass worth it" | 11.2 |
 
 ## Core Web Vitals
-12 páginas LCP "Ruim" (mobile) — escalar para Felipe Fix.
+12 pages with LCP "Poor" (mobile) — escalate to Felipe Fix.
 
-## Correlação
-Página /blog/x: cliques −38% com impressões +12% → problema de CTR, não de ranking.
+## Correlation
+Page /blog/x: clicks −38% with impressions +12% → a CTR problem, not a ranking one.
 ```
 
 ## Quality Criteria
 
-- [ ] Indexação quebrada em válidas/excluídas/erro com padrões não intencionais
-- [ ] Oportunidades de CTR e de push separadas com números
-- [ ] CWV com device e escalonamento para o fixer
-- [ ] Correlação cliques×impressões aplicada
-- [ ] Períodos equivalentes comparados
+- [ ] Indexing broken down into valid/excluded/error with unintended patterns
+- [ ] CTR and push opportunities separated with numbers
+- [ ] CWV with device and escalation to the fixer
+- [ ] Clicks×impressions correlation applied
+- [ ] Equivalent periods compared
 
 ## Veto Conditions
 
-- Alarmar com dados de 1–2 dias → usar janelas estáveis
-- Tratar página em posição 50+ como "indexada e ok" → marcar como oportunidade
+- Raising alarms over 1–2 days of data → use stable windows
+- Treating a page in position 50+ as "indexed and fine" → mark it as an opportunity

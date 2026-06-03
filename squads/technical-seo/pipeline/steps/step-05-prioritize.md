@@ -1,50 +1,50 @@
 ---
 step: "05"
-name: "Priorização de Erros"
+name: "Error Prioritization"
 type: checkpoint
 outputFile: squads/technical-seo/output/priority-matrix.md
 ---
 
-# 🛑 Checkpoint: Priorização de Erros
+# 🛑 Checkpoint: Error Prioritization
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Consolidar os achados do Step 03 (`crawl-issues.md`) e do Step 04 (`gsc-analysis.md`) em uma
-**matriz de priorização** e obter a decisão do usuário sobre o que corrigir primeiro. O Felipe
-Fix (Step 06) só atua sobre o que for aprovado aqui.
+Consolidate the findings from Step 03 (`crawl-issues.md`) and Step 04 (`gsc-analysis.md`) into a
+**prioritization matrix** and get the user's decision on what to fix first. Felipe
+Fix (Step 06) only acts on what is approved here.
 
 ## Inputs
 
 - `output/crawl-issues.md`
 - `output/gsc-analysis.md`
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-1. Cruzar os erros das duas fontes, removendo duplicidade (ex.: páginas noindex que também
-   aparecem como queda de cliques no GSC).
-2. Montar a matriz **Impacto × Esforço**, classificando cada erro:
-   - **P1** alto impacto / qualquer esforço → corrigir já
-   - **P2** alto impacto / baixo-médio esforço
-   - **P3** médio impacto
-   - **P4** baixo impacto → backlog
-3. Apresentar a matriz ao usuário e perguntar:
+1. Cross-reference the errors from both sources, removing duplicates (e.g., noindex pages that
+   also show up as a click drop in GSC).
+2. Build the **Impact × Effort** matrix, classifying each error:
+   - **P1** high impact / any effort → fix now
+   - **P2** high impact / low-to-medium effort
+   - **P3** medium impact
+   - **P4** low impact → backlog
+3. Present the matrix to the user and ask:
 
-> Quais blocos você aprova para correção agora? (ex.: "P1 e P2", ou itens específicos)
-> Alguma mudança que afete indexação em massa (robots.txt, canonical global) precisa de
-> revisão extra antes de eu implementar?
+> Which blocks do you approve for fixing now? (e.g., "P1 and P2", or specific items)
+> Does any change affecting indexing at scale (robots.txt, global canonical) need extra
+> review before I implement it?
 
-4. Salvar a decisão em `output/priority-matrix.md`.
+4. Save the decision to `output/priority-matrix.md`.
 
-## Formato de Salvamento
+## Save Format
 
 ```markdown
-# Matriz de Priorização — [Domínio] — [Data]
+# Prioritization Matrix — [Domain] — [Date]
 
-| Erro | Fonte | Páginas | Impacto | Esforço | Prioridade | Aprovado p/ correção |
+| Error | Source | Pages | Impact | Effort | Priority | Approved for fixing |
 |---|---|---|---|---|---|---|
 
-**Aprovado pelo usuário:** [blocos/itens]
-**Requer revisão extra (indexação em massa):** [itens]
+**Approved by the user:** [blocks/items]
+**Requires extra review (indexing at scale):** [items]
 ```
 
-Após aprovação, avançar para o Step 06 (Implementação de Correções).
+After approval, proceed to Step 06 (Fix Implementation).

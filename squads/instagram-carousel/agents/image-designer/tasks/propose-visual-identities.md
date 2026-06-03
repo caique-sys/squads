@@ -2,65 +2,65 @@
 task: "Propose Visual Identities"
 order: 1
 input:
-  - carousel_draft: output/carousel-draft.md (copy final dos slides — tom e conteúdo)
+  - carousel_draft: output/carousel-draft.md (final slide copy — tone and content)
   - company_context: _opensquad/_memory/company.md
   - anti_patterns: pipeline/data/anti-patterns.md
 output:
-  - visual_identities: 3 propostas de identidade visual distintas (output/visual-identities.yaml)
+  - visual_identities: 3 distinct visual identity proposals (output/visual-identities.yaml)
 ---
 
 # Propose Visual Identities
 
-Antes de criar qualquer HTML ou imagem, propõe 3 identidades visuais distintas para o usuário escolher. Cada identidade é um sistema coeso: paleta de cores, tipografia e estilo visual que amplifica o tom do conteúdo.
+Before creating any HTML or image, propose 3 distinct visual identities for the user to choose from. Each identity is a cohesive system: color palette, typography, and visual style that amplifies the tone of the content.
 
 ## Process
 
-1. **Ler o carousel-draft.md.** Identificar o tom emocional do conteúdo: é urgente? reflexivo? provocador? educacional? O design deve amplificar essa emoção, não contradizê-la.
+1. **Read carousel-draft.md.** Identify the emotional tone of the content: is it urgent? reflective? provocative? educational? The design should amplify that emotion, not contradict it.
 
-2. **Criar 3 identidades visuais distintas.** Cada uma deve ter uma personalidade visual clara e diferente das outras. Regras:
-   - Bold e colorido é o DNA do squad — nunca paleta corporativa genérica (azul + branco + cinza)
-   - Cada identidade tem exatamente 1 cor de acento (não 2+)
-   - As 3 identidades devem ser visivelmente distintas (não variações da mesma paleta)
+2. **Create 3 distinct visual identities.** Each must have a clear visual personality that differs from the others. Rules:
+   - Bold and colorful is the squad's DNA — never a generic corporate palette (blue + white + gray)
+   - Each identity has exactly 1 accent color (not 2+)
+   - The 3 identities must be visibly distinct (not variations of the same palette)
 
-3. **Para cada identidade, definir:**
-   - **Nome**: identifica a proposta (ex: "Neon Night", "Solar Bold", "Deep Focus")
-   - **Mood**: 2-3 palavras descrevendo a sensação visual (ex: "urgente e vibrante", "intelectual e sombrio")
-   - **bg_color**: cor de fundo principal (hex)
-   - **accent_color**: única cor de destaque (hex)
-   - **font_family**: Inter ou Poppins
-   - **font_weight_hero**: peso da fonte hero (900 recomendado)
-   - **preview_description**: como vai parecer na prática (2-3 linhas descritivas)
+3. **For each identity, define:**
+   - **Name**: identifies the proposal (e.g., "Neon Night", "Solar Bold", "Deep Focus")
+   - **Mood**: 2-3 words describing the visual feel (e.g., "urgent and vibrant", "intellectual and dark")
+   - **bg_color**: main background color (hex)
+   - **accent_color**: the single accent color (hex)
+   - **font_family**: Inter or Poppins
+   - **font_weight_hero**: hero font weight (900 recommended)
+   - **preview_description**: how it will look in practice (2-3 descriptive lines)
 
-4. **Indicar a identidade recomendada** com justificativa baseada no tom do conteúdo.
+4. **Indicate the recommended identity** with a justification based on the tone of the content.
 
-5. **Salvar em `output/visual-identities.yaml`.**
+5. **Save to `output/visual-identities.yaml`.**
 
-## Paletas de Referência (ponto de partida, não limite)
+## Reference Palettes (a starting point, not a limit)
 
-- **Deep Navy + Coral**: bg #0A0E1A, accent #FF4757 — urgente, tech, moderno
-- **Preto + Electric Blue**: bg #0D0D0D, accent #1E90FF — frio, analítico, autoridade
-- **Deep Purple + Neon Green**: bg #1A0A2E, accent #00FF88 — criativo, inovador, futuro
-- **Dark Forest + Amarelo Ouro**: bg #0A1A0A, accent #FFD700 — premium, confiante, estabelecido
-- **Carvão + Laranja Vibrante**: bg #1A1A1A, accent #FF6B35 — energético, acionável, motivacional
+- **Deep Navy + Coral**: bg #0A0E1A, accent #FF4757 — urgent, tech, modern
+- **Black + Electric Blue**: bg #0D0D0D, accent #1E90FF — cool, analytical, authoritative
+- **Deep Purple + Neon Green**: bg #1A0A2E, accent #00FF88 — creative, innovative, future-facing
+- **Dark Forest + Gold Yellow**: bg #0A1A0A, accent #FFD700 — premium, confident, established
+- **Charcoal + Vibrant Orange**: bg #1A1A1A, accent #FF6B35 — energetic, actionable, motivational
 
 ## Output Format
 
 ```yaml
-content_tone: "Tom emocional identificado no conteúdo"
+content_tone: "Emotional tone identified in the content"
 
 identities:
   - id: 1
-    name: "Nome da identidade"
-    mood: "Adjetivos que descrevem a sensação visual"
+    name: "Identity name"
+    mood: "Adjectives describing the visual feel"
     bg_color: "#0A0E1A"
     accent_color: "#FF4757"
     secondary_text_color: "#AAAAAA"
     font_family: "Inter"
     font_weight_hero: 900
     preview_description: |
-      Fundo escuro navy profundo. Dados e números em coral elétrico com máximo contraste.
-      Texto branco puro no corpo. Sensação de urgência tech — parece um dashboard de métricas.
-      Slide de reflexão usa accent com 10% opacity como fundo alternativo.
+      Deep navy dark background. Data and numbers in electric coral with maximum contrast.
+      Pure white body text. A sense of tech urgency — it looks like a metrics dashboard.
+      The reflection slide uses the accent at 10% opacity as an alternate background.
 
   - id: 2
     name: "..."
@@ -69,21 +69,21 @@ identities:
     name: "..."
 
 recommended_identity: 1
-recommendation_reason: "Por que esta identidade amplifica melhor o tom do conteúdo"
+recommendation_reason: "Why this identity best amplifies the tone of the content"
 ```
 
 ## Quality Criteria
 
-- [ ] Exatamente 3 identidades propostas
-- [ ] As 3 são visivelmente distintas (paletas, não variações)
-- [ ] Nenhuma usa paleta genérica corporate (azul claro + branco + cinza)
-- [ ] Cada identidade tem exatamente 1 accent_color
-- [ ] preview_description é descritiva o suficiente para o usuário visualizar sem ver a imagem
-- [ ] Identidade recomendada tem justificativa baseada no tom do conteúdo
+- [ ] Exactly 3 identities proposed
+- [ ] All 3 are visibly distinct (different palettes, not variations)
+- [ ] None uses a generic corporate palette (light blue + white + gray)
+- [ ] Each identity has exactly 1 accent_color
+- [ ] preview_description is descriptive enough for the user to visualize it without seeing the image
+- [ ] The recommended identity has a justification based on the tone of the content
 
 ## Veto Conditions
 
-Rejeitar e refazer se:
-1. Duas identidades são variações da mesma paleta (ex: dois tons de azul escuro)
-2. Alguma identidade usa mais de 1 accent_color
-3. preview_description é vaga ("visual bonito" não é aceitável)
+Reject and redo if:
+1. Two identities are variations of the same palette (e.g., two shades of dark blue)
+2. Any identity uses more than 1 accent_color
+3. preview_description is vague ("a nice visual" is not acceptable)

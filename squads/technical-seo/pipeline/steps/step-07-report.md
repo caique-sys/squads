@@ -1,19 +1,19 @@
 ---
 step: "07"
-name: "Relatório Técnico SEO"
+name: "Technical SEO Report"
 type: agent
 agent: reporter
 outputFile: squads/technical-seo/output/technical-report.md
 ---
 
-# Step 07: Relatório Técnico SEO
+# Step 07: Technical SEO Report
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Ativar a **Tereza Técnica** (📄) para consolidar crawl, GSC e correções em um relatório
-técnico claro, com score de saúde, erros priorizados e roadmap.
+Activate **Tereza Técnica** (📄) to consolidate the crawl, GSC, and fixes into a clear
+technical report, with a health score, prioritized errors, and a roadmap.
 
-Executar a task: `agents/reporter/tasks/generate-technical-report.md`.
+Run the task: `agents/reporter/tasks/generate-technical-report.md`.
 
 ## Inputs
 
@@ -21,20 +21,20 @@ Executar a task: `agents/reporter/tasks/generate-technical-report.md`.
 - `output/gsc-analysis.md`
 - `output/priority-matrix.md`
 - `output/fix-log.md`
-- `output/crawl-export/crawl-summary.md` (números do crawl)
+- `output/crawl-export/crawl-summary.md` (crawl numbers)
 
-## Procedimento (resumo — detalhe na task)
+## Procedure (summary — details in the task)
 
-1. Montar o relatório na estrutura padrão (Resumo Executivo → P1 → P2 → CWV → Indexação →
-   Correções Implementadas → Roadmap 30/60/90).
-2. Atribuir um **score de saúde técnica** (Crítica / Precisa de Atenção / Boa / Excelente)
-   com justificativa.
-3. Se for re-auditoria, **comparar com a anterior** (erros resolvidos, novos, tendência).
-4. Terminar com as **próximas 3 ações concretas**.
+1. Build the report in the standard structure (Executive Summary → P1 → P2 → CWV → Indexing →
+   Fixes Implemented → 30/60/90 Roadmap).
+2. Assign a **technical health score** (Critical / Needs Attention / Good / Excellent)
+   with justification.
+3. If it's a re-audit, **compare against the previous one** (errors resolved, new ones, trend).
+4. End with the **next 3 concrete actions**.
 
-## Output esperado
+## Expected Output
 
-`output/technical-report.md` — relatório executável pelo cliente, com termômetro rápido e
-roadmap acionável.
+`output/technical-report.md` — a client-ready report, with a quick gauge and an actionable
+roadmap.
 
-Avançar para o Step 08 (Fechar Task no ClickUp).
+Proceed to Step 08 (Close ClickUp Task).

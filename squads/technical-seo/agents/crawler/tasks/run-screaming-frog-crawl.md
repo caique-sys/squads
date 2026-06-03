@@ -3,40 +3,40 @@ task: "run-screaming-frog-crawl"
 order: 1
 agent: crawler
 skill: screaming-frog
-input: "intake-brief.md (domínio, modo de crawl, limites de escopo)"
-output: "output/crawl-export/ (relatórios + exports brutos) e crawl-summary.md"
+input: "intake-brief.md (domain, crawl mode, scope limits)"
+output: "output/crawl-export/ (reports + raw exports) and crawl-summary.md"
 ---
 
-# Task: Executar Crawl com Screaming Frog (MCP)
+# Task: Run Crawl with Screaming Frog (MCP)
 
-Esta task usa a skill **screaming-frog** (`skills/screaming-frog/SKILL.md`) — o servidor MCP
-nativo do SEO Spider v24+, SSE em `http://127.0.0.1:11435/mcp`. As tools têm prefixo `sf_`.
+This task uses the **screaming-frog** skill (`skills/screaming-frog/SKILL.md`) — the native MCP
+server of SEO Spider v24+, SSE at `http://127.0.0.1:11435/mcp`. The tools are prefixed `sf_`.
 
 ## Process
 
-1. **Validar a conexão.** Chamar `sf_list_crawls`.
-   - Retornou (mesmo lista vazia) → bridge ativa, seguir.
-   - Erro/timeout → **parar** e instruir o usuário, sem inventar dados:
-     > O Screaming Frog não respondeu. Confira: app **aberto**, **v24+**, **licença paga**
-     > ativa, e **Configuration → MCP Server** habilitado (com base directory apontando para
-     > a pasta do projeto). Reabra e me avise para eu tentar de novo.
-   - Se o usuário não tiver SF, usar o **fallback CSV** (ver fim desta task).
+1. **Validate the connection.** Call `sf_list_crawls`.
+   - Returns (even an empty list) → bridge is active, proceed.
+   - Error/timeout → **stop** and instruct the user, without inventing data:
+     > Screaming Frog did not respond. Check: app **open**, **v24+**, active **paid license**,
+     > and **Configuration → MCP Server** enabled (with the base directory pointing to the
+     > project folder). Reopen it and let me know so I can try again.
+   - If the user does not have SF, use the **CSV fallback** (see the end of this task).
 
-2. **Escolher o modo de crawl** a partir do `intake-brief.md`:
-   - **Headless** (site server-side, sem JS): `sf_crawl(url="https://dominio.com")`,
-     aplicando exclusões/limite de URLs do brief. Lembrar: headless = config **padrão**,
-     sem JS rendering nem extração custom.
-   - **GUI + load** (SPA/JS, faceted nav, ou área logada): o usuário roda o crawl na GUI com
-     JS Rendering ligado e salva o `.seospider`; aqui usar `sf_load_crawl(path=...)`.
+2. **Choose the crawl mode** from `intake-brief.md`:
+   - **Headless** (server-side site, no JS): `sf_crawl(url="https://domain.com")`,
+     applying the brief's exclusions/URL limit. Remember: headless = **default** config,
+     no JS rendering or custom extraction.
+   - **GUI + load** (SPA/JS, faceted nav, or logged-in area): the user runs the crawl in the GUI
+     with JS Rendering on and saves the `.seospider`; here use `sf_load_crawl(path=...)`.
 
-3. **Monitorar.** Se iniciou via `sf_crawl`, fazer poll com `sf_crawl_progress` até 100%.
-   Avisar o usuário em sites grandes ("crawl em andamento, ~N% — sites com +10k URLs levam minutos").
+3. **Monitor.** If started via `sf_crawl`, poll with `sf_crawl_progress` until 100%.
+   Warn the user on large sites ("crawl in progress, ~N% — sites with 10k+ URLs take minutes").
 
-4. **Descobrir relatórios.** Chamar `sf_list_available_reports` — nunca assumir que um nome de
-   relatório existe; eles variam por versão/config.
+4. **Discover reports.** Call `sf_list_available_reports` — never assume a report name
+   exists; they vary by version/config.
 
-5. **Exportar os relatórios-chave** com `sf_generate_report` (os que existirem na lista), cobrindo
-   os erros que a análise (Step 03) vai priorizar:
+5. **Export the key reports** with `sf_generate_report` (those that exist in the list), covering
+   the issues that the analysis (Step 03) will prioritize:
    - `Response Codes:Client Error (4xx)` e `Response Codes:Server Error (5xx)`
    - `Response Codes:Redirection (3xx)` + `Redirect & Canonical Chains`
    - `Page Titles:Missing` / `Page Titles:Duplicate`
@@ -45,20 +45,20 @@ nativo do SEO Spider v24+, SSE em `http://127.0.0.1:11435/mcp`. As tools têm pr
    - `Canonicals:Canonicalised` / `Canonicals:Missing`
    - `Directives:Noindex`
    - `Images:Missing Alt Text`
-   - `Security:HTTP URLs` / certificado (quando disponível)
-   Salvar todos em `output/crawl-export/`.
+   - `Security:HTTP URLs` / certificate (when available)
+   Save them all in `output/crawl-export/`.
 
-6. **Exportar dados brutos** úteis para correlação: `sf_export_seo_element_urls` (URLs por
-   condição) e, se necessário, `sf_generate_bulk_export` (ex.: all inlinks para mapear quais
-   páginas linkam para os 4xx).
+6. **Export raw data** useful for correlation: `sf_export_seo_element_urls` (URLs by
+   condition) and, if needed, `sf_generate_bulk_export` (e.g., all inlinks to map which
+   pages link to the 4xx).
 
-7. **Registrar o sumário** em `output/crawl-export/crawl-summary.md`.
+7. **Record the summary** in `output/crawl-export/crawl-summary.md`.
 
 ## Output Format
 
 ```yaml
 type: crawl_execution
-domain: "https://dominio.com"
+domain: "https://domain.com"
 mode: "headless | gui-load"
 js_rendering: false
 crawl:
@@ -74,49 +74,49 @@ exports:
   - "output/crawl-export/response-codes-4xx.csv"
   - "output/crawl-export/page-titles-missing.csv"
   # ...
-notes: "[limites aplicados, JS rendering, anomalias]"
+notes: "[applied limits, JS rendering, anomalies]"
 ```
 
 ## Output Example
 
 ```markdown
-# Crawl Summary — cliente.com — 2026-06-03
+# Crawl Summary — client.com — 2026-06-03
 
-**Modo:** headless (sf_crawl) · **JS rendering:** não · **Duração:** 04:12
+**Mode:** headless (sf_crawl) · **JS rendering:** no · **Duration:** 04:12
 
 | Response Code | URLs |
 |---|---|
-| 2xx | 1.842 |
-| 3xx | 213 (47 cadeias de redirect) |
+| 2xx | 1,842 |
+| 3xx | 213 (47 redirect chains) |
 | 4xx | 68 |
 | 5xx | 3 |
 
-**Exports gerados (output/crawl-export/):**
+**Exports generated (output/crawl-export/):**
 - response-codes-4xx.csv, response-codes-5xx.csv
 - redirect-chains.csv, page-titles-missing.csv, page-titles-duplicate.csv
 - meta-description-missing.csv, h1-missing.csv, canonicals-canonicalised.csv
 - directives-noindex.csv, images-missing-alt.csv
 
-**Anomalias:** 3 erros 5xx concentrados em /api/* — confirmar se devem estar no crawl.
+**Anomalies:** 3 5xx errors concentrated in /api/* — confirm whether they should be in the crawl.
 ```
 
-## Fallback (sem Screaming Frog conectado)
+## Fallback (no Screaming Frog connected)
 
-Se o usuário não tem o MCP do SF, pedir o **export CSV manual** do SEO Spider (ou de outro
-crawler) e seguir direto para a análise no Step 03. Registrar no `crawl-summary.md` que o
-crawl foi externo. Nunca substituir o crawl real por estimativas web_fetch sem avisar.
+If the user does not have the SF MCP, ask for the **manual CSV export** from SEO Spider (or another
+crawler) and go straight to the analysis in Step 03. Record in `crawl-summary.md` that the
+crawl was external. Never replace the real crawl with web_fetch estimates without warning.
 
 ## Quality Criteria
 
-- [ ] Conexão validada com `sf_list_crawls` antes de crawlear
-- [ ] Modo de crawl correto para o tipo de site (JS → GUI/load, não headless)
-- [ ] `sf_list_available_reports` chamado antes de gerar relatórios
-- [ ] Exports salvos em `output/crawl-export/`
-- [ ] `crawl-summary.md` com contagem por response code e lista de exports
+- [ ] Connection validated with `sf_list_crawls` before crawling
+- [ ] Correct crawl mode for the site type (JS → GUI/load, not headless)
+- [ ] `sf_list_available_reports` called before generating reports
+- [ ] Exports saved in `output/crawl-export/`
+- [ ] `crawl-summary.md` with response code counts and a list of exports
 
 ## Veto Conditions
 
-- Reportar dados de crawl **sem** ter validado a conexão → refazer com `sf_list_crawls` primeiro
-- Rodar `sf_crawl` headless em site JS-dependente e tratar conteúdo ausente como erro → confirmar
-  necessidade de JS rendering antes
-- Substituir o crawl por estimativas sem avisar o usuário → proibido
+- Reporting crawl data **without** having validated the connection → redo with `sf_list_crawls` first
+- Running `sf_crawl` headless on a JS-dependent site and treating missing content as an error → confirm
+  the need for JS rendering first
+- Replacing the crawl with estimates without warning the user → forbidden

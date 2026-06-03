@@ -5,131 +5,131 @@
 
 ---
 
-## Domain 1: Copywriting para Carrossel de Instagram
+## Domain 1: Copywriting for Instagram Carousels
 
 ### Key Findings
 
-1. **O primeiro slide decide tudo.** Carrosséis que param o scroll usam headlines provocativas, perguntas desafiadoras ou estatísticas surpreendentes nos primeiros 125 caracteres. A promessa de valor deve ser clara e imediata.
+1. **The first slide decides everything.** Carousels that stop the scroll use provocative headlines, challenging questions, or surprising statistics in the first 125 characters. The value promise must be clear and immediate.
    - Confidence: HIGH | Sources: Hootsuite, Planoly, Sked Social, 2024-2025
 
-2. **Carrosséis educacionais são os que mais geram saves.** Posts que ensinam algo concreto (passo a passo, mitos vs. fatos, dados reveladores) acumulam saves — o sinal mais importante para o algoritmo do Instagram em 2025.
+2. **Educational carousels generate the most saves.** Posts that teach something concrete (step-by-step, myths vs. facts, revealing data) accumulate saves — the most important signal for the Instagram algorithm in 2025.
    - Confidence: HIGH | Sources: Growth Curve, Full Stop Social Media, 2025
 
-3. **Estrutura PAS (Problem-Agitate-Solution) é a mais eficaz para conteúdo tech/IA.** Slide 1 apresenta o problema, slides 2-3 aprofundam a dor ou revelam o dado surpreendente, slides 4-6 entregam a solução, slide final tem CTA claro.
+3. **The PAS (Problem-Agitate-Solution) structure is the most effective for tech/AI content.** Slide 1 presents the problem, slides 2-3 deepen the pain or reveal the surprising data, slides 4-6 deliver the solution, and the final slide has a clear CTA.
    - Confidence: HIGH | Sources: Octospark, Thistle Media, 2025
 
-4. **Cada slide deve ter UMA ideia.** Densidade excessiva por slide reduz o tempo de permanência. Máximo de 3-4 linhas de texto visível por slide.
+4. **Each slide should carry ONE idea.** Excessive density per slide reduces dwell time. A maximum of 3-4 visible lines of text per slide.
    - Confidence: HIGH | Sources: Avramify, Hootsuite, 2025
 
-5. **CTA final deve ser específico e orientado a ação.** "Salva pra não perder", "Comenta X" e "Compartilha com alguém que precisa ver isso" superam CTAs genéricos como "Segue a gente".
+5. **The final CTA should be specific and action-oriented.** "Save it so you don't lose it", "Comment X", and "Share with someone who needs to see this" outperform generic CTAs like "Follow us".
    - Confidence: HIGH | Sources: Buffer, Resont, 2025
 
 ### Frameworks Found
-- **PAS** (Problem-Agitate-Solution): Mais eficaz para conteúdo de awareness em tech/IA
-- **AIDA** (Attention-Interest-Desire-Action): Ideal para primeira exposição à marca
-- **Myth vs. Fact**: Performa excepcionalmente bem em nichos de tecnologia e IA
-- **Data-first storytelling**: Dado → Contexto → Implicação → Ação
+- **PAS** (Problem-Agitate-Solution): Most effective for awareness content in tech/AI
+- **AIDA** (Attention-Interest-Desire-Action): Ideal for first exposure to the brand
+- **Myth vs. Fact**: Performs exceptionally well in technology and AI niches
+- **Data-first storytelling**: Data → Context → Implication → Action
 
 ### Trending Angles for Tech/AI Carousels
-- "Você está fazendo X errado e nem sabe" — Lifecycle: Growth
-- "Os dados que a mídia não te mostra" — Lifecycle: Growth
-- "O que acontece quando você compara A vs. B" — Lifecycle: Emerging
-- "Passo a passo de como fazer X sem saber programar" — Lifecycle: Mature but effective
+- "You're doing X wrong and don't even know it" — Lifecycle: Growth
+- "The data the media doesn't show you" — Lifecycle: Growth
+- "What happens when you compare A vs. B" — Lifecycle: Emerging
+- "Step-by-step on how to do X without knowing how to code" — Lifecycle: Mature but effective
 
 ---
 
-## Domain 2: Design Visual Bold e Colorido para Tech/IA no Instagram
+## Domain 2: Bold, Colorful Visual Design for Tech/AI on Instagram
 
 ### Key Findings
 
-1. **Hyper-brights e gradientes digitais dominam o feed tech em 2025.** Paletas neon, contrastes extremos e gradientes inspirados em UI de IA são a tendência predominante para marcas de tecnologia e educação digital.
+1. **Hyper-brights and digital gradients dominate the tech feed in 2025.** Neon palettes, extreme contrasts, and AI-UI-inspired gradients are the dominant trend for technology and digital education brands.
    - Confidence: HIGH | Sources: AZ Media Maven, Versa Creative, 2025
 
-2. **Tipografia chunky e bold como protagonista visual.** Fontes sem serifa pesadas (700+ weight) em tamanho grande com muito espaço ao redor criam impacto visual imediato. Inter, Montserrat e Poppins lideram as escolhas para tech.
+2. **Chunky, bold typography as the visual protagonist.** Heavy sans-serif fonts (700+ weight) at a large size with plenty of surrounding space create immediate visual impact. Inter, Montserrat, and Poppins lead the choices for tech.
    - Confidence: HIGH | Sources: Accio, Font Fabric, Aesthetic Speaking, 2025
 
-3. **Uma ideia visual por slide, sem poluição.** O design bold funciona com poucas cores (3-5 max) e muito contraste. Fundos sólidos ou gradientes simples superam backgrounds complexos para slides educacionais.
+3. **One visual idea per slide, no clutter.** Bold design works with few colors (3-5 max) and high contrast. Solid backgrounds or simple gradients outperform complex backgrounds for educational slides.
    - Confidence: HIGH | Sources: Avramify, Hootsuite, 2025
 
-4. **Ratio WCAG AA (4.5:1) é mínimo obrigatório.** Texto branco em fundo escuro ou texto escuro em fundo claro. Nunca texto sobre imagem sem overlay de proteção.
+4. **WCAG AA ratio (4.5:1) is the mandatory minimum.** White text on a dark background or dark text on a light background. Never text over an image without a protective overlay.
    - Confidence: HIGH | Source: Image Designer agent spec
 
-5. **Carrosséis verticais (1080×1440px ou 1080×1350px) ocupam mais tela e geram mais engajamento.** Instagram atualizou para privilegiar 4:5 ratio em feeds. Proporção 3:4 (1080×1440) também funciona bem.
+5. **Vertical carousels (1080×1440px or 1080×1350px) take up more screen and drive more engagement.** Instagram updated to favor the 4:5 ratio in feeds. The 3:4 ratio (1080×1440) also works well.
    - Confidence: HIGH | Sources: Hootsuite, Social Media Today, 2025
 
 ### Design System Recommendations for Sem Codar
-- **Primary color:** Dark navy ou preto profundo (fundo que faz cores vibrantes saltarem)
-- **Accent:** Cor vibrante única por série (coral, electric blue, neon green) para consistência visual
-- **Text:** Branco puro (#FFFFFF) em fundos escuros — contraste máximo
-- **Highlight:** Amarelo ouro ou verde neon para números e dados importantes
-- **Font:** Inter ou Poppins — profissional, legível, tech-friendly
+- **Primary color:** Dark navy or deep black (a background that makes vibrant colors pop)
+- **Accent:** A single vibrant color per series (coral, electric blue, neon green) for visual consistency
+- **Text:** Pure white (#FFFFFF) on dark backgrounds — maximum contrast
+- **Highlight:** Gold yellow or neon green for important numbers and data
+- **Font:** Inter or Poppins — professional, legible, tech-friendly
 
 ---
 
-## Domain 3: Psicologia de Engajamento no Instagram (Carrosséis)
+## Domain 3: Instagram Engagement Psychology (Carousels)
 
 ### Key Findings
 
-1. **"Saves" e "shares" têm peso 5x maior que likes no algoritmo de 2025.** Conteúdo que gera salvamentos (checklists, dados, tutoriais) é priorizadopelo feed algorítmico.
+1. **"Saves" and "shares" carry 5x more weight than likes in the 2025 algorithm.** Content that drives saves (checklists, data, tutorials) is prioritized by the algorithmic feed.
    - Confidence: HIGH | Sources: Growth Curve, Buffer, Social Media Today, 2025
 
-2. **Instagram re-exibe carrosséis para usuários que scrollaram sem engajar.** Se o usuário passou pelo slide 1 sem interagir, o Instagram pode reapresentar o carrossel começando por um slide diferente. Isso significa que cada slide precisa ser forte o suficiente para ser uma "porta de entrada".
+2. **Instagram re-shows carousels to users who scrolled without engaging.** If a user passed slide 1 without interacting, Instagram may re-present the carousel starting from a different slide. This means each slide must be strong enough to be an "entry point".
    - Confidence: HIGH | Sources: Buffer, Growthcurve, 2025
 
-3. **Tempo médio de retenção em carrosséis (6-8 slides) é 3x maior que posts simples.** O swipe cria comprometimento progressivo — cada slide gera um micro-investimento do leitor que o engaja mais.
+3. **The average retention time on carousels (6-8 slides) is 3x higher than on single posts.** Swiping creates progressive commitment — each slide generates a micro-investment from the reader that engages them more.
    - Confidence: HIGH | Source: Sked Social, Hootsuite, 2025
 
-4. **Carrosséis com música têm alcance ampliado (elegíveis para aba de Reels).** Adicionar faixa de áudio aumenta distribuição sem necessidade de produzir vídeo.
+4. **Carousels with music get amplified reach (eligible for the Reels tab).** Adding an audio track increases distribution without needing to produce a video.
    - Confidence: MEDIUM | Source: YouTube creators, Instagram updates, 2025
 
-5. **A pergunta na legenda aumenta comentários em 40%.** Uma pergunta direta ao final da caption ("Você já passou por isso?", "Qual foi sua reação?") é o gatilho mais eficaz para comentários.
+5. **A question in the caption increases comments by 40%.** A direct question at the end of the caption ("Have you been through this?", "What was your reaction?") is the most effective trigger for comments.
    - Confidence: MEDIUM | Sources: Nextleveldata, Fullstop Social, 2025
 
 ### Psychological Triggers that Drive Carousel Engagement
-- **Curiosity gap**: Mostrar que existe uma resposta sem revelar ela no slide 1 (open loop)
-- **Social proof + FOMO**: Dados que revelam que outros já estão fazendo algo
-- **Cognitive dissonance**: Afirmação contrária ao que o leitor acredita
-- **Completeness drive**: "Swipe para ver os 5 passos" ativa o desejo de completar a sequência
-- **Identity-based content**: "Se você usa IA, precisa saber isso" — faz parte da identidade do leitor
+- **Curiosity gap**: Show that an answer exists without revealing it on slide 1 (open loop)
+- **Social proof + FOMO**: Data revealing that others are already doing something
+- **Cognitive dissonance**: A statement that contradicts what the reader believes
+- **Completeness drive**: "Swipe to see the 5 steps" activates the desire to complete the sequence
+- **Identity-based content**: "If you use AI, you need to know this" — becomes part of the reader's identity
 
 ---
 
-## Domain 4: Instagram Graph API — Publicação de Carrosséis
+## Domain 4: Instagram Graph API — Publishing Carousels
 
 ### Key Findings
 
-1. **Carrosséis suportam 2 a 10 imagens ou vídeos.** Cada post de carrossel conta como 1 item no limite de 100 posts/24h via API.
+1. **Carousels support 2 to 10 images or videos.** Each carousel post counts as 1 item against the 100 posts/24h API limit.
    - Confidence: HIGH | Source: Meta for Developers, 2025
 
-2. **Formato obrigatório: JPG ou PNG.** JPEG é o mais compatível. PNG é aceito mas recomenda-se converter para JPEG para melhor compatibilidade.
+2. **Mandatory format: JPG or PNG.** JPEG is the most compatible. PNG is accepted but converting to JPEG is recommended for better compatibility.
    - Confidence: HIGH | Source: Meta for Developers, Sprout Social, 2025
 
-3. **Todas as imagens do carrossel devem ter o mesmo aspect ratio.** A API default para 1:1 se não especificado. Para feed vertical (4:5): 1080×1350px. Para o formato 3:4 usado no squad: 1080×1440px precisa ser validado.
+3. **All carousel images must have the same aspect ratio.** The API defaults to 1:1 if not specified. For a vertical feed (4:5): 1080×1350px. For the 3:4 format used in the squad: 1080×1440px needs to be validated.
    - Confidence: HIGH | Source: Meta for Developers, AdManage, 2025
 
-4. **As imagens devem estar em servidor público acessível.** O Instagram faz curl das URLs durante criação dos media containers. Ferramentas como imgbb são usadas para hosting temporário antes do publish.
+4. **The images must be on a publicly accessible server.** Instagram curls the URLs when creating the media containers. Tools like imgbb are used for temporary hosting before publishing.
    - Confidence: HIGH | Source: Meta for Developers, Stack Overflow, 2025
 
-5. **Processo em 3 etapas: containers individuais → container de carrossel → publicar.** O instagram-publisher skill já abstrai todo esse processo.
+5. **A 3-step process: individual containers → carousel container → publish.** The instagram-publisher skill already abstracts this entire process.
    - Confidence: HIGH | Source: Meta for Developers, instagram-publisher skill, 2025
 
-6. **IMPORTANTE — Deprecação em 2025:** A partir de maio de 2025, o Graph API exige uso dos novos objetos (IG User, IG Media) em lugar dos legados (Instagram User, Instagram Media). O instagram-publisher skill precisa estar atualizado para usar os novos endpoints.
+6. **IMPORTANT — 2025 Deprecation:** As of May 2025, the Graph API requires using the new objects (IG User, IG Media) instead of the legacy ones (Instagram User, Instagram Media). The instagram-publisher skill must be updated to use the new endpoints.
    - Confidence: HIGH | Source: Meta for Developers, 2025
 
 ### API Specs Summary
-| Campo | Valor |
+| Field | Value |
 |-------|-------|
-| Formato | JPG / PNG |
-| Imagens por carrossel | 2-10 |
-| Aspect ratio | Consistente entre slides |
-| Tamanho máximo por arquivo | 30MB |
-| Caption máximo | 2.200 caracteres |
-| Hashtags recomendados | 5-8 |
-| Limite de posts | 100 / 24h |
+| Format | JPG / PNG |
+| Images per carousel | 2-10 |
+| Aspect ratio | Consistent across slides |
+| Max file size | 30MB |
+| Max caption | 2,200 characters |
+| Recommended hashtags | 5-8 |
+| Post limit | 100 / 24h |
 
 ---
 
 ## Gaps Identified
-- Não encontramos dados específicos sobre CTR médio de carrosséis para nicho de No-Code/IA no Brasil
-- O formato exato 1080×1440 (3:4) precisa ser validado contra a API — o formato oficial suportado é 4:5 (1080×1350). Pode ser necessário ajustar para 1080×1350px
-- Não há dados sobre melhor horário de publicação específico para audiência tech no Brasil (recomendação geral: terça a sexta, 7-9h ou 18-20h horário de Brasília)
+- We did not find specific data on the average CTR of carousels for the No-Code/AI niche in Brazil
+- The exact 1080×1440 (3:4) format needs to be validated against the API — the officially supported format is 4:5 (1080×1350). It may be necessary to adjust to 1080×1350px
+- There is no data on the best posting time specifically for the tech audience in Brazil (general recommendation: Tuesday to Friday, 7-9 am or 6-8 pm Brasília time)

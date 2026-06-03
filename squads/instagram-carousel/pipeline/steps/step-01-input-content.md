@@ -1,44 +1,44 @@
 ---
 step: "01"
-name: "Entrada de Conteúdo"
+name: "Content Input"
 type: checkpoint
-description: O usuário define o tema e o período de pesquisa que será transformado em carrossel.
+description: The user defines the topic and the research period that will be turned into a carousel.
 ---
 
-# 🛑 Checkpoint: Entrada de Conteúdo
+# 🛑 Checkpoint: Content Input
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este é o checkpoint de entrada do pipeline. Solicitar ao usuário o tema e o período de pesquisa.
+This is the pipeline's entry checkpoint. Ask the user for the topic and the research period.
 
-## Solicitação ao Usuário
+## Request to the User
 
-🎯 Vamos criar um carrossel de Instagram.
+🎯 Let's create an Instagram carousel.
 
-Qual é o **tema** que você quer explorar hoje?
-Pode ser um tema geral (ex: "IA para empreendedores"), uma área específica (ex: "no-code", "automações") ou qualquer assunto relevante para sua audiência.
+What is the **topic** you want to explore today?
+It can be a broad theme (e.g., "AI for entrepreneurs"), a specific area (e.g., "no-code", "automations"), or any subject relevant to your audience.
 
-Qual é o **período de pesquisa**?
-Exemplos: "últimas 24 horas", "última semana", "março de 2026".
+What is the **research period**?
+Examples: "last 24 hours", "last week", "March 2026".
 
-Este carrossel tem uma **task no ClickUp**? (opcional)
-Se sim, informe o ID da task para que o pipeline a feche automaticamente ao finalizar.
-Exemplos: `86ag7kzcf` — encontrado na URL `app.clickup.com/t/[ID]`
-Se não houver task, deixe em branco ou responda `skip`.
+Does this carousel have a **ClickUp task**? (optional)
+If so, provide the task ID so the pipeline can close it automatically once finished.
+Examples: `86ag7kzcf` — found in the URL `app.clickup.com/t/[ID]`
+If there is no task, leave it blank or reply `skip`.
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-1. Receber o tema, período e task_id (se fornecido) do usuário
-2. Salvar em `output/intake-brief.md` no formato abaixo
-3. Avançar para o Step 02 (Pesquisador — Busca de Notícias)
+1. Receive the topic, period, and task_id (if provided) from the user
+2. Save to `output/intake-brief.md` in the format below
+3. Advance to Step 02 (Researcher — News Research)
 
-## Formato de Salvamento
+## Save Format
 
 ```markdown
 # Intake Brief
 
-**Topic:** [tema fornecido pelo usuário]
-**Time Range:** [período fornecido pelo usuário]
-**ClickUp Task ID:** [task_id ou "skip"]
+**Topic:** [topic provided by the user]
+**Time Range:** [period provided by the user]
+**ClickUp Task ID:** [task_id or "skip"]
 **Date:** YYYY-MM-DD
 ```

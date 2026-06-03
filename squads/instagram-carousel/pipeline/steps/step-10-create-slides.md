@@ -1,6 +1,6 @@
 ---
 step: "10"
-name: "Criação dos Slides"
+name: "Slide Creation"
 type: agent
 agent: image-designer
 tasks:
@@ -9,47 +9,47 @@ tasks:
 depends_on: step-09
 ---
 
-# Step 10: Davi Design — Criação dos Slides HTML e Renderização
+# Step 10: Davi Design — HTML Slide Creation and Rendering
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar as duas tasks do Davi Design em sequência:
+Run Davi Design's two tasks in sequence:
 
-1. **create-slides**: Cria arquivos HTML individuais para cada slide em `output/slides/`, usando a identidade visual selecionada em `output/selected-visual.yaml`. Sempre verificar o slide 1 renderizado antes do batch completo.
-2. **render-export**: Renderiza todos os slides como PNG via skill image-creator, verifica qualidade e gera o manifest em `output/slides/rendered/manifest.json`
+1. **create-slides**: Creates individual HTML files for each slide in `output/slides/`, using the visual identity selected in `output/selected-visual.yaml`. Always verify the rendered slide 1 before the full batch.
+2. **render-export**: Renders all slides as PNG via the image-creator skill, checks quality, and generates the manifest in `output/slides/rendered/manifest.json`
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/carousel-draft.md` → copy final de cada slide
-- `output/selected-visual.yaml` → identidade visual selecionada (paleta, fonte, mood)
-- `pipeline/data/anti-patterns.md` → erros de design a evitar
+- `output/carousel-draft.md` → final copy for each slide
+- `output/selected-visual.yaml` → selected visual identity (palette, font, mood)
+- `pipeline/data/anti-patterns.md` → design mistakes to avoid
 
 ## Expected Outputs
 
-- `output/design-system.md` → sistema de design CSS documentado (gerado durante create-slides)
-- `output/slides/slide-01.html` até `output/slides/slide-0N.html` → arquivos HTML de cada slide
-- `output/slides/rendered/slide-01.png` até `output/slides/rendered/slide-0N.png` → imagens finais
-- `output/slides/rendered/manifest.json` → manifesto com status de cada imagem
+- `output/design-system.md` → documented CSS design system (generated during create-slides)
+- `output/slides/slide-01.html` through `output/slides/slide-0N.html` → HTML files for each slide
+- `output/slides/rendered/slide-01.png` through `output/slides/rendered/slide-0N.png` → final images
+- `output/slides/rendered/manifest.json` → manifest with the status of each image
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills permitidas:** image-creator (para renderizar os slides), image-fetcher (se necessário)
+- **Mode:** Inline
+- **Allowed skills:** image-creator (to render the slides), image-fetcher (if needed)
 
 ## Quality Gate
 
-Antes de avançar para o Step 11, verificar:
-- [ ] design-system.md existe e reflete a identidade visual selecionada
-- [ ] Todos os arquivos slide-0N.html existem (contagem deve bater com o carousel-draft.md)
-- [ ] manifest.json existe e ready_to_publish é true
-- [ ] Todos os slides no manifest têm status "OK"
+Before advancing to Step 11, verify:
+- [ ] design-system.md exists and reflects the selected visual identity
+- [ ] All slide-0N.html files exist (the count should match carousel-draft.md)
+- [ ] manifest.json exists and ready_to_publish is true
+- [ ] All slides in the manifest have status "OK"
 
-Se manifest.json tiver ready_to_publish: false ou qualquer status diferente de "OK", o Davi Design deve corrigir os problemas antes de avançar.
+If manifest.json has ready_to_publish: false or any status other than "OK", Davi Design must fix the issues before advancing.
 
-## Nota sobre Identidade Visual
+## Note on Visual Identity
 
-O Davi Design deve implementar **exatamente** a identidade selecionada em selected-visual.yaml. Se o usuário tiver especificado ajustes em `user_adjustments`, aplicar esses ajustes na implementação.
+Davi Design must implement **exactly** the identity selected in selected-visual.yaml. If the user specified adjustments in `user_adjustments`, apply those adjustments in the implementation.
 
-## Nota sobre Aspect Ratio
+## Note on Aspect Ratio
 
-O squad usa 1080×1440px (3:4) por padrão. Se a skill instagram-publisher reportar problema de aspect ratio durante publicação, o Davi Design pode ser chamado de volta para reexportar em 1080×1350px (4:5).
+The squad uses 1080×1440px (3:4) by default. If the instagram-publisher skill reports an aspect ratio problem during publishing, Davi Design can be called back to re-export at 1080×1350px (4:5).

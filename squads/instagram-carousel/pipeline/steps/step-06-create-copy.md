@@ -1,6 +1,6 @@
 ---
 step: "06"
-name: "Criação do Copy"
+name: "Copy Creation"
 type: agent
 agent: copywriter
 tasks:
@@ -9,43 +9,43 @@ tasks:
 depends_on: step-05
 ---
 
-# Step 06: Carlos Carrossel — Criação e Otimização do Copy
+# Step 06: Carlos Carrossel — Copy Creation and Optimization
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar as duas tasks do Carlos Carrossel em sequência:
+Run Carlos Carrossel's two tasks in sequence:
 
-1. **create-slides**: Cria o copy completo de todos os slides (7-9 slides) + legenda completa com hashtags
-2. **optimize-copy**: Revisa e otimiza o rascunho, aplica a checklist de qualidade e documenta as mudanças
+1. **create-slides**: Creates the complete copy for all slides (7-9 slides) + full caption with hashtags
+2. **optimize-copy**: Reviews and optimizes the draft, applies the quality checklist, and documents the changes
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/selected-angle.yaml` → ângulo selecionado e ajustes do usuário
-- `output/insights-brief.yaml` → todos os dados verificados e fontes
-- `pipeline/data/tone-of-voice.md` → guia de tom aprovado com amostra de referência
-- `pipeline/data/output-examples.md` → exemplos de carrosséis de qualidade de referência
-- `pipeline/data/anti-patterns.md` → erros a evitar
+- `output/selected-angle.yaml` → selected angle and user adjustments
+- `output/insights-brief.yaml` → all verified data and sources
+- `pipeline/data/tone-of-voice.md` → approved tone guide with a reference sample
+- `pipeline/data/output-examples.md` → reference examples of high-quality carousels
+- `pipeline/data/anti-patterns.md` → mistakes to avoid
 
 ## Expected Outputs
 
-- `output/carousel-draft.md` → copy completo de todos os slides + legenda + optimization log
+- `output/carousel-draft.md` → complete copy for all slides + caption + optimization log
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills permitidas:** web_search (para verificar dados adicionais se necessário)
+- **Mode:** Inline
+- **Allowed skills:** web_search (to verify additional data if needed)
 
 ## Quality Gate
 
-Antes de avançar para o Step 07, verificar:
-- [ ] carousel-draft.md existe e tem todos os slides numerados
-- [ ] Slide 1 tem dado específico com fonte identificável
-- [ ] Existe slide de Reflexão identificado
-- [ ] Caption está presente com hashtags
-- [ ] Optimization log documenta as revisões feitas
+Before advancing to Step 07, verify:
+- [ ] carousel-draft.md exists and has all slides numbered
+- [ ] Slide 1 has a specific data point with an identifiable source
+- [ ] There is an identified Reflection slide
+- [ ] The caption is present with hashtags
+- [ ] The optimization log documents the revisions made
 
-Se qualquer verificação falhar, solicitar que Carlos Carrossel revise o item específico antes de prosseguir.
+If any check fails, ask Carlos Carrossel to revise the specific item before proceeding.
 
-## Nota Especial
+## Special Note
 
-O Carlos Carrossel tem instrução de auto-verificar contra a quality checklist antes de entregar. Se ele concluir que há itens a corrigir internamente, deve iterar autonomamente antes de declarar a task concluída. O Pipeline Runner deve aguardar a entrega final, não o primeiro rascunho.
+Carlos Carrossel is instructed to self-check against the quality checklist before delivering. If he concludes that there are items to fix internally, he should iterate autonomously before declaring the task complete. The Pipeline Runner should wait for the final delivery, not the first draft.

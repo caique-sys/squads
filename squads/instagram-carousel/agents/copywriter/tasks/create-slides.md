@@ -2,95 +2,95 @@
 task: "Create Slides"
 order: 1
 input:
-  - selected_angle: Ângulo escolhido pelo usuário no checkpoint (id + título)
-  - insights_brief: Output completo de extract-insights.md com todos os fatos verificados
-  - angle_structure: Estrutura de slides sugerida pelo ângulo selecionado em identify-angles.md
+  - selected_angle: Angle chosen by the user at the checkpoint (id + title)
+  - insights_brief: Full output of extract-insights.md with all verified facts
+  - angle_structure: Slide structure suggested by the angle selected in identify-angles.md
   - tone_guide: pipeline/data/tone-of-voice.md
   - examples: pipeline/data/output-examples.md
   - anti_patterns: pipeline/data/anti-patterns.md
 output:
-  - slides_copy: Copy completo de todos os slides (7-9 slides)
-  - caption: Legenda completa com hashtags
-  - carousel_draft_path: Salvo em output/carousel-draft.md
+  - slides_copy: Full copy for every slide (7-9 slides)
+  - caption: Complete caption with hashtags
+  - carousel_draft_path: Saved to output/carousel-draft.md
 ---
 
 # Create Slides
 
-Cria o copy completo de cada slide do carrossel com base no ângulo selecionado, usando dados verificados do brief e seguindo o tom aprovado da marca Sem Codar.
+Create the full copy for each carousel slide based on the selected angle, using verified data from the brief and following Sem Codar's approved brand tone.
 
 ## Process
 
-1. **Carregar todos os inputs.** Ler: ângulo selecionado + estrutura de slides + brief de insights + guia de tom. Ter toda informação disponível antes de escrever uma linha.
+1. **Load all inputs.** Read: the selected angle + slide structure + insights brief + tone guide. Have all the information available before writing a single line.
 
-2. **Validar que o ângulo selecionado tem dados suficientes.** Confirmar que o brief contém dados verificados adequados para o hook e pelo menos 5 slides de conteúdo. Se não houver dados suficientes, reportar e sugerir busca complementar.
+2. **Validate that the selected angle has enough data.** Confirm the brief contains adequate verified data for the hook and at least 5 content slides. If there is not enough data, report it and suggest a complementary search.
 
-3. **Escrever slide 1 primeiro — isoladamente.** O slide 1 é o mais crítico. Escrever, revisar pela perspectiva do scroll-stop test, e só avançar quando o hook passar no teste.
-   - Critério de aprovação: "Se eu visse isso no feed sem saber o que é a Sem Codar, eu pararia?"
-   - Formato ideal: Dado/número em destaque + contexto de 1 linha + indicação de swipe implícita ou explícita
+3. **Write slide 1 first — in isolation.** Slide 1 is the most critical. Write it, review it from the perspective of the scroll-stop test, and only move on once the hook passes the test.
+   - Approval criterion: "If I saw this in the feed without knowing what Sem Codar is, would I stop?"
+   - Ideal format: featured data point/number + 1-line context + implicit or explicit swipe cue
 
-4. **Seguir a estrutura de slides do ângulo, slide a slide.** Para cada slide de conteúdo:
-   - Uma ideia principal
-   - Máximo 4-5 linhas visíveis
-   - Conectar com o slide anterior (causa × efeito, dado → implicação, problema → agravamento)
-   - Nunca repetir informação já dita em slide anterior
+4. **Follow the angle's slide structure, slide by slide.** For each content slide:
+   - One main idea
+   - 4-5 visible lines maximum
+   - Connect to the previous slide (cause × effect, data → implication, problem → escalation)
+   - Never repeat information already stated in a previous slide
 
-5. **Penúltimo slide de conteúdo = Reflexão.** Obrigatório. A reflexão não é um dado novo — é a síntese emocional do que foi apresentado. Uma pergunta, afirmação ou perspectiva que o leitor não tinha antes de ler o carrossel.
+5. **Second-to-last content slide = Reflection.** Mandatory. The reflection is not a new data point — it is the emotional synthesis of what was presented. A question, a statement, or a perspective the reader did not have before reading the carousel.
 
-6. **Último slide = CTA específico.** O CTA menciona especificamente o conteúdo do carrossel. Inclui 2 ações: uma de save ("salva esse carrossel porque...") e uma de engajamento ("comenta...").
+6. **Last slide = specific CTA.** The CTA refers specifically to the carousel's content. It includes 2 actions: a save ("save this carousel because...") and an engagement one ("comment...").
 
-7. **Escrever a legenda.** A legenda é uma versão ampliada e conectada do hook do slide 1. Inclui: abertura (primeiros 125 chars = mais visíveis antes do "ver mais"), corpo, e hashtags ao final. Máximo: 2.000 chars (manter margem de segurança).
+7. **Write the caption.** The caption is an expanded, connected version of slide 1's hook. It includes: an opening (the first 125 chars = most visible before "see more"), a body, and hashtags at the end. Maximum: 2,000 chars (keep a safety margin).
 
-8. **Salvar em output/carousel-draft.md.** Formatar no padrão de output abaixo e salvar.
+8. **Save to output/carousel-draft.md.** Format it in the output standard below and save it.
 
 ## Output Format
 
-Salvar em `output/carousel-draft.md`:
+Save to `output/carousel-draft.md`:
 
 ```markdown
-# Carrossel — [Título do Ângulo]
-**Ângulo:** [tipo]
-**Data:** YYYY-MM-DD
+# Carousel — [Angle Title]
+**Angle:** [type]
+**Date:** YYYY-MM-DD
 **Status:** Draft
 
 ## Slides
 
 ### Slide 1 — Hook
-[Texto exato do slide 1 — código copy visual aqui]
+[Exact slide 1 text — visual copy code here]
 
-### Slide 2 — [Tema]
-[Texto do slide 2]
+### Slide 2 — [Theme]
+[Slide 2 text]
 
-### Slide N — Reflexão
-[Texto da reflexão]
+### Slide N — Reflection
+[Reflection text]
 
-### Slide Final — CTA
-[Texto do CTA]
+### Final Slide — CTA
+[CTA text]
 
-## Legenda
-[Legenda completa com quebras de linha e hashtags ao final]
+## Caption
+[Full caption with line breaks and hashtags at the end]
 
-## Notas de Produção
-- Dado âncora principal: [dado]
-- Fonte principal: [fonte]
-- Tom predominante: [ex: Revelador / Didático]
+## Production Notes
+- Main anchor data point: [data]
+- Primary source: [source]
+- Predominant tone: [e.g., Revelatory / Educational]
 - Slide count: [N]
 ```
 
 ## Quality Checklist (Auto-Verify Before Delivering)
 
-- [ ] Slide 1 tem dado específico com fonte — não afirmação vaga
-- [ ] Nenhum slide tem mais de 5 linhas visíveis
-- [ ] Cada slide conecta ao anterior com lógica clara
-- [ ] Existe slide de reflexão (penúltimo de conteúdo)
-- [ ] CTA menciona especificamente o conteúdo do carrossel
-- [ ] Contagem de slides: entre 7 e 9
-- [ ] Legenda abaixo de 2.000 caracteres
-- [ ] Hashtags ao final da legenda, não misturadas ao texto
+- [ ] Slide 1 has a specific data point with a source — not a vague claim
+- [ ] No slide has more than 5 visible lines
+- [ ] Each slide connects to the previous one with clear logic
+- [ ] A reflection slide exists (the second-to-last content slide)
+- [ ] The CTA refers specifically to the carousel's content
+- [ ] Slide count: between 7 and 9
+- [ ] Caption under 2,000 characters
+- [ ] Hashtags at the end of the caption, not mixed into the text
 
 ## Veto Conditions
 
-Rejeitar e reescrever se:
-1. Slide 1 começa com nome da marca, apresentação, ou "hoje vamos falar sobre"
-2. Qualquer afirmação factual sem dado específico ou fonte (para textos com dados disponíveis no brief)
-3. Nenhum slide de reflexão no carrossel
-4. CTA é "nos siga para mais conteúdo" ou equivalente
+Reject and rewrite if:
+1. Slide 1 starts with the brand name, an introduction, or "today we're going to talk about"
+2. Any factual claim without a specific data point or source (for content with data available in the brief)
+3. No reflection slide in the carousel
+4. The CTA is "follow us for more content" or equivalent

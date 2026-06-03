@@ -6,86 +6,86 @@ input: "crawl-issues.md + gsc-analysis.md + priority-matrix.md + fix-log.md + cr
 output: "output/technical-report.md"
 ---
 
-# Task: Geração do Relatório Técnico SEO
+# Task: Technical SEO Report Generation
 
 ## Process
 
-1. **Montar o relatório** na estrutura padrão (do `reporter.custom.md`):
-   Resumo Executivo → Erros Críticos (P1) → Erros Altos (P2) → Performance (CWV) →
-   Indexação → Correções Implementadas → Roadmap Técnico (30/60/90).
+1. **Build the report** in the standard structure (from `reporter.custom.md`):
+   Executive Summary → Critical Errors (P1) → High Errors (P2) → Performance (CWV) →
+   Indexing → Fixes Implemented → Technical Roadmap (30/60/90).
 
-2. **Score de saúde técnica** no topo: **Crítica / Precisa de Atenção / Boa / Excelente**,
-   com justificativa de uma linha — o cliente precisa de um termômetro rápido.
+2. **Technical health score** at the top: **Critical / Needs Attention / Good / Excellent**,
+   with a one-line justification — the client needs a quick gauge.
 
-3. **Re-auditoria:** se houver `output/` de auditoria anterior, comparar — erros resolvidos,
-   novos erros, tendência geral.
+3. **Re-audit:** if there's an `output/` from a previous audit, compare — errors resolved,
+   new errors, overall trend.
 
-4. **Roadmap acionável:** terminar sempre com as **próximas 3 ações concretas** (para o cliente
-   ou para o próprio squad executar).
+4. **Actionable roadmap:** always end with the **next 3 concrete actions** (for the client
+   or for the squad itself to execute).
 
-5. Puxar números reais do `crawl-summary.md` e o que foi de fato corrigido do `fix-log.md`.
+5. Pull real numbers from `crawl-summary.md` and what was actually fixed from `fix-log.md`.
 
 ## Output Format
 
 ```yaml
 type: technical_report
-domain: "https://dominio.com"
+domain: "https://domain.com"
 date: "YYYY-MM-DD"
-health_score: "Crítica | Precisa de Atenção | Boa | Excelente"
+health_score: "Critical | Needs Attention | Good | Excellent"
 top_issues: ["[3]"]
 fixes_applied: ["[3]"]
 roadmap:
-  d30: ["[ação]"]
-  d60: ["[ação]"]
-  d90: ["[ação]"]
-next_3_actions: ["[ação]"]
+  d30: ["[action]"]
+  d60: ["[action]"]
+  d90: ["[action]"]
+next_3_actions: ["[action]"]
 ```
 
 ## Output Example
 
 ```markdown
-# Auditoria Técnica SEO — cliente.com — 2026-06-03
+# Technical SEO Audit — client.com — 2026-06-03
 
-## Resumo Executivo
-**Saúde técnica: Precisa de Atenção.** 12 categorias comerciais estavam fora do índice
-(noindex acidental) e 47 cadeias de redirect diluíam equity. Crawl de 2.126 URLs.
+## Executive Summary
+**Technical health: Needs Attention.** 12 commercial categories were out of the index
+(accidental noindex) and 47 redirect chains were diluting equity. Crawl of 2,126 URLs.
 
-**Top 3 problemas:** noindex em categorias · 4xx com backlinks · LCP mobile ruim.
-**Top 3 correções:** noindex removido · redirects diretos · alt text nas 47 páginas comerciais.
+**Top 3 issues:** noindex on categories · 4xx with backlinks · poor mobile LCP.
+**Top 3 fixes:** noindex removed · direct redirects · alt text on the 47 commercial pages.
 
-## Erros Críticos (P1)
-| Erro | Páginas | Impacto | Status |
+## Critical Errors (P1)
+| Error | Pages | Impact | Status |
 |---|---|---|---|
-| Noindex em categorias | 12 | Perda direta de tráfego | Corrigido |
+| Noindex on categories | 12 | Direct loss of traffic | Fixed |
 
 ## Performance (Core Web Vitals)
-LCP mobile "Ruim" em 12 páginas → recomendação de otimização de imagens (P2).
+LCP mobile "Poor" on 12 pages → recommend image optimization (P2).
 
-## Indexação
-Válidas 1.640 · Excluídas 980 (410 por canônico — em correção).
+## Indexing
+Valid 1,640 · Excluded 980 (410 due to canonical — being fixed).
 
-## Correções Implementadas
-Ver fix-log: 2 aplicadas, 4 recomendadas ao time de dev do cliente.
+## Fixes Implemented
+See fix-log: 2 applied, 4 recommended to the client's dev team.
 
-## Roadmap Técnico
-- **30d:** corrigir canônicos duplicados, otimizar LCP mobile.
-- **60d:** revisar crawl budget (parâmetro ?sort=).
-- **90d:** re-auditoria comparativa.
+## Technical Roadmap
+- **30d:** fix duplicate canonicals, optimize mobile LCP.
+- **60d:** review crawl budget (the ?sort= parameter).
+- **90d:** comparative re-audit.
 
-## Próximas 3 Ações
-1. Aplicar as 4 correções recomendadas. 2. Submeter sitemap atualizado no GSC.
-3. Agendar re-auditoria em 90 dias.
+## Next 3 Actions
+1. Apply the 4 recommended fixes. 2. Submit the updated sitemap in GSC.
+3. Schedule a re-audit in 90 days.
 ```
 
 ## Quality Criteria
 
-- [ ] Score de saúde técnica com justificativa no topo
-- [ ] Erros por prioridade com coluna de status
-- [ ] Seção de correções reflete o fix-log real
-- [ ] Roadmap 30/60/90 + próximas 3 ações concretas
-- [ ] Comparação com auditoria anterior (se re-auditoria)
+- [ ] Technical health score with justification at the top
+- [ ] Errors by priority with a status column
+- [ ] The fixes section reflects the real fix-log
+- [ ] 30/60/90 roadmap + next 3 concrete actions
+- [ ] Comparison with the previous audit (if a re-audit)
 
 ## Veto Conditions
 
-- Relatório sem score de saúde → adicionar
-- Relatório sem próximas 3 ações acionáveis → adicionar
+- A report without a health score → add one
+- A report without 3 actionable next actions → add them
