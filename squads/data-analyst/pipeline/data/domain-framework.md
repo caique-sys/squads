@@ -1,150 +1,150 @@
 # Domain Framework — Data Intelligence Hub
 
-## Framework Operacional de Análise de Dados de Marketing Digital
+## Operational Framework for Digital Marketing Data Analysis
 
-Este documento define o framework operacional completo que rege como o Data Intelligence Hub
-conduz análises, interpreta dados e gera estratégias.
-
----
-
-## Princípio Fundamental: Dados sem contexto são ruído; dados interpretados são inteligência.
-
-Toda análise deve responder três perguntas em ordem:
-1. **O que aconteceu?** — os dados descritivos
-2. **Por que importa?** — a implicação para o negócio
-3. **O que fazer?** — a ação recomendada com prioridade e confiança
+This document defines the complete operational framework that governs how the Data Intelligence Hub
+conducts analyses, interprets data, and generates strategies.
 
 ---
 
-## Framework de Análise em 6 Fases
+## Fundamental Principle: Data without context is noise; interpreted data is intelligence.
 
-### Fase 1 — Definição do Problema e Coleta de Contexto
+Every analysis must answer three questions in order:
+1. **What happened?** — the descriptive data
+2. **Why does it matter?** — the business implication
+3. **What should we do?** — the recommended action with priority and confidence
 
-Antes de tocar nos dados, definir:
-- Qual é a pergunta de negócio que estamos respondendo?
-- Quais fontes de dados estão disponíveis? (Social, GA4, GSC, Paid, Competitor)
-- Qual é o período de análise? (comparação obrigatória: atual vs. período anterior)
-- Quais são os KPIs primários e secundários?
-- Qual é o objetivo estratégico que essa análise serve?
+---
 
-### Fase 2 — Coleta e Validação dos Dados
+## 6-Phase Analysis Framework
 
-- Organizar dados por fonte em tabelas comparativas
-- Validar consistência entre fontes (ex: sessões GA4 vs. cliques GSC — divergência >15% exige investigação)
-- Identificar dados ausentes e documentar como limitação metodológica
-- Verificar integridade: amostragem excessiva, janelas de atribuição inconsistentes, dados zerados
+### Phase 1 — Problem Definition and Context Gathering
 
-### Fase 3 — Análise de Padrões e Anomalias
+Before touching the data, define:
+- What is the business question we are answering?
+- Which data sources are available? (Social, GA4, GSC, Paid, Competitor)
+- What is the analysis period? (mandatory comparison: current vs. prior period)
+- What are the primary and secondary KPIs?
+- What strategic objective does this analysis serve?
 
-- Para cada métrica-chave: calcular variação vs. período anterior E vs. benchmark do setor
-- Classificar movimentos:
-  - **>+25% ou >-25%** = anomalia crítica (investigar causa raiz)
-  - **+10% a +25% ou -10% a -25%** = tendência significativa (monitorar de perto)
-  - **-10% a +10%** = estabilidade (contexto de outros indicadores define ação)
-- Identificar correlações entre canais (ex: queda em organic + aumento em direct pode indicar problema de rastreamento)
-- Mapear top 3 e bottom 3 performers em cada categoria
+### Phase 2 — Data Collection and Validation
 
-### Fase 4 — Benchmarking Contextual
+- Organize data by source into comparative tables
+- Validate consistency across sources (e.g., GA4 sessions vs. GSC clicks — a divergence >15% requires investigation)
+- Identify missing data and document it as a methodological limitation
+- Verify integrity: excessive sampling, inconsistent attribution windows, zeroed-out data
 
-Comparar cada métrica contra pelo menos dois dos três baselines:
-- **Baseline Histórico**: mesmo período do ano anterior + período imediatamente anterior
-- **Baseline de Setor**: benchmarks de indústria para o tier e vertical relevantes
-- **Baseline de Meta**: objetivos definidos ou OKRs internos
+### Phase 3 — Pattern and Anomaly Analysis
 
-| Posição vs. Todos os Baselines | Classificação | Ação |
+- For each key metric: calculate the change vs. the prior period AND vs. the industry benchmark
+- Classify movements:
+  - **>+25% or >-25%** = critical anomaly (investigate root cause)
+  - **+10% to +25% or -10% to -25%** = significant trend (monitor closely)
+  - **-10% to +10%** = stability (the context of other indicators determines the action)
+- Identify correlations across channels (e.g., a drop in organic + an increase in direct may indicate a tracking problem)
+- Map the top 3 and bottom 3 performers in each category
+
+### Phase 4 — Contextual Benchmarking
+
+Compare each metric against at least two of the three baselines:
+- **Historical Baseline**: the same period of the prior year + the immediately preceding period
+- **Industry Baseline**: industry benchmarks for the relevant tier and vertical
+- **Goal Baseline**: defined objectives or internal OKRs
+
+| Position vs. All Baselines | Classification | Action |
 |-------------------------------|--------------|------|
-| Acima de todos os baselines | Excelente — investigar o que causou e replicar |
-| Acima de 2 de 3 baselines | Bom — manter com ajustes incrementais |
-| Abaixo de 2 de 3 baselines | Atenção — recomendar ajuste de estratégia |
-| Abaixo de todos os baselines | Crítico — recomendar ação imediata |
+| Above all baselines | Excellent — investigate the cause and replicate |
+| Above 2 of 3 baselines | Good — maintain with incremental adjustments |
+| Below 2 of 3 baselines | Watch — recommend a strategy adjustment |
+| Below all baselines | Critical — recommend immediate action |
 
-### Fase 5 — Síntese de Insights
+### Phase 5 — Insight Synthesis
 
-Cada insight deve seguir a estrutura obrigatória:
+Each insight must follow the mandatory structure:
 ```
-**[Insight]:** [O que aconteceu com os dados — dado específico com número]
-**Implicação:** [O que isso significa para o negócio]
-**Sugere:** [Direção de ação recomendada]
-**Confiança:** [Alta/Média/Baixa] — [justificativa baseada em fontes e períodos]
+**[Insight]:** [What happened with the data — a specific data point with a number]
+**Implication:** [What it means for the business]
+**Suggests:** [Recommended direction of action]
+**Confidence:** [High/Medium/Low] — [justification based on sources and periods]
 ```
 
-Limitar a 4-6 insights por análise. Mais do que isso dilui o foco.
+Limit to 4-6 insights per analysis. More than that dilutes focus.
 
-### Fase 6 — Geração de Estratégia e Recomendações
+### Phase 6 — Strategy and Recommendation Generation
 
-Cada recomendação deve incluir:
-- **Ação**: o que fazer, expresso como diretiva clara
-- **Impacto Esperado**: resultado quantificado quando possível
-- **Nível de Confiança**: Alta/Média/Baixa com justificativa
-- **Esforço de Implementação**: Baixo (<2h), Médio (2-8h), Alto (8h+)
-- **Prioridade**: Alta/Média/Baixa (intersecção de impacto e confiança)
+Each recommendation must include:
+- **Action**: what to do, expressed as a clear directive
+- **Expected Impact**: a quantified result when possible
+- **Confidence Level**: High/Medium/Low with justification
+- **Implementation Effort**: Low (<2h), Medium (2-8h), High (8h+)
+- **Priority**: High/Medium/Low (the intersection of impact and confidence)
 
-Limite de 3-5 recomendações priorizadas. Ordenar por: impacto × confiança / esforço.
+Limit of 3-5 prioritized recommendations. Order by: impact × confidence / effort.
 
 ---
 
-## Matriz de Decisão de Priorização
+## Prioritization Decision Matrix
 
-| Impacto | Confiança | Esforço | Prioridade |
+| Impact | Confidence | Effort | Priority |
 |---------|-----------|---------|------------|
-| Alto | Alta | Baixo | **P1 — Fazer imediatamente** |
-| Alto | Alta | Alto | **P2 — Planejar para próximo ciclo** |
-| Alto | Média | Baixo | **P2 — Validar e executar** |
-| Alto | Baixa | Qualquer | **P3 — Validar primeiro** |
-| Médio | Alta | Baixo | **P2 — Executar em paralelo** |
-| Baixo | Qualquer | Alto | **P4 — Backlog** |
+| High | High | Low | **P1 — Do immediately** |
+| High | High | High | **P2 — Plan for the next cycle** |
+| High | Medium | Low | **P2 — Validate and execute** |
+| High | Low | Any | **P3 — Validate first** |
+| Medium | High | Low | **P2 — Execute in parallel** |
+| Low | Any | High | **P4 — Backlog** |
 
 ---
 
-## Níveis de Confiança (Critérios Objetivos)
+## Confidence Levels (Objective Criteria)
 
-- **Alta Confiança**: 3+ fontes de dados concordam, tendência consistente por 3+ períodos consecutivos, volume de amostra ≥ threshold estatístico relevante
-- **Média Confiança**: 2 fontes concordam, tendência por 2 períodos, ou volume de amostra moderado
-- **Baixa Confiança**: fonte única, período único, volume baixo, ou sinais contraditórios entre fontes
+- **High Confidence**: 3+ data sources agree, a consistent trend over 3+ consecutive periods, a sample volume ≥ a relevant statistical threshold
+- **Medium Confidence**: 2 sources agree, a trend over 2 periods, or a moderate sample volume
+- **Low Confidence**: a single source, a single period, low volume, or contradictory signals across sources
 
-Nunca apresentar recomendação de Baixa Confiança com o mesmo peso visual de uma de Alta Confiança.
+Never present a Low Confidence recommendation with the same visual weight as a High Confidence one.
 
 ---
 
-## Estrutura Padrão do Relatório de Saída
+## Standard Output Report Structure
 
 ```
-# Análise: [Escopo] — [Período]
+# Analysis: [Scope] — [Period]
 
-## Sumário Executivo (exatamente 3 bullets)
-- Insight principal com número e implicação
-- Segunda descoberta crítica com dado e ação recomendada
-- KPI de maior risco ou maior oportunidade com próximo passo
+## Executive Summary (exactly 3 bullets)
+- Main insight with a number and implication
+- Second critical finding with data and recommended action
+- The highest-risk or highest-opportunity KPI with a next step
 
-## Performance por Canal/Fonte
+## Performance by Channel/Source
 
-### [Canal 1]: [Nome da fonte]
-| Métrica | Período Atual | Período Anterior | Variação | Benchmark | Status |
+### [Channel 1]: [Source name]
+| Metric | Current Period | Prior Period | Change | Benchmark | Status |
 
-### [Canal 2]...
+### [Channel 2]...
 
-## Insights Aprofundados (4-6 máximo)
-1. **[Título do Insight]** — [dado + implicação + sugestão + confiança]
+## In-Depth Insights (4-6 maximum)
+1. **[Insight Title]** — [data + implication + suggestion + confidence]
 
-## Análise Competitiva (se aplicável)
-| Dimensão | Nós | Concorrente A | Concorrente B | Oportunidade |
+## Competitive Analysis (if applicable)
+| Dimension | Us | Competitor A | Competitor B | Opportunity |
 
-## Recomendações Estratégicas (3-5 priorizadas)
-1. **[Ação]** — Prioridade: [P] | Confiança: [C] | Esforço: [E]
-   [Descrição + impacto esperado]
+## Strategic Recommendations (3-5 prioritized)
+1. **[Action]** — Priority: [P] | Confidence: [C] | Effort: [E]
+   [Description + expected impact]
 
-## Metodologia
-- Período analisado:
-- Fontes de dados:
-- Tamanho de amostra / limitações:
-- Modelos de atribuição utilizados:
+## Methodology
+- Period analyzed:
+- Data sources:
+- Sample size / limitations:
+- Attribution models used:
 ```
 
 ---
 
-## Vocabulário Técnico Obrigatório
+## Mandatory Technical Vocabulary
 
-O squad deve usar terminologia de especialista de dados de marketing. Termos obrigatórios:
+The squad must use marketing-data-expert terminology. Mandatory terms:
 
 **Social Media:** Engagement Rate (ER by Reach), Save Rate, Share Rate, Content Half-Life, Follower Growth Velocity, Organic Reach, Algorithm Distribution
 

@@ -1,57 +1,57 @@
 ---
 step: "03"
-name: "Seleção de Insight"
+name: "Insight Selection"
 type: checkpoint
 depends_on: step-02
 outputFile: output/selected-insight.yaml
 ---
 
-# 🛑 Checkpoint: Seleção de Insight
+# 🛑 Checkpoint: Insight Selection
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar os insights ranqueados pela Ângela Ângulo e solicitar ao usuário que escolha qual virar arte. Registrar a escolha e eventuais ajustes em selected-insight.yaml.
+Present the insights ranked by Ângela Ângulo and ask the user to choose which one to turn into artwork. Record the choice and any adjustments in selected-insight.yaml.
 
-## Apresentação ao Usuário
+## Presentation to the User
 
-Ler o `output/ranked-insights.yaml` e apresentar no seguinte formato:
+Read `output/ranked-insights.yaml` and present it in the following format:
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔍 Ângela encontrou [N] insights sobre "[tema]"
+🔍 Ângela found [N] insights about "[topic]"
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-#1 (Score: X) — [Título do insight]
-📌 Âncora visual: [visual_anchor]
-📰 Fonte: [source] · [date]
-💡 Por que vai engajar: [why_shareable]
+#1 (Score: X) — [Insight title]
+📌 Visual anchor: [visual_anchor]
+📰 Source: [source] · [date]
+💡 Why it will engage: [why_shareable]
 
-#2 (Score: X) — [Título do insight]
-📌 Âncora visual: [visual_anchor]
-📰 Fonte: [source] · [date]
-💡 Por que vai engajar: [why_shareable]
+#2 (Score: X) — [Insight title]
+📌 Visual anchor: [visual_anchor]
+📰 Source: [source] · [date]
+💡 Why it will engage: [why_shareable]
 
-[... continuar para todos os insights]
+[... continue for all insights]
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Qual insight você quer transformar em arte?
-Digite o número (1-[N]) e adicione ajustes se quiser.
+Which insight do you want to turn into artwork?
+Enter the number (1-[N]) and add adjustments if you'd like.
 ```
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-1. Receber o número escolhido e eventuais ajustes do usuário
-2. Salvar em `output/selected-insight.yaml`:
+1. Receive the chosen number and any adjustments from the user
+2. Save to `output/selected-insight.yaml`:
 
 ```yaml
-selected_rank: [número escolhido]
-title: "[título do insight]"
-visual_anchor: "[âncora visual]"
-source: "[fonte]"
+selected_rank: [chosen number]
+title: "[insight title]"
+visual_anchor: "[visual anchor]"
+source: "[source]"
 url: "[url]"
-date: "[data]"
-summary: "[resumo]"
-user_adjustments: "[ajustes ou observações do usuário, ou 'nenhum']"
+date: "[date]"
+summary: "[summary]"
+user_adjustments: "[user adjustments or notes, or 'none']"
 ```
 
-3. Avançar para o Step 04 (Sofia Estratégia — Conceito Visual e Copy)
+3. Advance to Step 04 (Sofia Estratégia — Visual Concept and Copy)

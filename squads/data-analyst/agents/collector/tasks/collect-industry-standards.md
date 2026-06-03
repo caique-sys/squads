@@ -2,71 +2,71 @@
 task: "collect-industry-standards"
 order: 2
 agent: collector
-input: "analysis-focus.md — setor, período, pergunta de negócio"
-output: "Seção de contexto de mercado em collected-data.md"
+input: "analysis-focus.md — industry, period, business question"
+output: "Market context section in collected-data.md"
 ---
 
-# Task: Coletar Standards de Indústria e Contexto de Mercado
+# Task: Collect Industry Standards and Market Context
 
 ## Process
 
-1. **Identificar o contexto de mercado relevante** para a análise. Baseado no setor e na pergunta de negócio do `analysis-focus.md`, identificar 1-2 tendências ou mudanças de setor que podem ser relevantes.
+1. **Identify the relevant market context** for the analysis. Based on the industry and business question in `analysis-focus.md`, identify 1-2 industry trends or shifts that may be relevant.
 
-2. **Buscar relatórios recentes (últimos 6 meses)** que incluam dados de performance digital para o setor do cliente. Query padrão: `"[setor] digital marketing report 2025"` + `"[setor] marketing trends 2026"`.
+2. **Search for recent reports (last 6 months)** that include digital performance data for the client's industry. Standard query: `"[industry] digital marketing report 2025"` + `"[industry] marketing trends 2026"`.
 
-3. **Extrair dados específicos e mensuráveis** — não tendências genéricas. Ex: "engagement em vídeo curto cresceu 28% YoY no setor de serviços profissionais" (com fonte).
+3. **Extract specific, measurable data** — not generic trends. E.g., "short-form video engagement grew 28% YoY in the professional services sector" (with a source).
 
-4. **Verificar se há mudanças de plataforma ou algoritmo recentes** relevantes para os canais ativos na análise. Ex: mudanças no algoritmo do Instagram, atualizações do GA4, novidades do Meta Ads.
+4. **Check for recent platform or algorithm changes** relevant to the channels active in the analysis. E.g., Instagram algorithm changes, GA4 updates, Meta Ads news.
 
-5. **Compilar em seção "Contexto de Mercado"** no formato de bullets com fonte.
+5. **Compile into a "Market Context" section** in bullet format with sources.
 
 ## Output Format
 
 ```markdown
-## Contexto de Mercado
+## Market Context
 
-### Tendências Relevantes — [Setor] — [Data]
+### Relevant Trends — [Industry] — [Date]
 
-- **[Tendência 1]:** [dado específico com número]
-  Fonte: [Nome] | URL: [link] | Data: [YYYY-MM]
-  Confiança: [Alta/Média/Baixa]
+- **[Trend 1]:** [specific data point with a number]
+  Source: [Name] | URL: [link] | Date: [YYYY-MM]
+  Confidence: [High/Medium/Low]
 
-- **[Tendência 2]:** [dado específico com número]
-  Fonte: ...
+- **[Trend 2]:** [specific data point with a number]
+  Source: ...
 
-### Mudanças de Plataforma (últimos 90 dias)
+### Platform Changes (last 90 days)
 
-- **[Plataforma]:** [mudança específica e seu impacto esperado]
-  Fonte: ...
+- **[Platform]:** [specific change and its expected impact]
+  Source: ...
 ```
 
 ## Output Example
 
 ```markdown
-## Contexto de Mercado
+## Market Context
 
-### Tendências Relevantes — Marketing Digital B2B — Mar 2026
+### Relevant Trends — B2B Digital Marketing — Mar 2026
 
-- **Conteúdo de vídeo curto (Reels/TikTok) cresceu 34% em alcance orgânico no setor de serviços profissionais** vs. 2025. Isso sugere que formatos de vídeo continuam ganhando distribuição algorítmica.
-  Fonte: Sprout Social Index 2026 | Data: 2026-01 | Confiança: Média
+- **Short-form video content (Reels/TikTok) grew 34% in organic reach in the professional services sector** vs. 2025. This suggests that video formats continue to gain algorithmic distribution.
+  Source: Sprout Social Index 2026 | Date: 2026-01 | Confidence: Medium
 
-- **CPAs médios de Google Ads para serviços B2B subiram 12% em 2025**, pressionados pelo aumento de concorrência no leilão.
-  Fonte: WordStream Google Ads Benchmarks 2025 | Data: 2025-10 | Confiança: Alta
+- **Average Google Ads CPAs for B2B services rose 12% in 2025**, driven by increased auction competition.
+  Source: WordStream Google Ads Benchmarks 2025 | Date: 2025-10 | Confidence: High
 
-### Mudanças de Plataforma
+### Platform Changes
 
-- **Instagram (Jan 2026):** algoritmo passou a dar mais peso para saves e compartilhamentos em Direct Messages vs. likes na distribuição orgânica de posts de feed. Impacto: save rate e DM shares são indicadores mais críticos para alcance orgânico.
-  Fonte: Meta for Creators Blog | Data: 2026-01 | Confiança: Alta
+- **Instagram (Jan 2026):** the algorithm began weighting saves and shares via Direct Messages more heavily than likes in the organic distribution of feed posts. Impact: save rate and DM shares are more critical indicators of organic reach.
+  Source: Meta for Creators Blog | Date: 2026-01 | Confidence: High
 ```
 
 ## Quality Criteria
 
-- [ ] Apenas dados específicos e mensuráveis (não tendências genéricas)
-- [ ] Cada item tem fonte + URL + data
-- [ ] Mudanças de plataforma relevantes estão incluídas quando disponíveis
-- [ ] Máximo de 5 tendências — qualidade sobre quantidade
+- [ ] Only specific, measurable data (not generic trends)
+- [ ] Each item has a source + URL + date
+- [ ] Relevant platform changes are included when available
+- [ ] Maximum of 5 trends — quality over quantity
 
 ## Veto Conditions
 
-- Incluir "tendências" sem dados quantitativos → substituir por dados concretos ou remover
-- Citar fonte sem URL → buscar URL específica ou remover
+- Including "trends" without quantitative data → replace with concrete data or remove
+- Citing a source without a URL → find the specific URL or remove

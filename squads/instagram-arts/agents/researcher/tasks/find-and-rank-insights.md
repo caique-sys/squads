@@ -2,57 +2,57 @@
 task: "Find and Rank Insights"
 order: 1
 input:
-  - research_focus: Tema e período de pesquisa do usuário (lido de output/research-focus.md)
-  - company_context: Perfil da empresa em _opensquad/_memory/company.md
+  - research_focus: The user's research topic and time range (read from output/research-focus.md)
+  - company_context: The company profile in _opensquad/_memory/company.md
 output:
-  - ranked_insights: Lista de 5-7 insights ranqueados por potencial visual/viral, salva em output/ranked-insights.yaml
+  - ranked_insights: A list of 5-7 insights ranked by visual/viral potential, saved to output/ranked-insights.yaml
 ---
 
 # Find and Rank Insights
 
-Recebe o tema e período e encontra os insights mais interessantes com potencial de virar uma arte educativa de imagem única para o Instagram. Prioriza dados numéricos, estatísticas e fatos concretos que funcionam como âncora visual.
+Receives the topic and time range and finds the most interesting insights with the potential to become an educational single-image artwork for Instagram. Prioritizes numerical data, statistics, and concrete facts that work as a visual anchor.
 
 ## Process
 
-1. **Ler o research-focus.md.** Identificar o tema exato e o período. Esta é a âncora de toda a busca.
+1. **Read research-focus.md.** Identify the exact topic and time range. This is the anchor for the entire search.
 
-2. **Fazer pelo menos 3 buscas com ângulos diferentes:**
-   - Dados e estatísticas: "[tema] dados estatísticas pesquisa [período]"
-   - Tendências e novidades: "[tema] tendência novidade [período]"
-   - Insights práticos: "[tema] dica estratégia resultado [período]"
-   - Adaptar conforme o tema específico.
+2. **Run at least 3 searches from different angles:**
+   - Data and statistics: "[topic] data statistics research [time range]"
+   - Trends and news: "[topic] trend news [time range]"
+   - Practical insights: "[topic] tip strategy results [time range]"
+   - Adapt to the specific topic.
 
-3. **Coletar 10-15 candidatos.** Para cada resultado relevante, registrar: título/claim, fonte, URL, data, e resumo de 1-2 linhas.
+3. **Collect 10-15 candidates.** For each relevant result, record: title/claim, source, URL, date, and a 1-2 line summary.
 
-4. **Avaliar cada candidato pelo potencial visual.** Atribuir um `visual_potential_score` de 1-10 baseado em:
-   - **Dado numérico** (0-3 pts): tem percentual, número ou ranking claro?
-   - **Relevância para o público** (0-3 pts): empreendedores e profissionais de marketing vão se importar?
-   - **Surpresa/contraintuitivo** (0-2 pts): vai parar o scroll?
-   - **Acionabilidade** (0-2 pts): dá para transformar em dica prática ou insight acionável?
+4. **Evaluate each candidate for visual potential.** Assign a `visual_potential_score` from 1-10 based on:
+   - **Numerical data** (0-3 pts): does it have a clear percentage, number, or ranking?
+   - **Audience relevance** (0-3 pts): will entrepreneurs and marketing professionals care?
+   - **Surprise/counterintuitive** (0-2 pts): will it stop the scroll?
+   - **Actionability** (0-2 pts): can it be turned into a practical tip or actionable insight?
 
-5. **Selecionar os 5-7 melhores.** Ordenar por `visual_potential_score` decrescente. Em empate, preferir o que tem dado numérico e é mais recente.
+5. **Select the top 5-7.** Sort by `visual_potential_score` in descending order. To break ties, prefer the one with numerical data that is more recent.
 
-6. **Salvar o resultado** em `output/ranked-insights.yaml`.
+6. **Save the result** to `output/ranked-insights.yaml`.
 
 ## Output Format
 
 ```yaml
-research_topic: "Tema pesquisado"
-time_range: "Período pesquisado"
+research_topic: "Topic researched"
+time_range: "Time range researched"
 search_date: "YYYY-MM-DD"
 total_found: 12
 
 insights:
   - rank: 1
-    title: "Título ou claim principal do insight"
-    source: "Nome do veículo ou pesquisa"
-    url: "https://url-verificada.com"
+    title: "Title or main claim of the insight"
+    source: "Outlet or research name"
+    url: "https://verified-url.com"
     date: "YYYY-MM-DD"
-    summary: "Resumo em 2-3 linhas explicando o insight e por que importa"
+    summary: "A 2-3 line summary explaining the insight and why it matters"
     visual_potential_score: 9
-    visual_anchor: "O dado, número ou frase central que vai para a imagem"
-    stat_type: "percentual | valor | ranking | tempo | quantidade | afirmação"
-    why_shareable: "Por que alguém enviaria essa arte para outra pessoa"
+    visual_anchor: "The central data point, number, or phrase that goes into the image"
+    stat_type: "percentage | value | ranking | time | quantity | statement"
+    why_shareable: "Why someone would send this artwork to another person"
 
   - rank: 2
     title: "..."
@@ -61,48 +61,48 @@ insights:
 ## Output Example
 
 ```yaml
-research_topic: "SEO para pequenas empresas"
-time_range: "Última semana"
+research_topic: "SEO for small businesses"
+time_range: "Last week"
 search_date: "2026-03-14"
 total_found: 11
 
 insights:
   - rank: 1
-    title: "68% dos cliques no Google vão para os 3 primeiros resultados orgânicos"
-    source: "Backlinko, Estudo de CTR 2025"
+    title: "68% of Google clicks go to the top 3 organic results"
+    source: "Backlinko, 2025 CTR Study"
     url: "https://backlinko.com/google-ctr-stats"
     date: "2026-03-10"
-    summary: "Análise de 4 milhões de resultados mostra que a posição 1 captura 27,6% dos cliques, e os 3 primeiros juntos recebem 68% de todo o tráfego."
+    summary: "An analysis of 4 million results shows that position 1 captures 27.6% of clicks, and the top 3 together receive 68% of all traffic."
     visual_potential_score: 9
-    visual_anchor: "68% dos cliques"
-    stat_type: "percentual"
-    why_shareable: "Dado que justifica investir em SEO — qualquer empresário vai querer mostrar para o sócio"
+    visual_anchor: "68% of clicks"
+    stat_type: "percentage"
+    why_shareable: "A data point that justifies investing in SEO — any business owner will want to show it to their partner"
 
   - rank: 2
-    title: "Sites que publicam 16+ posts/mês geram 3.5x mais tráfego"
+    title: "Sites that publish 16+ posts/month generate 3.5x more traffic"
     source: "HubSpot Research 2025"
     url: "https://hubspot.com/marketing-statistics"
     date: "2026-03-08"
-    summary: "Empresas com blogs ativos publicando 16 ou mais posts por mês geram em média 3,5 vezes mais tráfego que aquelas que publicam 4 posts ou menos."
+    summary: "Companies with active blogs publishing 16 or more posts per month generate on average 3.5 times more traffic than those publishing 4 posts or fewer."
     visual_potential_score: 8
-    visual_anchor: "3,5x mais tráfego"
-    stat_type: "multiplicador"
-    why_shareable: "Dado prático com número claro — fácil de salvar e usar para argumentar estratégia de conteúdo"
+    visual_anchor: "3.5x more traffic"
+    stat_type: "multiplier"
+    why_shareable: "A practical data point with a clear number — easy to save and use to argue for a content strategy"
 ```
 
 ## Quality Criteria
 
-- [ ] Pelo menos 3 buscas realizadas com termos diferentes
-- [ ] Todas as URLs foram verificadas (acessíveis e com data dentro do período)
-- [ ] Cada insight tem visual_potential_score com justificativa coerente
-- [ ] Pelo menos 4 dos 5-7 insights têm dado numérico em visual_anchor
-- [ ] Os insights selecionados são claramente distintos entre si
-- [ ] Insights estão ordenados por visual_potential_score decrescente
+- [ ] At least 3 searches run with different terms
+- [ ] All URLs have been verified (accessible and dated within the time range)
+- [ ] Each insight has a visual_potential_score with a coherent rationale
+- [ ] At least 4 of the 5-7 insights have a numerical data point in visual_anchor
+- [ ] The selected insights are clearly distinct from one another
+- [ ] Insights are sorted by visual_potential_score in descending order
 
 ## Veto Conditions
 
-Rejeitar e refazer se:
-1. Menos de 5 insights encontrados — refazer com termos mais amplos
-2. Todos os insights são do mesmo veículo — diversificar fontes
-3. Alguma URL não está acessível — substituir por insight verificado
-4. Nenhum insight tem dado numérico verificável — refazer priorizando pesquisas com dados
+Reject and redo if:
+1. Fewer than 5 insights found — redo with broader terms
+2. All insights are from the same outlet — diversify sources
+3. Any URL is not accessible — replace it with a verified insight
+4. No insight has a verifiable numerical data point — redo, prioritizing research with data

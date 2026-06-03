@@ -1,38 +1,38 @@
 ---
 step: "03"
-name: "Revisão dos Dados Coletados"
+name: "Reviewing the Collected Data"
 type: checkpoint
 ---
 
-# 🛑 Checkpoint: Revisão dos Dados Coletados
+# 🛑 Checkpoint: Reviewing the Collected Data
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Mostrar ao usuário o resultado da coleta da Cláudia Coleta e confirmar se há
-dados adicionais que o usuário queira incluir antes de continuar a análise.
-
----
-
-## Para o Usuário
-
-✅ **Cláudia Coleta terminou a pesquisa de benchmarks e dados competitivos.**
-
-O que foi coletado está em `output/collected-data.md`. Leia o resultado e confirme:
-
-1. **Os benchmarks coletados fazem sentido para seu contexto?**
-   Se algum benchmark parecer inadequado para o seu setor ou porte, diga agora.
-
-2. **Você quer incluir dados adicionais antes da análise começar?**
-   Se tiver exportações de GA4, planilhas do Meta Ads, ou qualquer dado que queira
-   que o Murilo analise, cole aqui agora. Caso contrário, continue.
-
-3. **Há competidores específicos que não foram incluídos e você quer comparar?**
+Show the user the result of Cláudia Coleta's collection and confirm whether there is
+any additional data the user wants to include before continuing the analysis.
 
 ---
 
-## Ação do Pipeline Runner
+## For the User
 
-1. Exibir o conteúdo de `output/collected-data.md` ao usuário
-2. Receber qualquer dado adicional fornecido pelo usuário
-3. Atualizar `output/analysis-focus.md` com quaisquer dados adicionais
-4. Avançar para Step 04 (Murilo Métricas — Análise)
+✅ **Cláudia Coleta has finished researching benchmarks and competitive data.**
+
+What was collected is in `output/collected-data.md`. Read the result and confirm:
+
+1. **Do the collected benchmarks make sense for your context?**
+   If any benchmark seems inappropriate for your industry or size, say so now.
+
+2. **Do you want to include additional data before the analysis begins?**
+   If you have GA4 exports, Meta Ads spreadsheets, or any data you want
+   Murilo to analyze, paste it here now. Otherwise, continue.
+
+3. **Are there specific competitors that were not included that you want to compare against?**
+
+---
+
+## Pipeline Runner Action
+
+1. Display the contents of `output/collected-data.md` to the user
+2. Receive any additional data provided by the user
+3. Update `output/analysis-focus.md` with any additional data
+4. Advance to Step 04 (Murilo Métricas — Analysis)

@@ -1,10 +1,10 @@
 name: "Data Intelligence Hub"
 code: "data-analyst"
 description: >
-  O melhor especialista em análise de dados de marketing digital.
-  Analisa dados de redes sociais, performance de site (GA4/GSC),
-  tráfego pago (Google Ads/Meta Ads) e competidores para gerar
-  estratégias com acurácia baseadas em evidências.
+  The leading specialist in digital marketing data analysis.
+  Analyzes social media data, website performance (GA4/GSC),
+  paid traffic (Google Ads/Meta Ads), and competitors to generate
+  accurate, evidence-based strategies.
 icon: "📊"
 version: "1.0.0"
 created: "2026-03-15"
@@ -14,7 +14,7 @@ company: "_opensquad/_memory/company.md"
 preferences: "_opensquad/_memory/preferences.md"
 memory: "_memory/memories.md"
 
-target_audience: "Times de marketing e agências que precisam de insights acionáveis baseados em dados"
+target_audience: "Marketing teams and agencies that need actionable, data-driven insights"
 platform: "Multi-source: Social Media, GA4, GSC, Google Ads, Meta Ads"
 performance_mode: "alta-performance"
 

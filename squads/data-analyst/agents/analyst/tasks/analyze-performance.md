@@ -2,46 +2,46 @@
 task: "analyze-performance"
 order: 1
 agent: analyst
-input: "analysis-focus.md (dados do usuário + pergunta) + collected-data.md (benchmarks)"
-output: "Seções de Performance por Canal e Insights em analysis-report.md"
+input: "analysis-focus.md (user data + question) + collected-data.md (benchmarks)"
+output: "Performance by Channel and Insights sections in analysis-report.md"
 ---
 
-# Task: Análise de Performance por Canal
+# Task: Performance Analysis by Channel
 
 ## Process
 
-1. **Verificar fontes ativas** em `analysis-focus.md`. Para cada fonte ativa, executar análise correspondente:
-   - Social media → calcular ER, save rate, follower growth, CTR
-   - GA4 → calcular engagement rate, avg. engagement time, conversions, canal breakdown
-   - GSC → calcular clicks, impressions, CTR, position — identificar queries de oportunidade
-   - Paid → calcular ROAS (plataforma + GA4), CPA, CTR, Frequency (se Meta Ads)
+1. **Check the active sources** in `analysis-focus.md`. For each active source, run the corresponding analysis:
+   - Social media → calculate ER, save rate, follower growth, CTR
+   - GA4 → calculate engagement rate, avg. engagement time, conversions, channel breakdown
+   - GSC → calculate clicks, impressions, CTR, position — identify opportunity queries
+   - Paid → calculate ROAS (platform + GA4), CPA, CTR, Frequency (if Meta Ads)
 
-2. **Construir tabela de performance** para cada canal ativo com colunas:
-   Métrica | Atual | Anterior | Variação | Benchmark | Status (✅/⚠️/🔴)
+2. **Build a performance table** for each active channel with columns:
+   Metric | Current | Previous | Change | Benchmark | Status (✅/⚠️/🔴)
 
-3. **Calcular variações** com uma casa decimal. Classificar:
-   - 🔴 Crítico: >±25%
-   - ⚠️ Atenção: ±10-25%
-   - ✅ Estável/Bom: <±10%
+3. **Calculate changes** to one decimal place. Classify:
+   - 🔴 Critical: >±25%
+   - ⚠️ Watch: ±10-25%
+   - ✅ Stable/Good: <±10%
 
-4. **Identificar top 3 e bottom 3** em cada canal onde aplicável:
-   - Social: por ER dos posts individuais
-   - SEO: por variação de CTR nas queries
-   - Paid: por CPA por campanha/criativo
+4. **Identify the top 3 and bottom 3** in each channel where applicable:
+   - Social: by ER of individual posts
+   - SEO: by CTR change across queries
+   - Paid: by CPA per campaign/creative
 
-5. **Sintetizar 4-6 insights** no formato obrigatório:
+5. **Synthesize 4-6 insights** in the mandatory format:
    ```
-   **[Insight]:** [dado com número e variação]
-   **Implicação:** [o que significa para o negócio]
-   **Sugere:** [direção de ação]
-   **Confiança:** [Alta/Média/Baixa] — [justificativa]
+   **[Insight]:** [data point with number and change]
+   **Implication:** [what it means for the business]
+   **Suggests:** [direction of action]
+   **Confidence:** [High/Medium/Low] — [justification]
    ```
 
 ## Output Format
 
 ```yaml
 type: performance_analysis
-period: "[período analisado]"
+period: "[period analyzed]"
 channels_analyzed:
   - social_media
   - ga4_gsc
@@ -61,46 +61,46 @@ bottom_performers:
     items: ["post X: 1.2%", "post Y: 1.8%", "post Z: 2.1%"]
 insights:
   - id: 1
-    finding: "[dado específico]"
-    implication: "[impacto no negócio]"
-    suggests: "[direção de ação]"
-    confidence: "Alta/Média/Baixa"
-    confidence_reason: "[justificativa]"
+    finding: "[specific data point]"
+    implication: "[business impact]"
+    suggests: "[direction of action]"
+    confidence: "High/Medium/Low"
+    confidence_reason: "[justification]"
 ```
 
 ## Output Example
 
 ```markdown
-## Performance Social — Instagram (Fev vs. Jan 2026)
+## Social Performance — Instagram (Feb vs. Jan 2026)
 
-| Métrica | Fev 2026 | Jan 2026 | Variação | Benchmark Setor | Status |
+| Metric | Feb 2026 | Jan 2026 | Change | Industry Benchmark | Status |
 |---------|----------|----------|----------|-----------------|--------|
-| ER (by Reach) | 4,8% | 3,8% | **+26,3%** | 3-6% (1K-10K) | ✅ Bom |
-| Save Rate | 2,1% | 1,6% | +31,2% | 1-3% | ✅ Bom |
-| CTR (link bio) | 1,2% | 1,4% | -14,3% | 0.8-2% | ⚠️ Atenção |
-| Reach Total | 58.400 | 52.100 | +12,1% | — | ✅ Bom |
+| ER (by Reach) | 4.8% | 3.8% | **+26.3%** | 3-6% (1K-10K) | ✅ Good |
+| Save Rate | 2.1% | 1.6% | +31.2% | 1-3% | ✅ Good |
+| CTR (bio link) | 1.2% | 1.4% | -14.3% | 0.8-2% | ⚠️ Watch |
+| Total Reach | 58,400 | 52,100 | +12.1% | — | ✅ Good |
 
-**Top Post:** "7 prompts de IA" — ER 9,4%, Saves 180
+**Top Post:** "7 AI prompts" — ER 9.4%, Saves 180
 
 ## Insight 1
 
-**Carrosséis educacionais sobre IA têm ER 2,2x acima da média da conta.**
-O ER médio dos 3 posts de carrossel sobre IA foi 8,2% vs. 3,8% geral.
-Save rate médio nesses posts: 4,3% vs. 1,6% geral — padrão por 8 semanas consecutivas.
-**Implicação:** Audiência considera esse conteúdo de valor permanente.
-**Sugere:** Aumentar frequência de carrosséis educacionais sobre IA.
-**Confiança:** Alta — 8 semanas consecutivas, corroborado por save rate.
+**Educational carousels about AI have an ER 2.2x above the account average.**
+The average ER of the 3 AI carousel posts was 8.2% vs. 3.8% overall.
+Average save rate on those posts: 4.3% vs. 1.6% overall — a pattern over 8 consecutive weeks.
+**Implication:** The audience considers this content to have lasting value.
+**Suggests:** Increase the frequency of educational AI carousels.
+**Confidence:** High — 8 consecutive weeks, corroborated by save rate.
 ```
 
 ## Quality Criteria
 
-- [ ] Todas as tabelas têm coluna de benchmark de setor
-- [ ] Todas as variações têm classificação de status (✅/⚠️/🔴)
-- [ ] Top 3 e bottom 3 identificados onde aplicável
-- [ ] 4-6 insights com estrutura completa (dado + implicação + sugere + confiança)
-- [ ] Nenhum qualificador vago presente
+- [ ] All tables have an industry benchmark column
+- [ ] All changes have a status classification (✅/⚠️/🔴)
+- [ ] Top 3 and bottom 3 identified where applicable
+- [ ] 4-6 insights with a complete structure (data + implication + suggests + confidence)
+- [ ] No vague qualifier present
 
 ## Veto Conditions
 
-- Tabela sem coluna de comparação (período anterior ou benchmark) → adicionar antes de prosseguir
-- Insight sem implicação de negócio explícita → reescrever com "Implicação:" obrigatório
+- A table without a comparison column (prior period or benchmark) → add one before proceeding
+- An insight without an explicit business implication → rewrite with the mandatory "Implication:"

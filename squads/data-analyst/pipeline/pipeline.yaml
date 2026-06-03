@@ -5,20 +5,20 @@ updated: "2026-03-17"
 squad: "data-analyst"
 
 description: >
-  Pipeline completo de análise de dados de marketing digital.
-  Coleta dados de redes sociais, GA4/GSC, tráfego pago e competidores,
-  analisa com rigor estatístico e entrega estratégias acionáveis priorizadas.
+  Complete digital marketing data analysis pipeline.
+  Collects social media, GA4/GSC, paid traffic, and competitor data,
+  analyzes it with statistical rigor, and delivers prioritized, actionable strategies.
 
 mode: "alta-performance"
 
 steps:
   - id: step-01
-    name: "Definição do Foco da Análise"
+    name: "Defining the Analysis Focus"
     type: checkpoint
     file: steps/step-01-define-focus.md
 
   - id: step-02
-    name: "Coleta de Dados Públicos e Benchmarks"
+    name: "Collecting Public Data and Benchmarks"
     type: agent
     agent: collector
     tasks:
@@ -28,13 +28,13 @@ steps:
     depends_on: step-01
 
   - id: step-03
-    name: "Revisão dos Dados Coletados"
+    name: "Reviewing the Collected Data"
     type: checkpoint
     file: steps/step-03-review-data.md
     depends_on: step-02
 
   - id: step-04
-    name: "Análise de Performance e Insights"
+    name: "Performance Analysis and Insights"
     type: agent
     agent: analyst
     tasks:
@@ -44,7 +44,7 @@ steps:
     depends_on: step-03
 
   - id: step-05
-    name: "Geração de Estratégia"
+    name: "Strategy Generation"
     type: agent
     agent: strategist
     tasks:
@@ -53,7 +53,7 @@ steps:
     depends_on: step-04
 
   - id: step-06
-    name: "Revisão de Qualidade"
+    name: "Quality Review"
     type: agent
     agent: reviewer
     tasks:
@@ -63,13 +63,13 @@ steps:
     on_reject: step-04
 
   - id: step-07
-    name: "Aprovação Final"
+    name: "Final Approval"
     type: checkpoint
     file: steps/step-07-final-approval.md
     depends_on: step-06
 
   - id: step-08
-    name: "Fechar Task no ClickUp"
+    name: "Close Task in ClickUp"
     type: agent
     agent: pm
     squad_integration: project-management
@@ -77,9 +77,9 @@ steps:
     depends_on: step-07
 
 checkpoints:
-  - step-01  # Foco: fontes de dados, período, objetivo
-  - step-03  # Validação: dados coletados estão completos?
-  - step-07  # Aprovação: relatório final aprovado?
+  - step-01  # Focus: data sources, time period, objective
+  - step-03  # Validation: is the collected data complete?
+  - step-07  # Approval: is the final report approved?
 
 output:
   artifacts:

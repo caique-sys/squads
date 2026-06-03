@@ -2,39 +2,39 @@
 task: "build-strategy"
 order: 1
 agent: strategist
-input: "analysis-report.md (insights do Murilo) + analysis-focus.md (objetivo de negócio)"
-output: "Seção de Recomendações Estratégicas em analysis-report.md"
+input: "analysis-report.md (Murilo's insights) + analysis-focus.md (business objective)"
+output: "Strategic Recommendations section in analysis-report.md"
 ---
 
-# Task: Construir Estratégia Baseada em Dados
+# Task: Build a Data-Driven Strategy
 
 ## Process
 
-1. **Listar todos os insights** identificados pelo Murilo Métricas no `analysis-report.md`.
-   Para cada insight, identificar 1-2 ações que ele viabiliza.
+1. **List all insights** identified by Murilo Métricas in `analysis-report.md`.
+   For each insight, identify 1-2 actions it enables.
 
-2. **Pontuar cada ação candidata**:
-   - Impacto (1-5): quanto move os KPIs críticos?
-   - Confiança (1-5): baseado no nível de confiança do insight de origem?
-   - Esforço (5-1 invertido): 5=baixo esforço, 1=alto esforço
-   - Score final = Impacto × Confiança / (6 - Esforço)
+2. **Score each candidate action**:
+   - Impact (1-5): how much does it move the critical KPIs?
+   - Confidence (1-5): based on the confidence level of the source insight?
+   - Effort (5-1 inverted): 5 = low effort, 1 = high effort
+   - Final score = Impact × Confidence / (6 - Effort)
 
-3. **Selecionar top 3-5** por score. Em empate: preferir menor esforço.
+3. **Select the top 3-5** by score. In a tie: prefer lower effort.
 
-4. **Para cada recomendação, escrever no formato obrigatório**:
+4. **For each recommendation, write in the mandatory format**:
    ```
-   **[N]. [Ação em verbo imperativo]**
-   Prioridade: P[N] | Confiança: [Alta/Média/Baixa] | Esforço: [Baixo/Médio/Alto] (~Xh)
-   Origem: [Insight N — dado específico que gerou essa recomendação]
-   [Descrição do que fazer + justificativa baseada nos dados]
-   Impacto esperado: [resultado quantificado ou estimativa com base]
-   Próximo passo: [ação específica iniciável em 48h]
+   **[N]. [Action in an imperative verb]**
+   Priority: P[N] | Confidence: [High/Medium/Low] | Effort: [Low/Medium/High] (~Xh)
+   Origin: [Insight N — the specific data point that generated this recommendation]
+   [Description of what to do + justification based on the data]
+   Expected impact: [quantified result or grounded estimate]
+   Next step: [specific action that can be started within 48h]
    ```
 
-5. **Verificar diferenciação competitiva**: para recomendações que respondem a dados de competidores,
-   reformular como exploração de gap, não imitação.
+5. **Check competitive differentiation**: for recommendations that respond to competitor data,
+   reframe them as exploiting a gap, not imitation.
 
-6. **Adicionar seção de Metodologia** ao final do relatório documentando período, fontes, modelos de atribuição, e limitações.
+6. **Add a Methodology section** at the end of the report documenting the period, sources, attribution models, and limitations.
 
 ## Output Format
 
@@ -43,17 +43,17 @@ type: strategy_recommendations
 total_count: 4
 recommendations:
   - id: 1
-    title: "Ação clara em verbo imperativo"
+    title: "Clear action in an imperative verb"
     priority: "P1"
-    confidence: "Alta"
-    confidence_reason: "3 semanas de padrão consistente + benchmark corrobora"
-    effort: "Médio"
+    confidence: "High"
+    confidence_reason: "3 weeks of consistent pattern + benchmark corroborates"
+    effort: "Medium"
     effort_hours: "4-6h"
     origin_insight: 2
-    origin_data: "CTR caiu 14,2% com impressões estáveis — problema de copy, não ranking"
-    description: "Descrição completa da ação"
-    expected_impact: "+400-600 cliques/mês estimados"
-    next_step: "Ação específica em 48h"
+    origin_data: "CTR fell 14.2% with stable impressions — a copy problem, not ranking"
+    description: "Full description of the action"
+    expected_impact: "+400-600 clicks/month estimated"
+    next_step: "Specific action within 48h"
   - id: 2
     ...
 ```
@@ -61,34 +61,34 @@ recommendations:
 ## Output Example
 
 ```markdown
-## Recomendações Estratégicas
+## Strategic Recommendations
 
-**1. Otimizar titles e meta descriptions das 5 queries com >2K impressões e CTR <2,5%**
-Prioridade: P1 | Confiança: Alta | Esforço: Baixo (~3h)
-Origem: Insight 2 — impressões GSC estáveis (+0,5%) com cliques caindo 14,2%.
-Ranking não mudou (posição média estável em 8,4). O problema é o copy nos SERPs.
-Impacto esperado: recuperação de 400-600 cliques/mês se CTR médio subir de 2,7% para 3,2%.
-Próximo passo: Exportar as 5 queries do GSC hoje. Comparar nossos titles com os dos
-concorrentes nas mesmas SERPs. Escrever versões novas até quinta-feira.
+**1. Optimize titles and meta descriptions for the 5 queries with >2K impressions and CTR <2.5%**
+Priority: P1 | Confidence: High | Effort: Low (~3h)
+Origin: Insight 2 — stable GSC impressions (+0.5%) with clicks falling 14.2%.
+Ranking did not change (average position stable at 8.4). The problem is the SERP copy.
+Expected impact: recovery of 400-600 clicks/month if average CTR rises from 2.7% to 3.2%.
+Next step: Export the 5 queries from GSC today. Compare our titles with those of
+competitors on the same SERPs. Write new versions by Thursday.
 
-**2. Renovar criativos Meta Ads — 4 novos criativos em 7 dias**
-Prioridade: P1 | Confiança: Alta | Esforço: Médio (~6h de produção)
-Origem: Insight 3 — Frequency 4,2 + CTR -25% + CPA cruzando threshold (R$46,50 vs. meta R$42).
-Tríade de fadiga criativa. Continuar sem renovar criativo acelerará a queda de ROAS.
-Impacto esperado: CPA retornando a R$35-38 em 2 semanas; ROAS Meta voltando a >3x.
-Próximo passo: Pausar hoje os 2 criativos com Frequency >4,5.
-Briefar 4 novos criativos baseados nos top posts de Instagram (carrosséis IA adaptados para ad).
+**2. Refresh Meta Ads creatives — 4 new creatives in 7 days**
+Priority: P1 | Confidence: High | Effort: Medium (~6h of production)
+Origin: Insight 3 — Frequency 4.2 + CTR -25% + CPA crossing the threshold (R$46.50 vs. target R$42).
+A creative fatigue triad. Continuing without refreshing creatives will accelerate the ROAS decline.
+Expected impact: CPA returning to R$35-38 within 2 weeks; Meta ROAS back to >3x.
+Next step: Pause the 2 creatives with Frequency >4.5 today.
+Brief 4 new creatives based on the top Instagram posts (AI carousels adapted for ads).
 ```
 
 ## Quality Criteria
 
-- [ ] 3-5 recomendações no total
-- [ ] Cada recomendação inclui todos os 6 campos obrigatórios (ação, prioridade, confiança, esforço, origem, próximo passo)
-- [ ] Impacto esperado quantificado em pelo menos 3 recomendações
-- [ ] Toda recomendação rastreada a um insight específico
-- [ ] Nenhuma recomendação propõe imitação de concorrente
+- [ ] 3-5 recommendations in total
+- [ ] Each recommendation includes all 6 mandatory fields (action, priority, confidence, effort, origin, next step)
+- [ ] Expected impact quantified in at least 3 recommendations
+- [ ] Every recommendation traced to a specific insight
+- [ ] No recommendation proposes imitating a competitor
 
 ## Veto Conditions
 
-- Mais de 5 recomendações → filtrar e manter apenas as top 5 por score
-- Recomendação sem rastreamento a insight → identificar o dado que a fundamenta ou remover
+- More than 5 recommendations → filter and keep only the top 5 by score
+- A recommendation without traceability to an insight → identify the data point that grounds it or remove it

@@ -1,91 +1,91 @@
 # Anti-Patterns — Data Intelligence Hub
 
-## Erros que Destroem a Credibilidade de uma Análise de Dados
+## Mistakes That Destroy the Credibility of a Data Analysis
 
 ---
 
-## Nunca Fazer
+## Never Do
 
-### 1. Dados sem contexto comparativo
-**Erro:** Reportar "Tivemos 45.000 impressões este mês."
-**Por quê é crítico:** Um número sem comparação não tem significado. O leitor não sabe se é alto, baixo, ou normal.
-**Correto:** "45.000 impressões — alta de 12,3% vs. mês anterior e 8,7% acima do nosso benchmark histórico de 30 dias."
+### 1. Data without comparative context
+**Mistake:** Reporting "We had 45,000 impressions this month."
+**Why it's critical:** A number without comparison has no meaning. The reader doesn't know whether it's high, low, or normal.
+**Correct:** "45,000 impressions — up 12.3% vs. the prior month and 8.7% above our 30-day historical benchmark."
 
-### 2. Correlação apresentada como causalidade
-**Erro:** "O aumento no número de posts causou o crescimento de 20% no alcance."
-**Por quê é crítico:** Dois eventos simultâneos não são prova de causalidade. Outros fatores (sazonalidade, algorithm change, conteúdo viral) podem explicar o mesmo resultado.
-**Correto:** "O crescimento de 20% no alcance coincidiu com o aumento na frequência de publicação — há correlação positiva (r=0.72), mas a causalidade não foi isolada. Teste controlado recomendado."
+### 2. Correlation presented as causation
+**Mistake:** "The increase in the number of posts caused the 20% growth in reach."
+**Why it's critical:** Two simultaneous events are not proof of causation. Other factors (seasonality, an algorithm change, viral content) can explain the same result.
+**Correct:** "The 20% growth in reach coincided with the increase in posting frequency — there is a positive correlation (r=0.72), but causation has not been isolated. A controlled test is recommended."
 
-### 3. Qualificadores vagos sem dados
-**Erro:** "O site teve um desempenho significativamente melhor este mês."
-**Por quê é crítico:** "Significativamente" não comunica nada sem a cifra por trás.
-**Correto:** "A taxa de engajamento subiu de 48,2% para 61,7% — alta de 28,0% — o maior salto em 6 meses."
+### 3. Vague qualifiers without data
+**Mistake:** "The site performed significantly better this month."
+**Why it's critical:** "Significantly" communicates nothing without the figure behind it.
+**Correct:** "The engagement rate rose from 48.2% to 61.7% — up 28.0% — the largest jump in 6 months."
 
-### 4. Otimizar métricas de vaidade sem conexão com negócio
-**Erro:** Recomendar "continuar crescendo seguidores" porque o número de seguidores subiu 500 no mês.
-**Por quê é crítico:** Seguidores sem conversão não geram receita. A métrica certa é o que os seguidores fazem.
-**Correto:** Avaliar a taxa de conversão de social para site, o custo de aquisição via social, e o LTV dos leads originados via social.
+### 4. Optimizing vanity metrics without a business connection
+**Mistake:** Recommending "keep growing followers" because the follower count rose by 500 in the month.
+**Why it's critical:** Followers without conversion don't generate revenue. The right metric is what the followers do.
+**Correct:** Evaluate the conversion rate from social to site, the acquisition cost via social, and the LTV of leads originating from social.
 
-### 5. ROAS de plataforma sem cruzamento com GA4
-**Erro:** "Nossa campanha teve ROAS de 8x no Meta Ads."
-**Por quê é crítico:** O Meta Ads usa janela de 7-day click + 1-day view por padrão, que infla sistematicamente as conversões vs. last-click GA4.
-**Correto:** "Meta Ads reporta ROAS de 8x. GA4 last-click atribui ROAS de 3,2x para o mesmo período — gap de atribuição de 150%. Usando ROAS blended de 4,8x como referência conservadora."
+### 5. Platform ROAS without a cross-reference to GA4
+**Mistake:** "Our campaign had an 8x ROAS on Meta Ads."
+**Why it's critical:** Meta Ads uses a 7-day click + 1-day view window by default, which systematically inflates conversions vs. GA4 last-click.
+**Correct:** "Meta Ads reports an 8x ROAS. GA4 last-click attributes a 3.2x ROAS for the same period — a 150% attribution gap. Using a blended ROAS of 4.8x as a conservative reference."
 
-### 6. Ignorar segmentação e reportar apenas agregados
-**Erro:** "A taxa de engajamento do site foi de 58%."
-**Por quê é crítico:** Agregados escondem sinais acionáveis. Mobile pode estar em 40% enquanto desktop em 75%.
-**Correto:** Sempre segmentar por device, canal de aquisição, e geografia antes de apresentar qualquer conclusão.
+### 6. Ignoring segmentation and reporting only aggregates
+**Mistake:** "The site's engagement rate was 58%."
+**Why it's critical:** Aggregates hide actionable signals. Mobile could be at 40% while desktop is at 75%.
+**Correct:** Always segment by device, acquisition channel, and geography before presenting any conclusion.
 
-### 7. Recomendar imitar o concorrente sem diferenciar
-**Erro:** "O Concorrente X posta 10x por semana — devemos fazer o mesmo."
-**Por quê é crítico:** Imitação sem diferenciação gera conteúdo redundante que compete pelo mesmo espaço sem vantagem.
-**Correto:** "O Concorrente X posta 10x/semana mas com ER médio de 1,8% — abaixo do nosso ER de 3,2% com 5 posts. A diferenciação está na qualidade, não no volume. Oportunidade: aumentar qualidade e manter frequência atual."
+### 7. Recommending imitating a competitor without differentiation
+**Mistake:** "Competitor X posts 10x per week — we should do the same."
+**Why it's critical:** Imitation without differentiation generates redundant content that competes for the same space with no advantage.
+**Correct:** "Competitor X posts 10x/week but with an average ER of 1.8% — below our ER of 3.2% with 5 posts. The differentiation is in quality, not volume. Opportunity: increase quality and maintain the current frequency."
 
-### 8. Outliers ignorados ou excluídos silenciosamente
-**Erro:** Calcular a média de ER do mês sem mencionar que um post viral com 150K de alcance distorce o número.
-**Por quê é crítico:** Outliers podem ser os dados mais importantes (evento replicável ou erro de rastreamento).
-**Correto:** Identificar, documentar e classificar todo outlier: erro de dados, evento externo, conteúdo viral, ou mudança estrutural. Calcular médias com e sem o outlier.
+### 8. Outliers ignored or silently excluded
+**Mistake:** Calculating the month's average ER without mentioning that a viral post with 150K reach distorts the number.
+**Why it's critical:** Outliers can be the most important data (a replicable event or a tracking error).
+**Correct:** Identify, document, and classify every outlier: data error, external event, viral content, or structural change. Calculate averages with and without the outlier.
 
-### 9. Análise estática sem cadência de monitoramento
-**Erro:** Entregar uma análise competitiva sem definir quando será atualizada.
-**Por quê é crítico:** O mercado muda. Uma análise de 90 dias atrás sobre keywords competitivas é obsoleta.
-**Correto:** Toda análise deve incluir: frequência de revisão recomendada + métricas a monitorar continuamente + thresholds que disparam revisão antecipada.
+### 9. A static analysis without a monitoring cadence
+**Mistake:** Delivering a competitive analysis without defining when it will be updated.
+**Why it's critical:** The market changes. A 90-day-old analysis of competitive keywords is obsolete.
+**Correct:** Every analysis must include: a recommended review frequency + metrics to monitor continuously + thresholds that trigger an early review.
 
-### 10. Não documentar limitações metodológicas
-**Erro:** Apresentar análise de conversão sem mencionar que 30% do tráfego é "Direct" (provável atribuição perdida/dark social).
-**Por quê é crítico:** Decisões tomadas com dados incompletos têm risco não comunicado.
-**Correto:** A seção de metodologia SEMPRE documenta: amostras pequeñas, dados ausentes, janelas de atribuição, exclusões, e inconsistências entre fontes.
-
----
-
-## Sempre Fazer
-
-### 1. Contextualizar toda métrica com comparação dupla
-Sempre comparar contra: (a) período anterior E (b) benchmark do setor ou meta interna. Uma métrica sem dois pontos de referência é incompleta.
-
-### 2. Terminar todo insight com "isso significa que..."
-O valor do analista não está nos dados — está na interpretação. Todo insight deve responder "then what?" com uma implicação de negócio explícita.
-
-### 3. Atribuir nível de confiança a toda recomendação
-As recomendações têm pesos diferentes. Uma baseada em 3 meses de dados consistentes é diferente de uma baseada em uma semana. O tomador de decisão precisa saber.
-
-### 4. Priorizar recomendações explicitamente
-Nunca entregar uma lista de 5 recomendações sem ordem de prioridade. A hierarquia respeita o tempo e os recursos do cliente.
-
-### 5. Documentar o que não foi encontrado (Gaps)
-Dados ausentes são tão informativos quanto dados presentes. "Não temos dados de conversão atribuída a redes sociais porque UTMs não estão configurados" é um insight acionável.
+### 10. Not documenting methodological limitations
+**Mistake:** Presenting a conversion analysis without mentioning that 30% of traffic is "Direct" (likely lost attribution/dark social).
+**Why it's critical:** Decisions made with incomplete data carry uncommunicated risk.
+**Correct:** The methodology section ALWAYS documents: small samples, missing data, attribution windows, exclusions, and inconsistencies across sources.
 
 ---
 
-## Vocabulário a Evitar (Sinaliza Análise de Baixa Qualidade)
+## Always Do
 
-| Frase Amadora | Substituta Profissional |
+### 1. Contextualize every metric with a double comparison
+Always compare against: (a) the prior period AND (b) the industry benchmark or internal goal. A metric without two reference points is incomplete.
+
+### 2. End every insight with "this means that..."
+The analyst's value is not in the data — it's in the interpretation. Every insight must answer "then what?" with an explicit business implication.
+
+### 3. Assign a confidence level to every recommendation
+Recommendations carry different weights. One based on 3 months of consistent data is different from one based on a single week. The decision-maker needs to know.
+
+### 4. Prioritize recommendations explicitly
+Never deliver a list of 5 recommendations without an order of priority. The hierarchy respects the client's time and resources.
+
+### 5. Document what was not found (Gaps)
+Missing data is as informative as data present. "We don't have conversion data attributed to social media because UTMs are not configured" is an actionable insight.
+
+---
+
+## Vocabulary to Avoid (Signals a Low-Quality Analysis)
+
+| Amateur Phrase | Professional Replacement |
 |---------------|------------------------|
-| "melhorou bastante" | "subiu X% vs. período anterior" |
-| "crescimento significativo" | "crescimento de X% acima do benchmark de Y%" |
-| "bom engajamento" | "ER de X%, acima do benchmark de setor de Y%" |
-| "o site está indo bem" | "a taxa de engajamento está em X%, Y pontos acima da meta de Z%" |
-| "o concorrente está forte" | "o Concorrente X cresceu X% em SOV orgânico e captura X% mais de cliques em nossas keywords-alvo" |
-| "dados preliminares sugerem" | "dado único de um período; Confiança: Baixa — validar no próximo ciclo" |
-| "houve um aumento" | "subiu X%" |
-| "talvez seja" | "Hipótese: [afirmação] — validação requer [dado/teste]" |
+| "improved a lot" | "rose X% vs. the prior period" |
+| "significant growth" | "growth of X% above the benchmark of Y%" |
+| "good engagement" | "an ER of X%, above the industry benchmark of Y%" |
+| "the site is doing well" | "the engagement rate is at X%, Y points above the goal of Z%" |
+| "the competitor is strong" | "Competitor X grew X% in organic SOV and captures X% more clicks on our target keywords" |
+| "preliminary data suggests" | "a single data point from one period; Confidence: Low — validate in the next cycle" |
+| "there was an increase" | "rose X%" |
+| "it might be" | "Hypothesis: [statement] — validation requires [data/test]" |

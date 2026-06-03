@@ -1,39 +1,39 @@
 ---
 step: "07"
-name: "Aprovação da Arte"
+name: "Artwork Approval"
 type: checkpoint
 depends_on: step-06
 ---
 
-# 🛑 Checkpoint: Aprovação da Arte
+# 🛑 Checkpoint: Artwork Approval
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar a arte renderizada ao usuário para aprovação visual antes de publicar.
+Present the rendered artwork to the user for visual approval before publishing.
 
-## Apresentação ao Usuário
+## Presentation to the User
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🎨 Artur criou a arte!
+🎨 Artur created the artwork!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🖼️ Arte renderizada: output/art/art.png
+🖼️ Rendered artwork: output/art/art.png
 
-Verifique:
-✓ O hero comunica a mensagem em 3 segundos?
-✓ A hierarquia visual está clara?
-✓ O @goodyseo está visível no rodapé?
-✓ O design é on-brand e impactante?
+Check:
+✓ Does the hero communicate the message in 3 seconds?
+✓ Is the visual hierarchy clear?
+✓ Is @goodyseo visible in the footer?
+✓ Is the design on-brand and impactful?
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-A arte está aprovada ou quer ajustes?
-(Aprovar / Descreva os ajustes)
+Is the artwork approved, or would you like adjustments?
+(Approve / Describe the adjustments)
 ```
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-- Se **aprovada**: avançar para o Step 08 (Vera Veredito — Revisão de Qualidade)
-- Se **ajustes solicitados**: passar o feedback para o Artur Arte revisar o HTML e rerenderizar
+- If **approved**: advance to Step 08 (Vera Veredito — Quality Review)
+- If **adjustments requested**: pass the feedback to Artur Arte to revise the HTML and re-render
 
-Máximo 2 ciclos de correção. Após 2 ciclos sem aprovação, apresentar ao usuário para decisão manual.
+Maximum of 2 correction cycles. After 2 cycles without approval, present to the user for a manual decision.

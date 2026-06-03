@@ -1,90 +1,90 @@
 ---
 step: "02"
-name: "Coleta de Dados Públicos e Benchmarks"
+name: "Collecting Public Data and Benchmarks"
 type: agent
 agent: collector
 inputFile: squads/data-analyst/output/analysis-focus.md
 ---
 
-# Coleta de Dados Públicos — Cláudia Coleta
+# Public Data Collection — Cláudia Coleta
 
-## Instrução ao Pipeline Runner
+## Instruction for the Pipeline Runner
 
-Ativar Cláudia Coleta como **subagent** com as seguintes instruções.
-
----
-
-## Contexto
-
-Ler o arquivo `output/analysis-focus.md` para entender:
-- Quais fontes de dados estão disponíveis
-- Qual o período de análise
-- Quais competidores foram mencionados (se houver)
-- Qual a pergunta de negócio central
+Activate Cláudia Coleta as a **subagent** with the following instructions.
 
 ---
 
-## Tarefas a Executar (em paralelo onde possível)
+## Context
 
-### Tarefa 1: Benchmarks de Setor (collect-competitor-benchmarks)
-
-Buscar dados públicos de benchmarks para as fontes ativas na análise:
-
-**Se redes sociais estão incluídas:**
-- Buscar benchmarks de Engagement Rate para o setor/niche do cliente
-- Buscar benchmarks de Follower Growth Rate para o tier de seguidores
-- Fontes preferidas: Sprout Social Benchmark Report, Rival IQ, Hootsuite Industry Benchmarks
-
-**Se GA4/GSC estão incluídos:**
-- Buscar benchmarks de Engagement Rate GA4 para o vertical do cliente
-- Buscar CTR médio por posição no Google para o setor
-- Fontes preferidas: Google Benchmark Data, CXL.com benchmarks, Conductor research
-
-**Se tráfego pago está incluído:**
-- Buscar benchmarks de CTR, CPC, e CPA para o setor nos canais relevantes (Google Ads, Meta Ads)
-- Buscar ROAS médio para o vertical e modelo de negócio
-- Fontes preferidas: WordStream Industry Report, AdEspresso Benchmarks, Meta Ads benchmarks
-
-**Se análise de competidores está incluída:**
-- Buscar dados públicos dos competidores mencionados usando WebSearch
-- Dados a coletar (públicos): seguidores nas redes, frequência aparente de posts, presença orgânica, domínio do site
-- Usar web_fetch para inspecionar perfis públicos quando necessário
-
-### Tarefa 2: Standards de Indústria (collect-industry-standards)
-
-- Buscar quaisquer relatórios de indústria relevantes publicados nos últimos 6 meses para o setor do cliente
-- Identificar tendências do setor que sejam contexto relevante para a análise
+Read the file `output/analysis-focus.md` to understand:
+- Which data sources are available
+- What the analysis time period is
+- Which competitors were mentioned (if any)
+- What the central business question is
 
 ---
 
-## Output Esperado
+## Tasks to Execute (in parallel where possible)
 
-Salvar em `output/collected-data.md` seguindo este formato:
+### Task 1: Industry Benchmarks (collect-competitor-benchmarks)
+
+Look up public benchmark data for the sources active in the analysis:
+
+**If social media is included:**
+- Look up Engagement Rate benchmarks for the client's industry/niche
+- Look up Follower Growth Rate benchmarks for the follower tier
+- Preferred sources: Sprout Social Benchmark Report, Rival IQ, Hootsuite Industry Benchmarks
+
+**If GA4/GSC are included:**
+- Look up GA4 Engagement Rate benchmarks for the client's vertical
+- Look up the average Google CTR by position for the industry
+- Preferred sources: Google Benchmark Data, CXL.com benchmarks, Conductor research
+
+**If paid traffic is included:**
+- Look up CTR, CPC, and CPA benchmarks for the industry on the relevant channels (Google Ads, Meta Ads)
+- Look up the average ROAS for the vertical and business model
+- Preferred sources: WordStream Industry Report, AdEspresso Benchmarks, Meta Ads benchmarks
+
+**If competitor analysis is included:**
+- Look up public data on the competitors mentioned using WebSearch
+- Data to collect (public): social media followers, apparent posting frequency, organic presence, website domain
+- Use web_fetch to inspect public profiles when needed
+
+### Task 2: Industry Standards (collect-industry-standards)
+
+- Look up any relevant industry reports published in the last 6 months for the client's industry
+- Identify industry trends that provide relevant context for the analysis
+
+---
+
+## Expected Output
+
+Save to `output/collected-data.md` following this format:
 
 ```markdown
-# Dados Coletados — [Data]
+# Collected Data — [Date]
 
-## Benchmarks de Setor
+## Industry Benchmarks
 
 ### Social Media
-| Métrica | Benchmark (setor/tier) | Fonte | Data |
-|---------|------------------------|-------|------|
+| Metric | Benchmark (industry/tier) | Source | Date |
+|--------|---------------------------|--------|------|
 
 ### Web / SEO
-| Métrica | Benchmark | Fonte | Data |
-|---------|-----------|-------|------|
+| Metric | Benchmark | Source | Date |
+|--------|-----------|--------|------|
 
-### Tráfego Pago
-| Métrica | Benchmark | Fonte | Data |
-|---------|-----------|-------|------|
+### Paid Traffic
+| Metric | Benchmark | Source | Date |
+|--------|-----------|--------|------|
 
-## Dados de Competidores (se aplicável)
-| Concorrente | Métrica | Valor | Fonte | Data de Acesso |
-|-------------|---------|-------|-------|----------------|
+## Competitor Data (if applicable)
+| Competitor | Metric | Value | Source | Access Date |
+|------------|--------|-------|--------|-------------|
 
-## Contexto de Mercado
-[Tendências relevantes encontradas]
+## Market Context
+[Relevant trends found]
 
-## Gaps de Dados
-[O que não foi possível encontrar e por quê]
+## Data Gaps
+[What could not be found and why]
 ```

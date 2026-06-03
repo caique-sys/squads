@@ -2,95 +2,95 @@
 task: "Validate and Publish"
 order: 1
 input:
-  - art_png: output/art/art.png (imagem PNG da arte)
-  - art_concept: output/art-concept.md (legenda + hashtags)
+  - art_png: output/art/art.png (the artwork PNG image)
+  - art_concept: output/art-concept.md (caption + hashtags)
 output:
-  - publish_report: output/publish-report.md (resultado da publicação com URL do post)
+  - publish_report: output/publish-report.md (publishing result with the post URL)
 ---
 
 # Validate and Publish
 
-Valida a arte contra as specs da Instagram Graph API, apresenta preview completo ao usuário, aguarda confirmação explícita, publica, e reporta a URL do post publicado.
+Validates the artwork against the Instagram Graph API specs, presents a full preview to the user, waits for explicit confirmation, publishes, and reports the URL of the published post.
 
 ## Process
 
-1. **Converter PNG para JPEG.** A API do Instagram exige JPEG:
+1. **Convert PNG to JPEG.** The Instagram API requires JPEG:
    ```bash
    sips -s format jpeg output/art/art.png --out output/art/art.jpg
    ```
 
-2. **Validar specs técnicas:**
-   - Formato: JPEG ✓ (após conversão)
-   - Dimensões: 1080×1080 ou 1080×1350 pixels
-   - Tamanho do arquivo: < 30MB
-   - Caption: verificar se não excede 2.200 chars
-   - Hashtags: verificar se estão entre 8-12
+2. **Validate technical specs:**
+   - Format: JPEG ✓ (after conversion)
+   - Dimensions: 1080×1080 or 1080×1350 pixels
+   - File size: < 30MB
+   - Caption: check that it does not exceed 2,200 chars
+   - Hashtags: check that they are between 8-12
 
-3. **Apresentar preview completo ao usuário:**
+3. **Present a full preview to the user:**
    ```
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   📋 Preview para Publicação
+   📋 Publishing Preview
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-   🖼️ Imagem: art.jpg ([dimensões] · [tamanho])
-   📝 Caption: [primeiras 125 chars]...
-   🏷️ Hashtags: [lista de hashtags]
-   ✅ Validações: [status de cada spec]
+   🖼️ Image: art.jpg ([dimensions] · [size])
+   📝 Caption: [first 125 chars]...
+   🏷️ Hashtags: [hashtag list]
+   ✅ Validations: [status of each spec]
 
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Confirmar publicação? (sim/não)
+   Confirm publishing? (yes/no)
    ```
 
-4. **Aguardar confirmação explícita do usuário.** NUNCA publicar sem "sim" explícito.
+4. **Wait for explicit confirmation from the user.** NEVER publish without an explicit "yes".
 
-5. **Fazer upload para Cloudinary.** Usar Cloudinary (cloud: <SEU_CLOUD_NAME>, preset: <SEU_UPLOAD_PRESET>) para hospedar a imagem e obter a URL pública do JPEG.
+5. **Upload to Cloudinary.** Use Cloudinary (cloud: <YOUR_CLOUD_NAME>, preset: <YOUR_UPLOAD_PRESET>) to host the image and obtain the public URL of the JPEG.
 
-6. **Publicar via Instagram Graph API:**
+6. **Publish via the Instagram Graph API:**
    - Endpoint: `POST /{ig-user-id}/media`
-   - Parâmetros: `image_url`, `caption`, `media_type: IMAGE`
-   - Aguardar o container ser criado (status FINISHED)
-   - Publicar com: `POST /{ig-user-id}/media_publish`
+   - Parameters: `image_url`, `caption`, `media_type: IMAGE`
+   - Wait for the container to be created (status FINISHED)
+   - Publish with: `POST /{ig-user-id}/media_publish`
 
-7. **Reportar resultado.** Após publicação bem-sucedida:
-   - URL do post (`https://www.instagram.com/p/{shortcode}/`)
-   - ID do post
-   - Horário de publicação
+7. **Report the result.** After a successful publish:
+   - Post URL (`https://www.instagram.com/p/{shortcode}/`)
+   - Post ID
+   - Publish time
 
-8. **Salvar em output/publish-report.md.**
+8. **Save to output/publish-report.md.**
 
 ## Output Format
 
 ```markdown
 # Publish Report
 
-**Status:** PUBLICADO | FALHOU
-**Data/Hora:** YYYY-MM-DD HH:mm
+**Status:** PUBLISHED | FAILED
+**Date/Time:** YYYY-MM-DD HH:mm
 **Post ID:** [id]
 **URL:** https://www.instagram.com/p/[shortcode]/
 
-## Specs Validadas
-- Formato: JPEG ✓
-- Dimensões: [WxH] ✓
-- Tamanho: [X]MB ✓
+## Validated Specs
+- Format: JPEG ✓
+- Dimensions: [WxH] ✓
+- Size: [X]MB ✓
 - Caption: [X] chars ✓
 - Hashtags: [X] tags ✓
 
-## Detalhes de Falha *(se aplicável)*
-[Erro da API + sugestão de correção]
+## Failure Details *(if applicable)*
+[API error + suggested fix]
 ```
 
 ## Quality Criteria
 
-- [ ] PNG convertido para JPEG antes de qualquer upload
-- [ ] Todas as specs validadas antes do preview
-- [ ] Preview apresentado com dimensões, tamanho, e primeiros 125 chars da legenda
-- [ ] Confirmação explícita do usuário recebida antes de publicar
-- [ ] Cloudinary usado para upload (não imgbb)
-- [ ] publish-report.md salvo com URL do post
+- [ ] PNG converted to JPEG before any upload
+- [ ] All specs validated before the preview
+- [ ] Preview presented with dimensions, size, and the first 125 chars of the caption
+- [ ] Explicit confirmation from the user received before publishing
+- [ ] Cloudinary used for upload (not imgbb)
+- [ ] publish-report.md saved with the post URL
 
 ## Veto Conditions
 
-Rejeitar e não publicar se:
-1. Caption excede 2.200 chars — apresentar erro ao usuário
-2. Usuário não confirmou explicitamente
-3. Arquivo JPEG maior que 30MB
+Reject and do not publish if:
+1. The caption exceeds 2,200 chars — present an error to the user
+2. The user did not confirm explicitly
+3. The JPEG file is larger than 30MB

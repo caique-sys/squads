@@ -2,87 +2,87 @@
 task: "Score Content"
 order: 1
 input:
-  - art_concept: output/art-concept.md (conceito + copy + legenda)
-  - art_png: output/art/art.png (imagem renderizada)
+  - art_concept: output/art-concept.md (concept + copy + caption)
+  - art_png: output/art/art.png (rendered image)
 output:
-  - review_report: output/review-report.md (nota, feedback detalhado e recomendação)
+  - review_report: output/review-report.md (score, detailed feedback, and recommendation)
 ---
 
 # Score Content
 
-Avalia a qualidade da arte e da legenda com base nos critérios ponderados do squad instagram-arts. Entrega nota final, feedback por critério, e recomendação de aprovação ou rejeição.
+Evaluates the quality of the artwork and caption based on the weighted criteria of the instagram-arts squad. Delivers a final score, feedback per criterion, and an approval or rejection recommendation.
 
 ## Process
 
-1. **Aplicar o 3-Second Test (C1 — peso 1.5×).** Simular olhar para a imagem por 3 segundos sem focar. Qual é a mensagem que ficou? A mensagem central é a que foi planejada no conceito? Se não: REJEIÇÃO DIRETA.
+1. **Apply the 3-Second Test (C1 — weight 1.5×).** Simulate looking at the image for 3 seconds without focusing. What message stuck? Is the central message the one planned in the concept? If not: DIRECT REJECTION.
 
-2. **Verificar Data Integrity (C2).** Toda afirmação factual na imagem tem dado específico e fonte identificável? Se não: REJEIÇÃO DIRETA.
+2. **Check Data Integrity (C2).** Does every factual statement in the image have a specific data point and an identifiable source? If not: DIRECT REJECTION.
 
-3. **Verificar Brand Voice (C3).** O copy da imagem e da legenda soa como GoodySEO? Direto, confiante, com autoridade técnica e sem buzzwords vazios?
+3. **Check Brand Voice (C3).** Do the image copy and caption sound like GoodySEO? Direct, confident, with technical authority and no empty buzzwords?
 
-4. **Avaliar Caption Quality (C4).** A legenda amplia o que está na imagem ou apenas repete? Os primeiros 125 chars funcionam como hook standalone? O corpo adiciona contexto real?
+4. **Evaluate Caption Quality (C4).** Does the caption expand on what is in the image, or just repeat it? Do the first 125 chars work as a standalone hook? Does the body add real context?
 
-5. **Avaliar CTA Specificity (C5).** O CTA é específico e conectado ao tema? Evita fórmulas genéricas?
+5. **Evaluate CTA Specificity (C5).** Is the CTA specific and connected to the topic? Does it avoid generic formulas?
 
-6. **Verificar Hierarquia Visual (V1 — peso 1.5×).** As 3 camadas (hero → secundário → rodapé) estão visualmente distintas e claras? O olho sabe por onde começar?
+6. **Check Visual Hierarchy (V1 — weight 1.5×).** Are the 3 layers (hero → secondary → footer) visually distinct and clear? Does the eye know where to start?
 
-7. **Verificar Contraste e Legibilidade (V2).** Todo o texto é legível com contraste adequado? Nenhum elemento está cortado?
+7. **Check Contrast and Legibility (V2).** Is all the text legible with adequate contrast? Is no element cut off?
 
-8. **Verificar Identidade Visual / Branding (V3).** O handle @goodyseo está presente e legível? A paleta é coesa e on-brand?
+8. **Check Visual Identity / Branding (V3).** Is the @goodyseo handle present and legible? Is the palette cohesive and on-brand?
 
-9. **Calcular a nota ponderada.** Nota de 0-10 por critério, aplicar pesos, calcular média.
+9. **Calculate the weighted score.** Score 0-10 per criterion, apply the weights, calculate the average.
 
-10. **Salvar em output/review-report.md.**
+10. **Save to output/review-report.md.**
 
 ## Output Format
 
 ```markdown
-# Review Report — [Título do Insight]
+# Review Report — [Insight Title]
 
-## Resultado
-**Status:** APROVADO | REJEITADO
-**Nota Ponderada:** X.X / 10.0
-**Nota mínima para aprovação:** 7.0
+## Result
+**Status:** APPROVED | REJECTED
+**Weighted Score:** X.X / 10.0
+**Minimum score for approval:** 7.0
 
-## Avaliação por Critério
+## Evaluation by Criterion
 
 ### Copy
-| Critério | Nota | Peso | Notas |
+| Criterion | Score | Weight | Notes |
 |----------|------|------|-------|
-| C1: 3-Second Test | X | 1.5× | [observação] |
-| C2: Data Integrity | X | 1.0× | [observação] |
-| C3: Brand Voice | X | 1.0× | [observação] |
-| C4: Caption Quality | X | 1.0× | [observação] |
-| C5: CTA Specificity | X | 1.0× | [observação] |
+| C1: 3-Second Test | X | 1.5× | [note] |
+| C2: Data Integrity | X | 1.0× | [note] |
+| C3: Brand Voice | X | 1.0× | [note] |
+| C4: Caption Quality | X | 1.0× | [note] |
+| C5: CTA Specificity | X | 1.0× | [note] |
 
 ### Visual
-| Critério | Nota | Peso | Notas |
+| Criterion | Score | Weight | Notes |
 |----------|------|------|-------|
-| V1: Hierarquia Visual | X | 1.5× | [observação] |
-| V2: Contraste e Legibilidade | X | 1.0× | [observação] |
-| V3: Identidade Visual | X | 1.0× | [observação] |
+| V1: Visual Hierarchy | X | 1.5× | [note] |
+| V2: Contrast and Legibility | X | 1.0× | [note] |
+| V3: Visual Identity | X | 1.0× | [note] |
 
 ## Strength
-[O que está funcionando especialmente bem — reforçar para as próximas execuções]
+[What is working especially well — reinforce for future runs]
 
-## Feedback de Melhoria
-[Se REJEITADO: lista específica do que corrigir, onde, e como]
-[Se APROVADO: sugestões opcionais de refinamento]
+## Improvement Feedback
+[If REJECTED: a specific list of what to fix, where, and how]
+[If APPROVED: optional refinement suggestions]
 ```
 
 ## Quality Criteria
 
-- [ ] Todos os 8 critérios avaliados com nota e observação
-- [ ] 3-Second Test aplicado antes de qualquer outro critério
-- [ ] Nota ponderada calculada corretamente
-- [ ] Status claro: APROVADO ou REJEITADO
-- [ ] Feedback de melhoria com caminho claro para aprovação (se rejeitado)
-- [ ] Strength identificado
+- [ ] All 8 criteria evaluated with a score and note
+- [ ] 3-Second Test applied before any other criterion
+- [ ] Weighted score calculated correctly
+- [ ] Clear status: APPROVED or REJECTED
+- [ ] Improvement feedback with a clear path to approval (if rejected)
+- [ ] Strength identified
 
-## Veto Conditions para Rejeição Automática
+## Veto Conditions for Automatic Rejection
 
-Rejeitar (nota 0 no critério e status REJEITADO) se qualquer um dos seguintes:
-1. 3-Second Test falhou — mensagem principal não ficou clara
-2. Dado sem fonte identificável na imagem
-3. @goodyseo ausente ou ilegível
-4. Qualquer critério com nota abaixo de 4.0
+Reject (score 0 on the criterion and status REJECTED) if any of the following:
+1. 3-Second Test failed — the main message did not come through clearly
+2. A data point with no identifiable source in the image
+3. @goodyseo missing or illegible
+4. Any criterion scoring below 4.0

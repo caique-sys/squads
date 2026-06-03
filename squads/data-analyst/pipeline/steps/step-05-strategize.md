@@ -1,64 +1,64 @@
 ---
 step: "05"
-name: "Geração de Estratégia"
+name: "Strategy Generation"
 type: agent
 agent: strategist
 inputFile: squads/data-analyst/output/analysis-report.md
 ---
 
-# Geração de Estratégia — Beatriz Bússola
+# Strategy Generation — Beatriz Bússola
 
-## Contexto
+## Context
 
-Ler:
-1. `output/analysis-report.md` — análise completa do Murilo Métricas
-2. `output/analysis-focus.md` — pergunta de negócio e objetivo original
-3. `pipeline/data/domain-framework.md` — framework de recomendações (seção Fase 6)
-4. `_opensquad/_memory/company.md` — contexto da empresa
+Read:
+1. `output/analysis-report.md` — the complete analysis from Murilo Métricas
+2. `output/analysis-focus.md` — the original business question and objective
+3. `pipeline/data/domain-framework.md` — recommendations framework (Phase 6 section)
+4. `_opensquad/_memory/company.md` — company context
 
 ---
 
-## Instruções de Execução
+## Execution Instructions
 
-### Tarefa: build-strategy
+### Task: build-strategy
 
-Com base nos insights do Murilo, gerar as recomendações estratégicas seguindo estes critérios:
+Based on Murilo's insights, generate the strategic recommendations following these criteria:
 
-**1. Derivar recomendações dos insights — NUNCA suposições**
-Cada recomendação deve citar o insight específico (com o dado) que a originou.
-Nunca incluir uma recomendação que não possa ser rastreada até um dado analisado.
+**1. Derive recommendations from insights — NEVER assumptions**
+Each recommendation must cite the specific insight (with its data point) that gave rise to it.
+Never include a recommendation that cannot be traced back to analyzed data.
 
-**2. Usar a Matriz de Priorização**
+**2. Use the Prioritization Matrix**
 
-Para cada recomendação, avaliar:
-- **Impacto Esperado** (quantificado quando possível)
-- **Nível de Confiança** (Alta/Média/Baixa com justificativa)
-- **Esforço de Implementação** (Baixo <2h / Médio 2-8h / Alto >8h)
-- **Prioridade Final** (P1/P2/P3/P4 seguindo a matriz do domain-framework.md)
+For each recommendation, assess:
+- **Expected Impact** (quantified when possible)
+- **Confidence Level** (High/Medium/Low with rationale)
+- **Implementation Effort** (Low <2h / Medium 2-8h / High >8h)
+- **Final Priority** (P1/P2/P3/P4 following the matrix in domain-framework.md)
 
-**3. Limite: 3-5 recomendações**
-Qualidade sobre quantidade. Se houver mais de 5 candidatas, eliminar as de menor impacto×confiança/esforço.
+**3. Limit: 3-5 recommendations**
+Quality over quantity. If there are more than 5 candidates, eliminate the ones with the lowest impact×confidence/effort.
 
-**4. Ordenar por prioridade (P1 primeiro)**
+**4. Order by priority (P1 first)**
 
-**5. Incluir "Próximo Passo Imediato" para cada recomendação**
-O próximo passo deve ser uma ação específica que pode ser iniciada em 48 horas.
+**5. Include an "Immediate Next Step" for each recommendation**
+The next step must be a specific action that can be started within 48 hours.
 
-**6. Considerar contexto competitivo**
-Se análise competitiva foi feita, garantir que recomendações articulam diferenciação,
-não imitação dos concorrentes.
+**6. Consider the competitive context**
+If a competitive analysis was performed, ensure the recommendations articulate differentiation,
+not imitation of competitors.
 
 ---
 
 ## Output
 
-Adicionar seção "Recomendações Estratégicas" ao `output/analysis-report.md`.
-Cada recomendação segue o formato:
+Add a "Strategic Recommendations" section to `output/analysis-report.md`.
+Each recommendation follows this format:
 
 ```
-**[N]. [Ação clara em verbo imperativo]**
-Prioridade: P[N] | Confiança: [Alta/Média/Baixa] | Esforço: [Baixo/Médio/Alto]
-[Origem: Insight X — dado específico]
-[Descrição do que fazer + impacto esperado quantificado]
-Próximo passo: [ação específica em 48h]
+**[N]. [Clear action in the imperative]**
+Priority: P[N] | Confidence: [High/Medium/Low] | Effort: [Low/Medium/High]
+[Source: Insight X — specific data point]
+[Description of what to do + quantified expected impact]
+Next step: [specific action within 48h]
 ```

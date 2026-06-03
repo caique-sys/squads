@@ -1,6 +1,6 @@
 ---
 step: "06"
-name: "Criação da Arte"
+name: "Artwork Creation"
 type: agent
 agent: art-director
 tasks:
@@ -9,43 +9,43 @@ tasks:
 depends_on: step-05
 ---
 
-# Step 06: Artur Arte — Criação da Arte HTML e Renderização
+# Step 06: Artur Arte — HTML Artwork Creation and Rendering
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar as duas tasks do Artur Arte em sequência:
+Run Artur Arte's two tasks in sequence:
 
-1. **create-art**: Cria o arquivo HTML da arte de imagem única (1080×1080 ou 1080×1350px) implementando exatamente o conceito aprovado
-2. **render-export**: Renderiza o HTML como PNG via skill image-creator, verifica visualmente, e confirma que está pronta
+1. **create-art**: Creates the HTML file for the single-image artwork (1080×1080 or 1080×1350px), implementing the approved concept exactly
+2. **render-export**: Renders the HTML as PNG via the image-creator skill, verifies it visually, and confirms it is ready
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/art-concept.md` → conceito completo (formato, hierarquia, copy, paleta)
+- `output/art-concept.md` → complete concept (format, hierarchy, copy, palette)
 
 ## Expected Outputs
 
-- `output/art/art.html` → arquivo HTML da arte
-- `output/art/art.png` → imagem PNG renderizada e verificada
+- `output/art/art.html` → artwork HTML file
+- `output/art/art.png` → rendered and verified PNG image
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills permitidas:** image-creator (para renderizar), image-fetcher (se necessário)
+- **Mode:** Inline
+- **Allowed skills:** image-creator (to render), image-fetcher (if needed)
 
 ## Quality Gate
 
-Antes de avançar para o Step 07, verificar:
-- [ ] art.html existe com o tamanho correto (1080×1080 ou 1080×1350)
-- [ ] art.png existe (renderização bem-sucedida)
-- [ ] @goodyseo está visível no rodapé da imagem
-- [ ] Hero é o elemento visualmente dominante
-- [ ] Nenhum JavaScript presente no HTML
+Before advancing to Step 07, verify:
+- [ ] art.html exists with the correct size (1080×1080 or 1080×1350)
+- [ ] art.png exists (successful rendering)
+- [ ] @goodyseo is visible in the image footer
+- [ ] The hero is the visually dominant element
+- [ ] No JavaScript is present in the HTML
 
-Se qualquer verificação falhar, o Artur Arte deve corrigir antes de avançar.
+If any check fails, Artur Arte must fix it before advancing.
 
-## Nota sobre Logo
+## Note on Logo
 
-Se necessário incluir a logo GoodySEO na arte:
-- Usar arquivo: `<caminho-para-o-logo-da-sua-marca>/logo.png`
-- Copiar para `output/art/logo-branco.png` antes de referenciar no HTML
-- Referenciar com caminho relativo no HTML
+If you need to include the GoodySEO logo in the artwork:
+- Use file: `<path-to-your-brand-logo>/logo.png`
+- Copy it to `output/art/logo-branco.png` before referencing it in the HTML
+- Reference it with a relative path in the HTML

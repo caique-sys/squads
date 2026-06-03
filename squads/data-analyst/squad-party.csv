@@ -1,5 +1,5 @@
 id,name,icon,role,path,execution,skills
-collector,Cláudia Coleta,📥,Pesquisa benchmarks públicos e dados de competidores via web para enriquecer a análise,./agents/collector.agent.md,subagent,"web_search,web_fetch"
-analyst,Murilo Métricas,📊,Analisa todos os dados fornecidos e coletados — redes sociais, GA4/GSC, tráfego pago e competidores — extraindo insights com contexto e confiança,./agents/analyst.agent.md,inline,
-strategist,Beatriz Bússola,🎯,Transforma insights da análise em estratégias acionáveis priorizadas por impacto e viabilidade,./agents/strategist.agent.md,inline,
-reviewer,Renata Revisão,✅,Revisa rigorosamente a análise e estratégia aplicando critérios de qualidade antes da entrega final,./agents/reviewer.agent.md,inline,
+collector,Cláudia Coleta,📥,Researches public benchmarks and competitor data via the web to enrich the analysis,./agents/collector.agent.md,subagent,"web_search,web_fetch"
+analyst,Murilo Métricas,📊,Analyzes all provided and collected data — social media, GA4/GSC, paid traffic, and competitors — extracting insights with context and confidence,./agents/analyst.agent.md,inline,
+strategist,Beatriz Bússola,🎯,Turns analysis insights into actionable strategies prioritized by impact and feasibility,./agents/strategist.agent.md,inline,
+reviewer,Renata Revisão,✅,Rigorously reviews the analysis and strategy by applying quality criteria before final delivery,./agents/reviewer.agent.md,inline,

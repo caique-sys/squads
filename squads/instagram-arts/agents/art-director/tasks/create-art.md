@@ -2,73 +2,73 @@
 task: "Create Art HTML"
 order: 1
 input:
-  - art_concept: output/art-concept.md (conceito completo + copy + paleta)
+  - art_concept: output/art-concept.md (complete concept + copy + palette)
 output:
-  - art_html: output/art/art.html (arquivo HTML da arte 1080×1080px ou 1080×1350px)
+  - art_html: output/art/art.html (the artwork HTML file, 1080×1080px or 1080×1350px)
 ---
 
 # Create Art HTML
 
-Cria o arquivo HTML auto-suficiente da arte de imagem única, implementando exatamente o conceito definido no art-concept.md. A arte é um arquivo HTML de 1080×1080px (ou 1080×1350px) que será renderizado via Playwright.
+Creates the self-contained HTML file for the single-image artwork, implementing exactly the concept defined in art-concept.md. The artwork is a 1080×1080px (or 1080×1350px) HTML file that will be rendered via Playwright.
 
 ## Process
 
-1. **Ler o art-concept.md.** Identificar:
-   - Formato visual escolhido (Stat Card, Tip Card, Infográfico, Quote Card, Checklist Card)
-   - Hierarquia completa (hero, secundário, suporte, rodapé)
-   - Paleta de cores (background, hero color, texto secundário, rodapé)
-   - Copy exato de cada camada
+1. **Read art-concept.md.** Identify:
+   - The chosen visual format (Stat Card, Tip Card, Infographic, Quote Card, Checklist Card)
+   - The complete hierarchy (hero, secondary, support, footer)
+   - The color palette (background, hero color, secondary text, footer)
+   - The exact copy for each layer
 
-2. **Definir o tamanho da arte:**
-   - Usar **1080×1080px** como padrão (quadrado 1:1, melhor para grid)
-   - Usar **1080×1350px** (4:5) se o conceito precisar de mais espaço vertical (ex: Checklist com 6 itens, Infográfico complexo)
+2. **Define the artwork size:**
+   - Use **1080×1080px** as the default (1:1 square, best for the grid)
+   - Use **1080×1350px** (4:5) if the concept needs more vertical space (e.g., a Checklist with 6 items, a complex Infographic)
 
-3. **Criar o HTML com base no formato:**
+3. **Create the HTML based on the format:**
 
-   **Estrutura obrigatória para TODOS os formatos:**
-   - Import Google Fonts (Inter ou Poppins)
-   - Container fixo com o tamanho definido
-   - Hierarquia hero → secundário → suporte → rodapé
-   - Handle @goodyseo no rodapé
+   **Required structure for ALL formats:**
+   - Import Google Fonts (Inter or Poppins)
+   - A fixed-size container at the defined size
+   - The hierarchy hero → secondary → support → footer
+   - The @goodyseo handle in the footer
 
-   **Para Stat Card:**
-   - Número hero centralizado, fonte 100-160px, cor accent
-   - Contexto abaixo em 32-40px
-   - Fonte em rodapé com 50% opacity
+   **For Stat Card:**
+   - Centered hero number, font 100-160px, accent color
+   - Context below at 32-40px
+   - Source in the footer at 50% opacity
 
-   **Para Tip Card:**
-   - Título em destaque (hero), fonte 56-72px
-   - Lista de bullets/passos com ícones em 28-36px
-   - Espaçamento generoso entre itens (line-height 1.8+)
+   **For Tip Card:**
+   - Prominent title (hero), font 56-72px
+   - A list of bullets/steps with icons at 28-36px
+   - Generous spacing between items (line-height 1.8+)
 
-   **Para Infográfico:**
-   - Dado principal em destaque (hero)
-   - Elementos visuais SVG inline para relações entre dados (barras, setas, ícones simples)
-   - Hierarquia clara de leitura top-down
+   **For Infographic:**
+   - Main data point highlighted (hero)
+   - Inline SVG visual elements for relationships between data points (bars, arrows, simple icons)
+   - A clear top-down reading hierarchy
 
-   **Para Quote Card:**
-   - Aspas decorativas grandes (SVG ou caractere Unicode, 80px+)
-   - Citação em fonte grande e bem espaçada (48-64px)
-   - Fonte/autor em rodapé
+   **For Quote Card:**
+   - Large decorative quotation marks (SVG or Unicode character, 80px+)
+   - The quote in a large, well-spaced font (48-64px)
+   - Source/author in the footer
 
-   **Para Checklist Card:**
-   - Título no topo (hero)
-   - Checkboxes visuais (□ ou ○) em 28-32px com texto ao lado
-   - Espaçamento consistente entre itens
+   **For Checklist Card:**
+   - Title at the top (hero)
+   - Visual checkboxes (□ or ○) at 28-32px with text alongside
+   - Consistent spacing between items
 
-4. **Verificar a hierarquia antes de renderizar.** O elemento hero é o maior e mais contrastante? O olho sabe por onde começar?
+4. **Check the hierarchy before rendering.** Is the hero element the largest and most contrasting? Does the eye know where to start?
 
-5. **Salvar em `output/art/art.html`.**
+5. **Save to `output/art/art.html`.**
 
 ## HTML Template Structure
 
 ```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1080">
-  <title>Arte — GoodySEO</title>
+  <title>Artwork — GoodySEO</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
 
@@ -84,7 +84,7 @@ Cria o arquivo HTML auto-suficiente da arte de imagem única, implementando exat
 
     body {
       width: 1080px;
-      height: 1080px; /* ou 1350px conforme o formato */
+      height: 1080px; /* or 1350px depending on the format */
       overflow: hidden;
       font-family: var(--font);
       background: var(--bg);
@@ -93,7 +93,7 @@ Cria o arquivo HTML auto-suficiente da arte de imagem única, implementando exat
 
     .art {
       width: 1080px;
-      height: 1080px; /* ou 1350px */
+      height: 1080px; /* or 1350px */
       padding: 72px 80px;
       display: flex;
       flex-direction: column;
@@ -104,12 +104,12 @@ Cria o arquivo HTML auto-suficiente da arte de imagem única, implementando exat
       overflow: hidden;
     }
 
-    /* Estilos específicos do formato aqui */
+    /* Format-specific styles here */
   </style>
 </head>
 <body>
   <div class="art">
-    <!-- Conteúdo da arte aqui -->
+    <!-- Artwork content here -->
   </div>
 </body>
 </html>
@@ -117,31 +117,31 @@ Cria o arquivo HTML auto-suficiente da arte de imagem única, implementando exat
 
 ## Critical Rules
 
-1. **NUNCA** usar JavaScript de qualquer tipo
-2. **NUNCA** referenciar imagens externas (apenas Google Fonts via @import é permitido)
-3. **NUNCA** usar CSS frameworks externos (Bootstrap, Tailwind)
-4. **SEMPRE** usar container fixo (não responsivo)
-5. **SEMPRE** ter overflow: hidden no body
-6. **SEMPRE** incluir @goodyseo no rodapé da arte
-7. **SEMPRE** verificar que o hero é o elemento visualmente dominante
-8. **Fonte mínima:** 28px para corpo, 64px para hero
+1. **NEVER** use JavaScript of any kind
+2. **NEVER** reference external images (only Google Fonts via @import is allowed)
+3. **NEVER** use external CSS frameworks (Bootstrap, Tailwind)
+4. **ALWAYS** use a fixed-size container (not responsive)
+5. **ALWAYS** have overflow: hidden on the body
+6. **ALWAYS** include @goodyseo in the artwork footer
+7. **ALWAYS** confirm that the hero is the visually dominant element
+8. **Minimum font:** 28px for body text, 64px for the hero
 
 ## Quality Criteria
 
-- [ ] HTML criado com tamanho correto (1080×1080 ou 1080×1350)
-- [ ] Formato visual implementa exatamente o conceito do art-concept.md
-- [ ] Hero é o elemento visualmente dominante (maior + mais contrastante)
-- [ ] Hierarquia 3 camadas visível: hero → secundário → rodapé
-- [ ] @goodyseo presente no rodapé
-- [ ] Nenhum JavaScript presente
-- [ ] Contraste hero ≥ 4.5:1 com o background
-- [ ] Nenhum texto ultrapassa os limites do container
+- [ ] HTML created at the correct size (1080×1080 or 1080×1350)
+- [ ] The visual format implements exactly the concept from art-concept.md
+- [ ] The hero is the visually dominant element (largest + most contrasting)
+- [ ] The 3-layer hierarchy is visible: hero → secondary → footer
+- [ ] @goodyseo present in the footer
+- [ ] No JavaScript present
+- [ ] Hero contrast ≥ 4.5:1 against the background
+- [ ] No text exceeds the container's boundaries
 
 ## Veto Conditions
 
-Rejeitar e corrigir se:
-1. JavaScript encontrado no HTML
-2. @goodyseo ausente do rodapé
-3. Hero não é o elemento visualmente dominante
-4. Texto ultrapassando os limites do container
-5. Contraste abaixo de 4.5:1 entre texto e fundo
+Reject and fix if:
+1. JavaScript found in the HTML
+2. @goodyseo missing from the footer
+3. The hero is not the visually dominant element
+4. Text exceeding the container's boundaries
+5. Contrast below 4.5:1 between text and background

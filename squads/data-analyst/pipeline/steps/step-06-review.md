@@ -1,81 +1,81 @@
 ---
 step: "06"
-name: "Revisão de Qualidade"
+name: "Quality Review"
 type: agent
 agent: reviewer
 inputFile: squads/data-analyst/output/analysis-report.md
 on_reject: step-04
 ---
 
-# Revisão de Qualidade — Renata Revisão
+# Quality Review — Renata Revisão
 
-## Contexto
+## Context
 
-Ler:
-1. `output/analysis-report.md` — relatório completo com análise + estratégia
-2. `pipeline/data/quality-criteria.md` — checklist e escala de pontuação obrigatória
-3. `pipeline/data/anti-patterns.md` — erros a identificar no relatório
+Read:
+1. `output/analysis-report.md` — the complete report with analysis + strategy
+2. `pipeline/data/quality-criteria.md` — the required checklist and scoring scale
+3. `pipeline/data/anti-patterns.md` — mistakes to identify in the report
 
 ---
 
-## Instruções de Execução
+## Execution Instructions
 
-### Tarefa: review-report
+### Task: review-report
 
-**Fase 1 — Verificação de Veto Conditions**
-Antes de qualquer pontuação, verificar as 6 condições de veto automático:
-1. Dados sem comparação (tabela sem coluna de período anterior ou benchmark)?
-2. Recomendações sem dados de suporte?
-3. Correlação apresentada como causalidade?
-4. Qualificadores vagos ("significativo", "bom", "razoável")?
-5. Sugestão de imitar concorrente sem diferenciação?
-6. ROAS de tráfego pago sem cruzamento com GA4?
+**Phase 1 — Checking Veto Conditions**
+Before any scoring, check the 6 automatic veto conditions:
+1. Data without comparison (a table missing a previous-period or benchmark column)?
+2. Recommendations without supporting data?
+3. Correlation presented as causation?
+4. Vague qualifiers ("significant", "good", "reasonable")?
+5. A suggestion to imitate a competitor without differentiation?
+6. Paid-traffic ROAS not cross-referenced with GA4?
 
-Se QUALQUER veto condition for encontrada → rejeitar imediatamente com feedback específico.
+If ANY veto condition is found → reject immediately with specific feedback.
 
-**Fase 2 — Checklist de Qualidade**
-Aplicar o checklist completo de `quality-criteria.md` (5 categorias, 20+ critérios).
-Marcar cada item como ✅ passou / ❌ falhou / ⚠️ parcial.
+**Phase 2 — Quality Checklist**
+Apply the complete checklist from `quality-criteria.md` (5 categories, 20+ criteria).
+Mark each item as ✅ passed / ❌ failed / ⚠️ partial.
 
-**Fase 3 — Pontuação Ponderada**
-Calcular score total usando a escala de pontuação do `quality-criteria.md`:
-- Estrutura e completude (1x)
-- Precisão métrica (1.5x)
-- Qualidade dos insights (1.5x)
-- Qualidade das recomendações (2x)
-- Integridade analítica (1x)
+**Phase 3 — Weighted Scoring**
+Calculate the total score using the scoring scale in `quality-criteria.md`:
+- Structure and completeness (1x)
+- Metric accuracy (1.5x)
+- Insight quality (1.5x)
+- Recommendation quality (2x)
+- Analytical integrity (1x)
 
-**Score mínimo para aprovação: 80% (≥ 24 de 30 pontos ponderados)**
+**Minimum score for approval: 80% (≥ 24 of 30 weighted points)**
 
-**Fase 4 — Decisão**
-- Score ≥ 80%: APROVADO → avançar para Step 07
-- Score < 80%: REJEITADO → retornar para Step 04 com feedback detalhado
+**Phase 4 — Decision**
+- Score ≥ 80%: APPROVED → advance to Step 07
+- Score < 80%: REJECTED → return to Step 04 with detailed feedback
 
 ---
 
 ## Output
 
-Salvar resultado em `output/review-feedback.md`:
+Save the result in `output/review-feedback.md`:
 
 ```markdown
-# Revisão de Qualidade — [Data]
+# Quality Review — [Date]
 
-## Resultado: [APROVADO ✅ / REJEITADO ❌]
+## Result: [APPROVED ✅ / REJECTED ❌]
 
-## Score: [X / 30 pontos] ([Y%])
+## Score: [X / 30 points] ([Y%])
 
-## Veto Conditions: Nenhuma / [lista de vetos encontrados]
+## Veto Conditions: None / [list of veto conditions found]
 
-## Checklist de Qualidade
-[tabela com cada item marcado]
+## Quality Checklist
+[table with each item marked]
 
-## Pontuação por Categoria
-| Categoria | Peso | Score (0-3) | Ponderado |
-|-----------|------|-------------|-----------|
+## Score by Category
+| Category | Weight | Score (0-3) | Weighted |
+|----------|--------|-------------|----------|
 
-## Feedback para Revisão (se rejeitado)
-[lista específica de o que precisa ser corrigido, com localização no relatório]
+## Feedback for Revision (if rejected)
+[specific list of what needs to be fixed, with its location in the report]
 ```
 
-Se APROVADO: não alterar o `analysis-report.md`. Avançar para Step 07.
-Se REJEITADO: incluir o feedback no output e retornar ao Step 04.
+If APPROVED: do not modify `analysis-report.md`. Advance to Step 07.
+If REJECTED: include the feedback in the output and return to Step 04.

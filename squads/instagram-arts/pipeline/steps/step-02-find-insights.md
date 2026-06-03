@@ -1,6 +1,6 @@
 ---
 step: "02"
-name: "Pesquisa de Insights"
+name: "Insight Research"
 type: agent
 agent: researcher
 model_tier: powerful
@@ -9,31 +9,31 @@ tasks:
 depends_on: step-01
 ---
 
-# Step 02: Ângela Ângulo — Pesquisa e Ranqueamento de Insights
+# Step 02: Ângela Ângulo — Insight Research and Ranking
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar a task da Ângela Ângulo como subagent. Ela vai pesquisar insights, dados e estatísticas relevantes ao tema fornecido no research-focus.md e entregar um ranking com os melhores candidatos para virar arte.
+Run Ângela Ângulo's task as a subagent. She will research insights, data, and statistics relevant to the topic provided in research-focus.md and deliver a ranking of the best candidates to turn into artwork.
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/research-focus.md` → tema e período de pesquisa do usuário
+- `output/research-focus.md` → user's research topic and time range
 
 ## Expected Outputs
 
-- `output/ranked-insights.yaml` → lista de 5-7 insights ranqueados por visual_potential_score
+- `output/ranked-insights.yaml` → list of 5-7 insights ranked by visual_potential_score
 
 ## Execution Mode
 
-- **Modo:** Subagent
-- **Skills permitidas:** web_search, web_fetch
+- **Mode:** Subagent
+- **Allowed skills:** web_search, web_fetch
 
 ## Quality Gate
 
-Antes de avançar para o Step 03, verificar:
-- [ ] ranked-insights.yaml existe e tem entre 5 e 7 insights
-- [ ] Pelo menos 4 insights têm dado numérico em visual_anchor
-- [ ] Todos os insights têm visual_potential_score com justificativa
-- [ ] Insights estão ordenados por visual_potential_score decrescente
+Before advancing to Step 03, verify:
+- [ ] ranked-insights.yaml exists and has between 5 and 7 insights
+- [ ] At least 4 insights have a numeric data point in visual_anchor
+- [ ] All insights have a visual_potential_score with justification
+- [ ] Insights are ordered by descending visual_potential_score
 
-Se qualquer verificação falhar, solicitar que Ângela Ângulo revise antes de prosseguir.
+If any check fails, ask Ângela Ângulo to revise before proceeding.

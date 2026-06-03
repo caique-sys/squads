@@ -1,46 +1,46 @@
 ---
 step: "05"
-name: "Aprovação do Conceito"
+name: "Concept Approval"
 type: checkpoint
 depends_on: step-04
 ---
 
-# 🛑 Checkpoint: Aprovação do Conceito Visual e Copy
+# 🛑 Checkpoint: Visual Concept and Copy Approval
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Apresentar o conceito criado pela Sofia Estratégia ao usuário para aprovação antes de criar a arte.
+Present the concept created by Sofia Estratégia to the user for approval before creating the artwork.
 
-## Apresentação ao Usuário
+## Presentation to the User
 
-Ler o `output/art-concept.md` e apresentar no seguinte formato:
+Read `output/art-concept.md` and present it in the following format:
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 Sofia criou o conceito da arte
+💡 Sofia created the artwork concept
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🎨 Formato: [formato visual]
+🎨 Format: [visual format]
 
-📋 Hierarquia da Imagem:
-   HERO: [texto hero]
-   Secundário: [texto secundário]
-   Suporte: [itens de suporte, se houver]
-   Rodapé: [fonte + @goodyseo]
+📋 Image Hierarchy:
+   HERO: [hero text]
+   Secondary: [secondary text]
+   Support: [support items, if any]
+   Footer: [source + @goodyseo]
 
-🎨 Paleta: [background + accent + texto]
+🎨 Palette: [background + accent + text]
 
-📝 Primeiras linhas da legenda:
-   [primeiros 125 chars do hook]...
+📝 First lines of the caption:
+   [first 125 chars of the hook]...
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-O conceito está bom ou quer ajustes?
-(Aprovar / Descreva os ajustes)
+Is the concept good, or would you like adjustments?
+(Approve / Describe the adjustments)
 ```
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-- Se **aprovado**: avançar para o Step 06 (Artur Arte — Criação da Arte)
-- Se **ajustes solicitados**: passar o feedback para a Sofia Estratégia revisar o art-concept.md e reapresentar
+- If **approved**: advance to Step 06 (Artur Arte — Artwork Creation)
+- If **adjustments requested**: pass the feedback to Sofia Estratégia to revise art-concept.md and present again
 
-Máximo 2 ciclos de revisão. Após 2 ciclos sem aprovação, apresentar ao usuário para decisão manual.
+Maximum of 2 revision cycles. After 2 cycles without approval, present to the user for a manual decision.

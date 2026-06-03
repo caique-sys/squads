@@ -2,48 +2,48 @@
 task: "Render and Export"
 order: 2
 input:
-  - art_html: output/art/art.html (arquivo HTML da arte)
+  - art_html: output/art/art.html (the artwork HTML file)
 output:
-  - art_png: output/art/art.png (imagem PNG renderizada)
-  - render_status: Confirmação visual de que a arte está pronta para publicação
+  - art_png: output/art/art.png (the rendered PNG image)
+  - render_status: Visual confirmation that the artwork is ready to publish
 ---
 
 # Render and Export
 
-Renderiza o HTML da arte como imagem PNG via skill image-creator, verifica visualmente a qualidade, e confirma que está pronta para publicação.
+Renders the artwork HTML as a PNG image via the image-creator skill, visually checks the quality, and confirms it is ready to publish.
 
 ## Process
 
-1. **Renderizar o HTML como PNG.** Usar a skill image-creator para renderizar `output/art/art.html` como `output/art/art.png`.
+1. **Render the HTML as PNG.** Use the image-creator skill to render `output/art/art.html` as `output/art/art.png`.
 
-2. **Verificar a renderização visualmente.** Após renderizar, verificar:
-   - O hero é o elemento visualmente dominante? (maior, mais contrastante)
-   - A hierarquia visual está clara? (hero → secundário → rodapé)
-   - Nenhum texto está cortado ou saindo do container?
-   - O contraste está adequado para leitura?
-   - O handle @goodyseo está visível no rodapé?
-   - A composição geral é impactante em 3 segundos de olhar?
+2. **Check the render visually.** After rendering, check:
+   - Is the hero the visually dominant element? (largest, most contrasting)
+   - Is the visual hierarchy clear? (hero → secondary → footer)
+   - Is any text cut off or spilling out of the container?
+   - Is the contrast adequate for reading?
+   - Is the @goodyseo handle visible in the footer?
+   - Is the overall composition impactful within 3 seconds of looking?
 
-3. **Corrigir se necessário.** Se alguma verificação falhar:
-   - Voltar ao HTML e corrigir o problema específico
-   - Rerenderizar e reverificar
-   - Máximo 2 iterações de correção
+3. **Fix if needed.** If any check fails:
+   - Return to the HTML and fix the specific problem
+   - Re-render and re-check
+   - Maximum 2 correction iterations
 
-4. **Confirmar que a arte está pronta.** Apresentar a imagem renderizada ao Pipeline Runner com status de verificação.
+4. **Confirm the artwork is ready.** Present the rendered image to the Pipeline Runner with the verification status.
 
 ## Quality Criteria
 
-- [ ] art.png renderizado com sucesso (sem erro da skill)
-- [ ] Imagem verificada visualmente — hero é dominante
-- [ ] Hierarquia legível: hero → secundário → rodapé
-- [ ] Nenhum texto cortado ou em overflow
-- [ ] @goodyseo visível no rodapé
-- [ ] Arte comunica a mensagem principal em menos de 3 segundos
+- [ ] art.png rendered successfully (no error from the skill)
+- [ ] Image checked visually — the hero is dominant
+- [ ] Legible hierarchy: hero → secondary → footer
+- [ ] No text cut off or in overflow
+- [ ] @goodyseo visible in the footer
+- [ ] The artwork communicates the main message in under 3 seconds
 
 ## Veto Conditions
 
-Rejeitar e corrigir HTML se:
-1. Texto cortado ou em overflow no PNG renderizado
-2. Hero não é visualmente dominante na imagem
-3. @goodyseo ausente ou ilegível
-4. Contraste visualmente insuficiente (texto difícil de ler)
+Reject and fix the HTML if:
+1. Text cut off or in overflow in the rendered PNG
+2. The hero is not visually dominant in the image
+3. @goodyseo missing or illegible
+4. Visually insufficient contrast (text hard to read)

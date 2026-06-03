@@ -1,6 +1,6 @@
 ---
 step: "08"
-name: "Revisão de Qualidade"
+name: "Quality Review"
 type: agent
 agent: reviewer
 optional: true
@@ -9,39 +9,39 @@ tasks:
 depends_on: step-07
 ---
 
-# Step 08: Vera Veredito — Revisão de Qualidade
+# Step 08: Vera Veredito — Quality Review
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar a task da Vera Veredito em modo inline. Ela avalia copy + visual + legenda como conjunto e entrega nota ponderada com recomendação de publicação.
+Run Vera Veredito's task in inline mode. She evaluates copy + visual + caption as a whole and delivers a weighted score with a publishing recommendation.
 
-Este step é opcional — se o usuário quiser pular, avançar direto para o Step 09.
+This step is optional — if the user wants to skip it, advance straight to Step 09.
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/art-concept.md` → copy da imagem e legenda completa
-- `output/art/art.png` → imagem renderizada para avaliação visual
+- `output/art-concept.md` → image copy and full caption
+- `output/art/art.png` → rendered image for visual evaluation
 
 ## Expected Outputs
 
-- `output/review-report.md` → nota por critério + nota ponderada + status + feedback
+- `output/review-report.md` → score per criterion + weighted score + status + feedback
 
 ## Execution Mode
 
-- **Modo:** Inline
+- **Mode:** Inline
 
 ## Quality Gate
 
-Verificar o resultado da Vera Veredito:
-- [ ] review-report.md existe com todos os 8 critérios avaliados
-- [ ] Status claro: APROVADO ou REJEITADO
-- [ ] Se REJEITADO: feedback com caminho para aprovação presente
+Check Vera Veredito's result:
+- [ ] review-report.md exists with all 8 criteria evaluated
+- [ ] Clear status: APPROVED or REJECTED
+- [ ] If REJECTED: feedback with a path to approval present
 
-Se status REJEITADO:
-- Apresentar o feedback ao usuário e perguntar: prosseguir para revisão ou publicar assim mesmo?
-- Se revisar: redirecionar para o step correspondente (step-04 para copy, step-06 para visual)
-- Se publicar assim mesmo: avançar para step-09
+If status is REJECTED:
+- Present the feedback to the user and ask: proceed to revision or publish as is?
+- If revising: redirect to the corresponding step (step-04 for copy, step-06 for visual)
+- If publishing as is: advance to step-09
 
-## Nota Especial
+## Special Note
 
-A Vera avalia a arte com o 3-second test como critério prioritário (peso 1.5×). Uma arte que não comunica a mensagem principal em 3 segundos é rejeitada independente de outros critérios.
+Vera evaluates the artwork with the 3-second test as the priority criterion (weight 1.5×). An artwork that does not communicate its main message in 3 seconds is rejected regardless of other criteria.

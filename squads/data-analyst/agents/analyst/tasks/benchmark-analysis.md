@@ -2,90 +2,90 @@
 task: "benchmark-analysis"
 order: 2
 agent: analyst
-input: "analysis-report.md (parcial) + collected-data.md (competidores)"
-output: "Seção de Análise Competitiva em analysis-report.md"
+input: "analysis-report.md (partial) + collected-data.md (competitors)"
+output: "Competitive Analysis section in analysis-report.md"
 ---
 
-# Task: Análise de Benchmarks e Posição Competitiva
+# Task: Benchmark Analysis and Competitive Positioning
 
 ## Process
 
-1. **Verificar se há dados de competidores** em `collected-data.md`. Se não houver, pular esta task.
+1. **Check whether competitor data exists** in `collected-data.md`. If none is present, skip this task.
 
-2. **Construir tabela comparativa multi-dimensional** entre cliente e competidores para cada dimensão disponível:
-   - Social: seguidores, ER médio estimado, frequência de posts
-   - SEO/web: DR estimado, volume de conteúdo, tráfego estimado
-   - Paid: presença em anúncios (verificável por search)
-   - SOV estimado nas queries mais relevantes
+2. **Build a multi-dimensional comparative table** between the client and competitors for each available dimension:
+   - Social: followers, estimated average ER, posting frequency
+   - SEO/web: estimated DR, content volume, estimated traffic
+   - Paid: ad presence (verifiable via search)
+   - Estimated SOV on the most relevant queries
 
-3. **Calcular Share of Voice estimado** para as keywords/queries mais relevantes quando os dados permitirem.
+3. **Calculate estimated Share of Voice** for the most relevant keywords/queries when the data allows.
 
-4. **Identificar gaps (onde cliente está abaixo do competidor)** e **vantagens (onde cliente está acima)**.
+4. **Identify gaps (where the client is below a competitor)** and **advantages (where the client is above)**.
 
-5. **Identificar oportunidades de diferenciação** — dimensões onde nenhum competidor está forte,
-   ou onde o cliente tem vantagem não explorada.
+5. **Identify differentiation opportunities** — dimensions where no competitor is strong,
+   or where the client has an unexploited advantage.
 
-6. **Não recomendar imitação de competidor.** Toda análise competitiva deve resultar em identificação
-   de gap para explorar, não de estratégia a copiar.
+6. **Do not recommend imitating a competitor.** Every competitive analysis must result in identifying
+   a gap to exploit, not a strategy to copy.
 
 ## Output Format
 
 ```markdown
-## Análise Competitiva — [Data]
+## Competitive Analysis — [Date]
 
-### Mapa Competitivo
+### Competitive Map
 
-| Dimensão | [Cliente] | [Concorrente A] | [Concorrente B] | Benchmark Setor |
+| Dimension | [Client] | [Competitor A] | [Competitor B] | Industry Benchmark |
 |----------|-----------|-----------------|-----------------|-----------------|
-| [Métrica 1] | ... | ... | ... | ... |
+| [Metric 1] | ... | ... | ... | ... |
 
-### Gaps e Vantagens
+### Gaps and Advantages
 
-**Gaps (áreas abaixo dos concorrentes):**
-1. [Gap 1]: [dado que evidencia + implicação]
+**Gaps (areas below competitors):**
+1. [Gap 1]: [supporting data + implication]
 
-**Vantagens (áreas acima dos concorrentes):**
-1. [Vantagem 1]: [dado que evidencia + como explorar]
+**Advantages (areas above competitors):**
+1. [Advantage 1]: [supporting data + how to exploit it]
 
-**Oportunidades de Diferenciação:**
-1. [Oportunidade]: [espaço não explorado pelos concorrentes + potencial estimado]
+**Differentiation Opportunities:**
+1. [Opportunity]: [space not exploited by competitors + estimated potential]
 ```
 
 ## Output Example
 
 ```markdown
-## Análise Competitiva — Mar 2026
+## Competitive Analysis — Mar 2026
 
-### Mapa Competitivo
+### Competitive Map
 
-| Dimensão | GoodySEO | Agência X | Agência Y | Benchmark Setor |
+| Dimension | GoodySEO | Agency X | Agency Y | Industry Benchmark |
 |----------|----------|-----------|-----------|-----------------|
-| Seguidores IG | 4.820 | 24.000 | 11.200 | — |
-| ER Médio IG (est.) | 4,8% | ~2,1% | ~2,9% | 3-5% |
-| Posts/semana IG | 4,5 | 7 | 5 | — |
-| DR (Ahrefs est.) | 22 | 48 | 35 | 35 médio |
+| IG Followers | 4,820 | 24,000 | 11,200 | — |
+| Avg. IG ER (est.) | 4.8% | ~2.1% | ~2.9% | 3-5% |
+| IG Posts/week | 4.5 | 7 | 5 | — |
+| DR (Ahrefs est.) | 22 | 48 | 35 | 35 avg |
 
 ### Gaps
 
-1. **Autoridade de domínio (DR)**: GoodySEO está 37% abaixo da média dos concorrentes (22 vs. 35 médio). Isso significa menor capacidade de ranquear para keywords competitivas sem investimento em link building.
+1. **Domain authority (DR)**: GoodySEO is 37% below the competitor average (22 vs. 35 avg). This means a lower ability to rank for competitive keywords without investing in link building.
 
-### Vantagens
+### Advantages
 
-1. **Engajamento qualitativo**: ER de 4,8% é 2,3x superior ao ER da Agência X (líder em seguidores). Audiência menor mas mais engajada — diferencial de qualidade sobre quantidade.
+1. **Qualitative engagement**: an ER of 4.8% is 2.3x higher than Agency X's ER (the follower leader). A smaller but more engaged audience — a quality-over-quantity differentiator.
 
-### Oportunidades de Diferenciação
+### Differentiation Opportunities
 
-1. **"SEO + IA" como categoria própria**: nenhum dos concorrentes tem conteúdo de qualidade cruzando SEO e automação de IA. GoodySEO lidera em SOV nesse cluster (4,1% vs. max. 2,8% dos concorrentes).
+1. **"SEO + AI" as its own category**: none of the competitors have quality content bridging SEO and AI automation. GoodySEO leads in SOV for this cluster (4.1% vs. a max of 2.8% among competitors).
 ```
 
 ## Quality Criteria
 
-- [ ] Tabela comparativa inclui benchmark de setor como coluna
-- [ ] Gaps e vantagens são evidenciados por dados, não por opinião
-- [ ] Oportunidades articulam diferenciação, não imitação
-- [ ] Nenhuma recomendação de "fazer o mesmo que o concorrente X"
+- [ ] The comparative table includes an industry benchmark column
+- [ ] Gaps and advantages are evidenced by data, not opinion
+- [ ] Opportunities articulate differentiation, not imitation
+- [ ] No recommendation to "do the same as competitor X"
 
 ## Veto Conditions
 
-- Apresentar dados de competidores sem citar fonte → remover ou marcar como estimativa
-- Recomendar imitar estratégia de concorrente → reescrever como oportunidade de diferenciação
+- Presenting competitor data without citing a source → remove or mark as an estimate
+- Recommending imitating a competitor's strategy → rewrite as a differentiation opportunity

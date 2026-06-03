@@ -1,6 +1,6 @@
 ---
 step: "04"
-name: "Conceito Visual e Copy"
+name: "Visual Concept and Copy"
 type: agent
 agent: strategist
 tasks:
@@ -8,33 +8,33 @@ tasks:
 depends_on: step-03
 ---
 
-# Step 04: Sofia Estratégia — Conceito Visual e Copy
+# Step 04: Sofia Estratégia — Visual Concept and Copy
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar a task da Sofia Estratégia em modo inline. Ela vai criar o conceito completo da arte: formato visual, hierarquia de informação, copy de cada camada da imagem, e legenda completa com hashtags.
+Run Sofia Estratégia's task in inline mode. She will create the complete artwork concept: visual format, information hierarchy, copy for each layer of the image, and the full caption with hashtags.
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/selected-insight.yaml` → insight escolhido e eventuais ajustes do usuário
-- `_opensquad/_memory/company.md` → contexto e tom de voz da GoodySEO
+- `output/selected-insight.yaml` → chosen insight and any user adjustments
+- `_opensquad/_memory/company.md` → GoodySEO context and tone of voice
 
 ## Expected Outputs
 
-- `output/art-concept.md` → conceito completo (formato, hierarquia, copy da imagem, legenda, hashtags)
+- `output/art-concept.md` → complete concept (format, hierarchy, image copy, caption, hashtags)
 
 ## Execution Mode
 
-- **Modo:** Inline
-- **Skills permitidas:** web_search (para verificar dados adicionais se necessário)
+- **Mode:** Inline
+- **Allowed skills:** web_search (to verify additional data if needed)
 
 ## Quality Gate
 
-Antes de avançar para o Step 05, verificar:
-- [ ] art-concept.md existe com formato visual escolhido e justificado
-- [ ] Hierarquia visual tem pelo menos 3 camadas (hero, secundário, rodapé)
-- [ ] Hero tem máximo 10 palavras
-- [ ] Legenda tem hook nos primeiros 125 chars + corpo + CTA
-- [ ] Hashtags entre 8-12
+Before advancing to Step 05, verify:
+- [ ] art-concept.md exists with a chosen and justified visual format
+- [ ] The visual hierarchy has at least 3 layers (hero, secondary, footer)
+- [ ] The hero has a maximum of 10 words
+- [ ] The caption has a hook in the first 125 chars + body + CTA
+- [ ] Hashtags between 8-12
 
-Se qualquer verificação falhar, solicitar que Sofia Estratégia revise o item específico.
+If any check fails, ask Sofia Estratégia to revise the specific item.

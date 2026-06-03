@@ -1,75 +1,75 @@
 ---
 step: "01"
-name: "Definição do Foco da Análise"
+name: "Defining the Analysis Focus"
 type: checkpoint
 outputFile: squads/data-analyst/output/analysis-focus.md
 ---
 
-# 🛑 Checkpoint: Definição do Foco da Análise
+# 🛑 Checkpoint: Defining the Analysis Focus
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este checkpoint coleta as informações necessárias antes de iniciar a análise.
-A Cláudia Coleta (Step 02) e o Murilo Métricas (Step 04) dependem dessas respostas.
-
----
-
-## Contexto do Squad
-
-**Data Intelligence Hub** é o especialista em análise de dados de marketing digital da **{company_name}**.
-Analisa redes sociais, performance de site (GA4/GSC), tráfego pago e competidores para gerar estratégias com acurácia.
+This checkpoint gathers the information needed before starting the analysis.
+Cláudia Coleta (Step 02) and Murilo Métricas (Step 04) depend on these answers.
 
 ---
 
-## Perguntas ao Usuário
+## Squad Context
 
-**1. Que dados você tem disponíveis para esta análise?**
-Selecione todos que se aplicam (responda com os números separados por espaço):
-1. Redes sociais (Instagram, LinkedIn, etc.) — dados de posts, alcance, engajamento
-2. Google Analytics 4 (GA4) — sessões, conversões, comportamento no site
-3. Google Search Console (GSC) — queries, impressões, CTR orgânico
-4. Tráfego Pago (Google Ads e/ou Meta Ads) — campanhas, ROAS, CPA, criativos
-5. Análise de competidores — URLs de competidores para comparação
-
-**2. Qual é o período da análise?**
-Exemplos: "fevereiro de 2026", "últimos 30 dias", "Q1 2026 vs. Q1 2025"
-
-**3. Qual é a principal pergunta de negócio que você quer responder?**
-Exemplos:
-- "Por que o tráfego orgânico caiu esse mês?"
-- "Quais canais estão trazendo os melhores leads?"
-- "Estamos perdendo terreno para os concorrentes no Instagram?"
-- "As campanhas pagas estão com ROAS acima da meta?"
-
-**4. Você tem dados para colar diretamente aqui?** (opcional)
-Cole aqui qualquer exportação de dados que você tenha — tabela do GA4, CSV do Meta Ads,
-print de Instagram Insights, etc. Se não tiver, tudo bem — Cláudia Coleta vai buscar
-benchmarks públicos e eu analiso com o que você descrever.
-
-**5. Esta análise tem uma task no ClickUp?** (opcional)
-Se sim, informe o ID para que o pipeline a feche automaticamente ao finalizar.
-Exemplos: `86ag7kzcf` — encontrado na URL `app.clickup.com/t/[ID]`
-Se não houver task, deixe em branco ou responda `skip`.
+**Data Intelligence Hub** is the digital marketing data analysis specialist for **{company_name}**.
+It analyzes social media, website performance (GA4/GSC), paid traffic, and competitors to generate accurate strategies.
 
 ---
 
-## Ação do Pipeline Runner
+## Questions for the User
 
-1. Registrar as respostas do usuário
-2. Identificar quais fontes de dados estão disponíveis (da resposta 1)
-3. Salvar em `output/intake-brief.md` no formato abaixo
-4. Avançar para Step 02 (Cláudia Coleta — Coleta de Dados Públicos)
+**1. What data do you have available for this analysis?**
+Select all that apply (reply with the numbers separated by spaces):
+1. Social media (Instagram, LinkedIn, etc.) — post data, reach, engagement
+2. Google Analytics 4 (GA4) — sessions, conversions, on-site behavior
+3. Google Search Console (GSC) — queries, impressions, organic CTR
+4. Paid Traffic (Google Ads and/or Meta Ads) — campaigns, ROAS, CPA, creatives
+5. Competitor analysis — competitor URLs for comparison
 
-## Formato de Salvamento
+**2. What is the analysis time period?**
+Examples: "February 2026", "the last 30 days", "Q1 2026 vs. Q1 2025"
+
+**3. What is the main business question you want to answer?**
+Examples:
+- "Why did organic traffic drop this month?"
+- "Which channels are bringing in the best leads?"
+- "Are we losing ground to competitors on Instagram?"
+- "Are the paid campaigns running above their ROAS target?"
+
+**4. Do you have data to paste directly here?** (optional)
+Paste any data export you have here — a GA4 table, a Meta Ads CSV,
+an Instagram Insights screenshot, etc. If you don't, that's fine — Cláudia Coleta will look up
+public benchmarks and I'll analyze based on what you describe.
+
+**5. Does this analysis have a ClickUp task?** (optional)
+If so, provide the ID so the pipeline closes it automatically upon completion.
+Examples: `86ag7kzcf` — found in the URL `app.clickup.com/t/[ID]`
+If there is no task, leave it blank or reply `skip`.
+
+---
+
+## Pipeline Runner Action
+
+1. Record the user's answers
+2. Identify which data sources are available (from answer 1)
+3. Save to `output/intake-brief.md` in the format below
+4. Advance to Step 02 (Cláudia Coleta — Public Data Collection)
+
+## Save Format
 
 ```markdown
 # Intake Brief
 
-**Período:** [período fornecido]
-**Pergunta Principal:** [pergunta de negócio]
-**Data Sources Available:** [lista das fontes selecionadas]
-**Data Provided:** [dados colados pelo usuário, se houver — ou "none"]
-**ClickUp Task ID:** [task_id ou "skip"]
-**Company:** [nome da empresa do company.md]
+**Period:** [period provided]
+**Main Question:** [business question]
+**Data Sources Available:** [list of selected sources]
+**Data Provided:** [data pasted by the user, if any — or "none"]
+**ClickUp Task ID:** [task_id or "skip"]
+**Company:** [company name from company.md]
 **Date:** YYYY-MM-DD
 ```

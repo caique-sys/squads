@@ -1,71 +1,69 @@
 ---
 step: "04"
-name: "Análise de Performance e Insights"
+name: "Performance Analysis and Insights"
 type: agent
 agent: analyst
 inputFile: squads/data-analyst/output/analysis-focus.md
 ---
 
-# Análise de Performance — Murilo Métricas
+# Performance Analysis — Murilo Métricas
 
-## Contexto
+## Context
 
-Ler:
-1. `output/analysis-focus.md` — foco, período, pergunta de negócio, dados fornecidos pelo usuário
-2. `output/collected-data.md` — benchmarks e dados competitivos coletados pela Cláudia
-3. `pipeline/data/domain-framework.md` — framework operacional de análise
-4. `pipeline/data/quality-criteria.md` — critérios de qualidade e benchmarks por canal
-5. `pipeline/data/anti-patterns.md` — erros a evitar
-6. `pipeline/data/output-examples.md` — exemplos do padrão de entrega esperado
+Read:
+1. `output/analysis-focus.md` — focus, time period, business question, data provided by the user
+2. `output/collected-data.md` — benchmarks and competitive data collected by Cláudia
+3. `pipeline/data/domain-framework.md` — operational analysis framework
+4. `pipeline/data/quality-criteria.md` — quality criteria and per-channel benchmarks
+5. `pipeline/data/anti-patterns.md` — mistakes to avoid
+6. `pipeline/data/output-examples.md` — examples of the expected delivery standard
 
 ---
 
-## Instruções de Execução
+## Execution Instructions
 
-### Tarefa 1: analyze-performance
+### Task 1: analyze-performance
 
-Executar análise completa de performance seguindo o framework de 6 fases:
+Run a complete performance analysis following the 6-phase framework:
 
-**Fase 1 — Contexto:**
-Definir o escopo exato da análise com base no `analysis-focus.md`. Registrar a pergunta de negócio
-central que a análise deve responder.
+**Phase 1 — Context:**
+Define the exact scope of the analysis based on `analysis-focus.md`. Record the central business question that the analysis must answer.
 
-**Fase 2 — Validação dos dados:**
-Verificar consistência dos dados fornecidos. Sinalizar qualquer inconsistência (ex: divergência
-entre GA4 e GSC). Documentar limitações.
+**Phase 2 — Data validation:**
+Check the consistency of the data provided. Flag any inconsistencies (e.g., a discrepancy between GA4 and GSC). Document limitations.
 
-**Fase 3 — Análise de padrões e anomalias:**
-Para cada canal disponível, calcular variações e classificar movimentos:
-- >±25% = Crítico (🔴)
-- ±10% a ±25% = Atenção (⚠️)
-- <±10% = Estável (✅)
+**Phase 3 — Pattern and anomaly analysis:**
+For each available channel, calculate variations and classify movements:
+- >±25% = Critical (🔴)
+- ±10% to ±25% = Attention (⚠️)
+- <±10% = Stable (✅)
 
-Identificar top 3 e bottom 3 performers em cada canal.
+Identify the top 3 and bottom 3 performers in each channel.
 
-**Fase 4 — Benchmarking:**
-Comparar cada métrica-chave contra: (a) período anterior, (b) benchmark de setor coletado.
-Usar tabelas estruturadas com colunas: Métrica | Atual | Anterior | Variação | Benchmark | Status.
+**Phase 4 — Benchmarking:**
+Compare each key metric against: (a) the previous period, (b) the collected industry benchmark.
+Use structured tables with columns: Metric | Current | Previous | Variation | Benchmark | Status.
 
-**Fase 5 — Síntese de insights:**
-Produzir 4-6 insights seguindo a estrutura obrigatória:
+**Phase 5 — Insight synthesis:**
+Produce 4-6 insights following the required structure:
 ```
-**[Insight]:** [dado específico com número]
-**Implicação:** [o que significa para o negócio]
-**Sugere:** [direção de ação]
-**Confiança:** [Alta/Média/Baixa] — [justificativa]
+**[Insight]:** [specific data point with a number]
+**Implication:** [what it means for the business]
+**Suggests:** [direction for action]
+**Confidence:** [High/Medium/Low] — [rationale]
 ```
 
-### Tarefa 2: benchmark-analysis
+### Task 2: benchmark-analysis
 
-Aprofundar a análise competitiva e de benchmarks:
-- Comparar o cliente contra os competidores coletados pela Cláudia
-- Identificar gaps e vantagens em cada dimensão
-- Calcular Share of Voice estimado onde os dados permitirem
+Deepen the competitive and benchmark analysis:
+- Compare the client against the competitors collected by Cláudia
+- Identify gaps and advantages along each dimension
+- Calculate estimated Share of Voice where the data allows
 
 ---
 
 ## Output
 
-Salvar análise completa em `output/analysis-report.md` seguindo a estrutura de relatório padrão
-do `domain-framework.md`. O relatório deve incluir todas as seções:
-Sumário Executivo, Performance por Canal, Insights Aprofundados, Análise Competitiva (se aplicável).
+Save the complete analysis in `output/analysis-report.md` following the standard report structure
+in `domain-framework.md`. The report must include all sections:
+Executive Summary, Performance by Channel, In-Depth Insights, Competitive Analysis (if applicable).

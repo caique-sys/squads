@@ -1,45 +1,45 @@
 ---
 step: "01"
-name: "Entrada de Conteúdo"
+name: "Content Intake"
 type: checkpoint
-description: O usuário define o tema e o período de pesquisa que será transformado em arte de imagem única.
+description: The user defines the topic and research time range to be transformed into a single-image artwork.
 outputFile: output/research-focus.md
 ---
 
-# 🛑 Checkpoint: Entrada de Conteúdo
+# 🛑 Checkpoint: Content Intake
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Este é o checkpoint de entrada do pipeline. Solicitar ao usuário o tema e o período de pesquisa.
+This is the pipeline's entry checkpoint. Ask the user for the topic and research time range.
 
-## Solicitação ao Usuário
+## Request to the User
 
-🎯 Vamos criar uma arte para o Instagram.
+🎯 Let's create an Instagram artwork.
 
-Qual é o **tema** que você quer explorar hoje?
-Pode ser um tema geral (ex: "SEO para pequenas empresas"), uma área específica (ex: "automação com IA", "Google Search Console") ou qualquer assunto relevante para a audiência da GoodySEO.
+What **topic** do you want to explore today?
+It can be a broad topic (e.g., "SEO for small businesses"), a specific area (e.g., "AI automation", "Google Search Console"), or any subject relevant to the GoodySEO audience.
 
-Qual é o **período de pesquisa**?
-Exemplos: "últimas 24 horas", "última semana", "março de 2026".
+What is the **research time range**?
+Examples: "last 24 hours", "last week", "March 2026".
 
-Esta arte tem uma **task no ClickUp**? (opcional)
-Se sim, informe o ID da task para que o pipeline a feche automaticamente ao finalizar.
-Exemplos: `86ag7kzcf` — encontrado na URL `app.clickup.com/t/[ID]`
-Se não houver task, deixe em branco ou responda `skip`.
+Does this artwork have a **ClickUp task**? (optional)
+If so, provide the task ID so the pipeline can close it automatically when finished.
+Examples: `86ag7kzcf` — found in the URL `app.clickup.com/t/[ID]`
+If there is no task, leave it blank or reply `skip`.
 
-## Ação do Pipeline Runner
+## Pipeline Runner Action
 
-1. Receber o tema, período e task_id (se fornecido) do usuário
-2. Salvar em `output/intake-brief.md` no formato abaixo
-3. Avançar para o Step 02 (Pesquisadora — Busca de Insights)
+1. Receive the topic, time range, and task_id (if provided) from the user
+2. Save to `output/intake-brief.md` in the format below
+3. Advance to Step 02 (Researcher — Insight Search)
 
-## Formato de Salvamento
+## Save Format
 
 ```markdown
 # Intake Brief
 
-**Topic:** [tema fornecido pelo usuário]
-**Time Range:** [período fornecido pelo usuário]
-**ClickUp Task ID:** [task_id ou "skip"]
+**Topic:** [topic provided by the user]
+**Time Range:** [time range provided by the user]
+**ClickUp Task ID:** [task_id or "skip"]
 **Date:** YYYY-MM-DD
 ```

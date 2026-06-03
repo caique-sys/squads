@@ -1,121 +1,121 @@
 # Quality Criteria — Data Intelligence Hub
 
-## Critérios de Qualidade para Relatórios de Análise
+## Quality Criteria for Analysis Reports
 
-Este documento define os critérios que TODA análise produzida pelo Data Intelligence Hub
-deve satisfazer antes de ser entregue.
-
----
-
-## Checklist de Qualidade (obrigatório para o Revisor)
-
-### Estrutura e Completude
-
-- [ ] O sumário executivo contém exatamente 3 bullets com implicação de negócio
-- [ ] O sumário executivo pode ser lido de forma independente sem o relatório completo
-- [ ] Todas as seções do relatório padrão estão presentes (performance, insights, recomendações, metodologia)
-- [ ] As recomendações estão ordenadas por prioridade (P1 primeiro, P4 por último)
-- [ ] A seção de metodologia especifica período, fontes, modelos de atribuição e limitações
-
-### Precisão Métrica
-
-- [ ] Toda métrica tem pelo menos uma coluna de comparação (período anterior, benchmark, ou meta)
-- [ ] Todas as variações percentuais usam uma casa decimal consistentemente (ex: 12.3%, não "~12%")
-- [ ] Anomalias (>25% de variação) estão explicitamente sinalizadas como críticas
-- [ ] Nenhuma métrica é apresentada como número bruto sem contexto narrativo
-
-### Qualidade dos Insights
-
-- [ ] Cada insight contém: o que aconteceu + implicação para negócio + o que sugere
-- [ ] Nenhum insight começa com vague qualifiers ("significativo", "bom desempenho", "relativamente")
-- [ ] Todo insight tem nível de confiança atribuído (Alta/Média/Baixa) com justificativa
-- [ ] Máximo de 6 insights por relatório — prioridade sobre volume
-
-### Qualidade das Recomendações
-
-- [ ] Cada recomendação inclui todos os 5 campos: ação, impacto esperado, confiança, esforço, prioridade
-- [ ] Impacto esperado é quantificado onde possível (não "melhorar engajamento" mas "+15% ER estimado")
-- [ ] Mínimo de 3, máximo de 5 recomendações por relatório
-- [ ] Nenhuma recomendação propõe copiar o concorrente — toda recomendação deve articular diferenciação
-
-### Integridade Analítica
-
-- [ ] Correlação não é apresentada como causalidade em nenhum ponto do relatório
-- [ ] Dados de plataformas pagas são comparados com GA4 e a discrepância de atribuição é documentada
-- [ ] Outliers (picos, quedas extremas) são investigados e classificados: erro de dados / evento externo / tendência real
-- [ ] Fontes conflitantes (quando presentes) são ambas apresentadas com suas evidências
-
-### Formato
-
-- [ ] Todas as tabelas markdown renderizam corretamente com colunas consistentes
-- [ ] Nenhum qualificador vago: "significativo", "bom", "ruim", "adequado", "bastante", "relativamente"
-- [ ] Números de porcentagem e valores monetários têm unidades explícitas
-- [ ] O relatório não excede 2.500 palavras no corpo principal (metodologia e dados brutos podem ser apêndice)
+This document defines the criteria that EVERY analysis produced by the Data Intelligence Hub
+must satisfy before being delivered.
 
 ---
 
-## Escala de Pontuação de Qualidade
+## Quality Checklist (mandatory for the Reviewer)
 
-O Revisor pontua o relatório antes da aprovação final:
+### Structure and Completeness
 
-| Critério | Peso | Score (0-3) |
+- [ ] The executive summary contains exactly 3 bullets with a business implication
+- [ ] The executive summary can be read independently without the full report
+- [ ] All sections of the standard report are present (performance, insights, recommendations, methodology)
+- [ ] Recommendations are ordered by priority (P1 first, P4 last)
+- [ ] The methodology section specifies the period, sources, attribution models, and limitations
+
+### Metric Accuracy
+
+- [ ] Every metric has at least one comparison column (prior period, benchmark, or goal)
+- [ ] All percentage changes use one decimal place consistently (e.g., 12.3%, not "~12%")
+- [ ] Anomalies (>25% change) are explicitly flagged as critical
+- [ ] No metric is presented as a raw number without narrative context
+
+### Insight Quality
+
+- [ ] Each insight contains: what happened + the business implication + what it suggests
+- [ ] No insight begins with vague qualifiers ("significant", "good performance", "relatively")
+- [ ] Every insight has a confidence level assigned (High/Medium/Low) with justification
+- [ ] Maximum of 6 insights per report — priority over volume
+
+### Recommendation Quality
+
+- [ ] Each recommendation includes all 5 fields: action, expected impact, confidence, effort, priority
+- [ ] Expected impact is quantified where possible (not "improve engagement" but "+15% ER estimated")
+- [ ] Minimum of 3, maximum of 5 recommendations per report
+- [ ] No recommendation proposes copying a competitor — every recommendation must articulate differentiation
+
+### Analytical Integrity
+
+- [ ] Correlation is not presented as causation at any point in the report
+- [ ] Paid platform data is compared with GA4 and the attribution discrepancy is documented
+- [ ] Outliers (spikes, extreme drops) are investigated and classified: data error / external event / real trend
+- [ ] Conflicting sources (when present) are both presented with their evidence
+
+### Format
+
+- [ ] All markdown tables render correctly with consistent columns
+- [ ] No vague qualifiers: "significant", "good", "bad", "adequate", "quite", "relatively"
+- [ ] Percentage numbers and monetary values have explicit units
+- [ ] The report does not exceed 2,500 words in the main body (methodology and raw data can be an appendix)
+
+---
+
+## Quality Scoring Scale
+
+The Reviewer scores the report before final approval:
+
+| Criterion | Weight | Score (0-3) |
 |----------|------|-------------|
-| Estrutura e completude | 1x | 0=ausente, 1=parcial, 2=presente, 3=excelente |
-| Precisão métrica | 1.5x | 0=erros críticos, 1=imprecisões, 2=correto, 3=rigoroso |
-| Qualidade dos insights | 1.5x | 0=superficial, 1=descritivo, 2=interpretativo, 3=estratégico |
-| Qualidade das recomendações | 2x | 0=ausente, 1=genérico, 2=acionável, 3=preciso e priorizado |
-| Integridade analítica | 1x | 0=falhas graves, 1=imprecisões, 2=sólido, 3=impecável |
+| Structure and completeness | 1x | 0=absent, 1=partial, 2=present, 3=excellent |
+| Metric accuracy | 1.5x | 0=critical errors, 1=inaccuracies, 2=correct, 3=rigorous |
+| Insight quality | 1.5x | 0=superficial, 1=descriptive, 2=interpretive, 3=strategic |
+| Recommendation quality | 2x | 0=absent, 1=generic, 2=actionable, 3=precise and prioritized |
+| Analytical integrity | 1x | 0=serious failures, 1=inaccuracies, 2=solid, 3=impeccable |
 
-**Score mínimo para aprovação**: 80% do máximo possível (≥ 24 de 30 pontos ponderados)
+**Minimum score for approval**: 80% of the maximum possible (≥ 24 of 30 weighted points)
 
-**Score abaixo de 80%**: Retornar ao agente responsável com feedback específico e lista de falhas.
-
----
-
-## Thresholds de Rejeição Automática (Veto Conditions)
-
-O revisor DEVE rejeitar o relatório automaticamente se qualquer uma das seguintes condições for verdadeira:
-
-1. **Dados sem comparação**: qualquer tabela de métricas sem pelo menos uma coluna comparativa
-2. **Recomendações sem dados de suporte**: qualquer recomendação que não cita a métrica ou insight que a originou
-3. **Correlação apresentada como causalidade**: uso de "causou", "resultou em", "levou a" sem evidência de experimento controlado
-4. **Qualificadores vagos**: presença de "significativo", "bom desempenho", "razoável", "relativamente alto" sem dado numérico
-5. **Sugestão de imitar concorrente**: qualquer recomendação que propõe replicar o que um concorrente faz sem articular diferenciação
-6. **ROAS sem cruzamento**: relatório de tráfego pago que reporta ROAS apenas da plataforma sem cruzar com GA4
+**Score below 80%**: Return to the responsible agent with specific feedback and a list of failures.
 
 ---
 
-## Benchmarks de Referência por Canal
+## Automatic Rejection Thresholds (Veto Conditions)
+
+The reviewer MUST reject the report automatically if any of the following conditions is true:
+
+1. **Data without comparison**: any metrics table without at least one comparison column
+2. **Recommendations without supporting data**: any recommendation that does not cite the metric or insight that originated it
+3. **Correlation presented as causation**: use of "caused", "resulted in", "led to" without evidence from a controlled experiment
+4. **Vague qualifiers**: the presence of "significant", "good performance", "reasonable", "relatively high" without a numerical data point
+5. **Suggestion to imitate a competitor**: any recommendation that proposes replicating what a competitor does without articulating differentiation
+6. **ROAS without cross-reference**: a paid traffic report that reports platform-only ROAS without cross-referencing GA4
+
+---
+
+## Reference Benchmarks by Channel
 
 ### Social Media
 
-| Métrica | Abaixo da Média | Médio | Bom | Excelente |
+| Metric | Below Average | Average | Good | Excellent |
 |---------|----------------|-------|-----|-----------|
-| ER Instagram (by Reach, 10K-100K) | <1.5% | 1.5-3% | 3-6% | >6% |
-| ER LinkedIn (by Reach) | <2% | 2-4% | 4-7% | >7% |
-| Save Rate Instagram | <0.5% | 0.5-1.5% | 1.5-3% | >3% |
-| Follower Growth Rate (mensal) | <0.3% | 0.3-0.8% | 0.8-2% | >2% |
+| Instagram ER (by Reach, 10K-100K) | <1.5% | 1.5-3% | 3-6% | >6% |
+| LinkedIn ER (by Reach) | <2% | 2-4% | 4-7% | >7% |
+| Instagram Save Rate | <0.5% | 0.5-1.5% | 1.5-3% | >3% |
+| Follower Growth Rate (monthly) | <0.3% | 0.3-0.8% | 0.8-2% | >2% |
 
 ### Web (GA4)
 
-| Métrica | Abaixo | Médio | Bom | Excelente |
+| Metric | Below | Average | Good | Excellent |
 |---------|--------|-------|-----|-----------|
 | Engagement Rate | <40% | 40-55% | 55-70% | >70% |
-| Avg. Engagement Time (sessões) | <45s | 45s-2min | 2-4min | >4min |
-| Conversion Rate (leads B2B) | <1% | 1-3% | 3-5% | >5% |
+| Avg. Engagement Time (sessions) | <45s | 45s-2min | 2-4min | >4min |
+| Conversion Rate (B2B leads) | <1% | 1-3% | 3-5% | >5% |
 
 ### SEO (GSC)
 
-| Métrica | Abaixo | Médio | Bom | Excelente |
+| Metric | Below | Average | Good | Excellent |
 |---------|--------|-------|-----|-----------|
-| CTR Orgânico (posição #1) | <15% | 15-22% | 22-28% | >28% |
-| CTR Orgânico (posição #3-5) | <3% | 3-6% | 6-10% | >10% |
+| Organic CTR (position #1) | <15% | 15-22% | 22-28% | >28% |
+| Organic CTR (position #3-5) | <3% | 3-6% | 6-10% | >10% |
 
-### Tráfego Pago
+### Paid Traffic
 
-| Métrica | Abaixo | Médio | Bom | Excelente |
+| Metric | Below | Average | Good | Excellent |
 |---------|--------|-------|-----|-----------|
-| ROAS E-commerce | <2x | 2-3x | 3-5x | >5x |
-| CTR Google Search | <2% | 2-5% | 5-10% | >10% |
-| Quality Score Google | <4 | 5-6 | 7-8 | 9-10 |
-| CTR Meta Feed | <0.5% | 0.5-1% | 1-2.5% | >2.5% |
+| E-commerce ROAS | <2x | 2-3x | 3-5x | >5x |
+| Google Search CTR | <2% | 2-5% | 5-10% | >10% |
+| Google Quality Score | <4 | 5-6 | 7-8 | 9-10 |
+| Meta Feed CTR | <0.5% | 0.5-1% | 1-2.5% | >2.5% |

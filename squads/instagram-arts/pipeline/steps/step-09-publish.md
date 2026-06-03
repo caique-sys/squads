@@ -1,6 +1,6 @@
 ---
 step: "09"
-name: "Publicação no Instagram"
+name: "Instagram Publishing"
 type: agent
 agent: publisher
 tasks:
@@ -8,37 +8,37 @@ tasks:
 depends_on: step-08
 ---
 
-# Step 09: Paula Post — Publicação no Instagram
+# Step 09: Paula Post — Instagram Publishing
 
-## Para o Pipeline Runner
+## For the Pipeline Runner
 
-Executar a task da Paula Post em modo inline. Ela valida as specs técnicas, apresenta preview completo, aguarda confirmação explícita do usuário, e publica a arte no Instagram via Graph API.
+Run Paula Post's task in inline mode. She validates the technical specs, presents a full preview, waits for the user's explicit confirmation, and publishes the artwork to Instagram via the Graph API.
 
-## Inputs para este Step
+## Inputs for this Step
 
-- `output/art/art.png` → imagem PNG da arte (será convertida para JPEG)
-- `output/art-concept.md` → legenda completa + hashtags
+- `output/art/art.png` → artwork PNG image (will be converted to JPEG)
+- `output/art-concept.md` → full caption + hashtags
 
 ## Expected Outputs
 
-- `output/art/art.jpg` → imagem JPEG (convertida de PNG para publicação)
-- `output/publish-report.md` → resultado com URL do post
+- `output/art/art.jpg` → JPEG image (converted from PNG for publishing)
+- `output/publish-report.md` → result with post URL
 
 ## Execution Mode
 
-- **Modo:** Inline
+- **Mode:** Inline
 - **Skills:** instagram-publisher
 
-## Notas Técnicas
+## Technical Notes
 
-- Usar `media_type: IMAGE` (não CAROUSEL — este squad publica imagem única)
-- Converter PNG para JPEG com sips antes de qualquer upload
-- Upload via Cloudinary (cloud: <SEU_CLOUD_NAME>, preset: <SEU_UPLOAD_PRESET>)
-- Aguardar status FINISHED do container antes de publicar
+- Use `media_type: IMAGE` (not CAROUSEL — this squad publishes a single image)
+- Convert PNG to JPEG with sips before any upload
+- Upload via Cloudinary (cloud: <YOUR_CLOUD_NAME>, preset: <YOUR_UPLOAD_PRESET>)
+- Wait for the container's FINISHED status before publishing
 
 ## Quality Gate
 
-Após publicação:
-- [ ] publish-report.md existe com status PUBLICADO ou FALHOU
-- [ ] Se PUBLICADO: URL do post presente no relatório
-- [ ] Se FALHOU: erro detalhado e sugestão de correção presentes
+After publishing:
+- [ ] publish-report.md exists with status PUBLISHED or FAILED
+- [ ] If PUBLISHED: post URL present in the report
+- [ ] If FAILED: detailed error and suggested fix present

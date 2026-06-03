@@ -1,6 +1,6 @@
 id,name,icon,role,path,execution,skills
-researcher,Ângela Ângulo,🔍,Encontra e ranqueia insights e dados relevantes do nicho para virar arte,./agents/researcher.custom.md,subagent,"web_search,web_fetch"
-strategist,Sofia Estratégia,💡,Define o conceito visual e cria o copy completo da arte e da legenda,./agents/strategist.custom.md,inline,web_search
-art-director,Artur Arte,🎨,Cria a arte HTML/CSS de imagem única e renderiza via Playwright,./agents/art-director.custom.md,inline,"image-creator,image-fetcher"
-reviewer,Vera Veredito,✅,Avalia qualidade visual e do copy com foco no scroll-stop test de imagem única,./agents/reviewer.custom.md,inline,
-publisher,Paula Post,📤,Publica a arte aprovada no Instagram via Graph API,./agents/publisher.custom.md,inline,instagram-publisher
+researcher,Ângela Ângulo,🔍,Finds and ranks relevant niche insights and data to turn into artwork,./agents/researcher.custom.md,subagent,"web_search,web_fetch"
+strategist,Sofia Estratégia,💡,Defines the visual concept and writes the complete copy for the artwork and caption,./agents/strategist.custom.md,inline,web_search
+art-director,Artur Arte,🎨,Creates the single-image HTML/CSS artwork and renders it via Playwright,./agents/art-director.custom.md,inline,"image-creator,image-fetcher"
+reviewer,Vera Veredito,✅,Evaluates visual and copy quality with a focus on the single-image scroll-stop test,./agents/reviewer.custom.md,inline,
+publisher,Paula Post,📤,Publishes the approved artwork to Instagram via the Graph API,./agents/publisher.custom.md,inline,instagram-publisher
