@@ -1,38 +1,27 @@
 <!-- NOT CONFIGURED -->
 # Company Profile
 
-> This file is loaded on **every** squad run. It gives the agents company,
-> audience, and tone-of-voice context.
->
-> While it contains the `<!-- NOT CONFIGURED -->` marker above, OpenSquad triggers
-> the **onboarding** flow the first time you run `/opensquad`. You can fill it in
-> manually below, or let onboarding research your website and fill it in for you.
-
 ## Identity
-
-**Name:** <your company name>
-**Website:** <yourdomain.com>
-**Sector:** <your sector>
-**Tagline:** <your tagline>
+**Name:** JRPass (JR Pass)
+**Website:** jrpass.com
+**Sector:** Travel & tourism e-commerce — rail travel in Japan
+**Tagline:** Explore Japan by rail — the Japan Rail Pass, made simple.
 
 ## Description
-
-<Describe in 2-4 lines what the company does.>
+JRPass is an online retailer that sells the Japan Rail Pass and related Japan rail
+products to international travelers...
 
 ## Services
-
-- <service 1>
-- <service 2>
+- Japan Rail Pass (nationwide), Regional JR passes, Shinkansen seat reservations,
+  travel resources, pass delivery & e-ticket fulfillment
 
 ## Target Audience
-
-<Who your ideal clients are.>
+International tourists (mostly English-speaking, from Europe/Americas/Oceania),
+often first-time visitors to Japan...
 
 ## Tone of Voice
-
-- <e.g. direct, confident, professional>
-- <e.g. accessible language with technical authority>
+- Helpful, knowledgeable, reassuring; clear & jargon-free; trustworthy travel-expert warmth
 
 ## Social Media
+- Instagram: @jrpass
 
-- Instagram: <@yourhandle>
