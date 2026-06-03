@@ -1,0 +1,83 @@
+name: "Pipeline — Paid Traffic Strategy"
+version: "1.1.0"
+created: "2026-03-16"
+updated: "2026-03-17"
+squad: "paid-traffic"
+
+description: >
+  Pipeline de estratégia de tráfego pago: planejamento de campanha, construção de
+  audiências, briefing de criativos e otimização contínua.
+
+mode: "alta-performance"
+
+steps:
+  - id: step-01
+    name: "Briefing da Campanha"
+    type: checkpoint
+    file: steps/step-01-briefing.md
+
+  - id: step-02
+    name: "Estratégia de Campanha"
+    type: agent
+    agent: campaign-strategist
+    tasks:
+      - define-campaign-strategy
+      - set-kpis
+    file: steps/step-02-strategy.md
+    depends_on: step-01
+
+  - id: step-03
+    name: "Construção de Audiências"
+    type: agent
+    agent: audience-builder
+    tasks:
+      - build-audiences
+      - define-targeting
+    file: steps/step-03-audiences.md
+    depends_on: step-02
+
+  - id: step-04
+    name: "Briefing de Criativos"
+    type: agent
+    agent: creative-director
+    tasks:
+      - brief-creatives
+      - write-ad-copies
+    file: steps/step-04-creatives.md
+    depends_on: step-03
+
+  - id: step-05
+    name: "Aprovação da Campanha"
+    type: checkpoint
+    file: steps/step-05-approve.md
+    depends_on: step-04
+
+  - id: step-06
+    name: "Otimização e Performance"
+    type: agent
+    agent: optimizer
+    tasks:
+      - analyze-performance
+      - optimize-campaigns
+    file: steps/step-06-optimize.md
+    depends_on: step-05
+
+  - id: step-07
+    name: "Fechar Task no ClickUp"
+    type: agent
+    agent: pm
+    squad_integration: project-management
+    file: ../_shared/steps/step-close-task.md
+    depends_on: step-06
+
+checkpoints:
+  - step-01  # Briefing: objetivo, budget, prazo, plataforma, produto/serviço
+  - step-05  # Aprovação: estratégia, audiências e criativos antes de subir
+
+output:
+  artifacts:
+    - output/campaign-brief.md
+    - output/campaign-strategy.md
+    - output/audiences.md
+    - output/creative-brief.md
+    - output/performance-report.md

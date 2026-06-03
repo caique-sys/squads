@@ -1,0 +1,91 @@
+name: "Pipeline — Data Intelligence Hub"
+version: "1.1.0"
+created: "2026-03-15"
+updated: "2026-03-17"
+squad: "data-analyst"
+
+description: >
+  Pipeline completo de análise de dados de marketing digital.
+  Coleta dados de redes sociais, GA4/GSC, tráfego pago e competidores,
+  analisa com rigor estatístico e entrega estratégias acionáveis priorizadas.
+
+mode: "alta-performance"
+
+steps:
+  - id: step-01
+    name: "Definição do Foco da Análise"
+    type: checkpoint
+    file: steps/step-01-define-focus.md
+
+  - id: step-02
+    name: "Coleta de Dados Públicos e Benchmarks"
+    type: agent
+    agent: collector
+    tasks:
+      - collect-competitor-benchmarks
+      - collect-industry-standards
+    file: steps/step-02-collect-data.md
+    depends_on: step-01
+
+  - id: step-03
+    name: "Revisão dos Dados Coletados"
+    type: checkpoint
+    file: steps/step-03-review-data.md
+    depends_on: step-02
+
+  - id: step-04
+    name: "Análise de Performance e Insights"
+    type: agent
+    agent: analyst
+    tasks:
+      - analyze-performance
+      - benchmark-analysis
+    file: steps/step-04-analyze.md
+    depends_on: step-03
+
+  - id: step-05
+    name: "Geração de Estratégia"
+    type: agent
+    agent: strategist
+    tasks:
+      - build-strategy
+    file: steps/step-05-strategize.md
+    depends_on: step-04
+
+  - id: step-06
+    name: "Revisão de Qualidade"
+    type: agent
+    agent: reviewer
+    tasks:
+      - review-report
+    file: steps/step-06-review.md
+    depends_on: step-05
+    on_reject: step-04
+
+  - id: step-07
+    name: "Aprovação Final"
+    type: checkpoint
+    file: steps/step-07-final-approval.md
+    depends_on: step-06
+
+  - id: step-08
+    name: "Fechar Task no ClickUp"
+    type: agent
+    agent: pm
+    squad_integration: project-management
+    file: ../_shared/steps/step-close-task.md
+    depends_on: step-07
+
+checkpoints:
+  - step-01  # Foco: fontes de dados, período, objetivo
+  - step-03  # Validação: dados coletados estão completos?
+  - step-07  # Aprovação: relatório final aprovado?
+
+output:
+  artifacts:
+    - output/analysis-focus.md
+    - output/collected-data.md
+    - output/analysis-report.md
+    - output/strategy-brief.md
+    - output/review-feedback.md
+    - output/final-report.md

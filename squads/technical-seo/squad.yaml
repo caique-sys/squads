@@ -1,0 +1,55 @@
+name: "Technical SEO"
+code: "technical-seo"
+description: >
+  Time de SEO técnico especializado em identificar e corrigir erros que impedem
+  o crescimento orgânico. Analisa crawls do Screaming Frog, integra com Google
+  Search Console, identifica problemas de indexação, performance, estrutura e
+  implementa correções com precisão técnica.
+icon: "⚙️"
+version: "2.0.0"
+created: "2026-03-16"
+updated: "2026-06-03"
+mode: "alta-performance"
+
+company: "_opensquad/_memory/company.md"
+preferences: "_opensquad/_memory/preferences.md"
+memory: "_memory/memories.md"
+
+target_audience: "Clientes da GoodySEO com problemas técnicos de SEO"
+platform: "Google Search, Screaming Frog, Google Search Console"
+performance_mode: "alta-performance"
+
+skills:
+  - web_search
+  - web_fetch
+  - apify
+  - screaming-frog   # SEO Spider v24+ via MCP nativo (SSE 127.0.0.1:11435) — execução do crawl no Step 02
+
+integrations:
+  - screaming-frog   # MCP SSE local; requer app aberto + licença + Configuration > MCP Server habilitado
+
+agents:
+  - id: crawler
+    name: "Carlos Crawler"
+    icon: "🕷️"
+    custom: agents/crawler.custom.md
+
+  - id: gsc-analyst
+    name: "Giovana GSC"
+    icon: "📈"
+    custom: agents/gsc-analyst.custom.md
+
+  - id: fixer
+    name: "Felipe Fix"
+    icon: "🔧"
+    custom: agents/fixer.custom.md
+
+  - id: reporter
+    name: "Tereza Técnica"
+    icon: "📄"
+    custom: agents/reporter.custom.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+output_dir: output/

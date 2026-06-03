@@ -1,0 +1,108 @@
+name: "Pipeline — Fábrica de Artes"
+version: "1.1.0"
+created: "2026-03-14"
+updated: "2026-03-17"
+squad: "instagram-artes"
+
+description: >
+  Pipeline completo para transformar um tema em arte de imagem única publicada no Instagram.
+  5 checkpoints de controle garantem que o usuário aprova cada decisão crítica antes de avançar.
+
+mode: "alta-performance"
+
+steps:
+  - id: step-01
+    name: "Entrada de Conteúdo"
+    type: checkpoint
+    file: steps/step-01-input-content.md
+
+  - id: step-02
+    name: "Pesquisa de Insights"
+    type: agent
+    agent: researcher
+    tasks:
+      - find-and-rank-insights
+    file: steps/step-02-find-insights.md
+    depends_on: step-01
+
+  - id: step-03
+    name: "Seleção de Insight"
+    type: checkpoint
+    file: steps/step-03-select-insight.md
+    depends_on: step-02
+
+  - id: step-04
+    name: "Conceito Visual e Copy"
+    type: agent
+    agent: strategist
+    tasks:
+      - create-concept
+    file: steps/step-04-create-concept.md
+    depends_on: step-03
+
+  - id: step-05
+    name: "Aprovação do Conceito"
+    type: checkpoint
+    file: steps/step-05-approve-concept.md
+    depends_on: step-04
+
+  - id: step-06
+    name: "Criação da Arte"
+    type: agent
+    agent: art-director
+    tasks:
+      - create-art
+      - render-export
+    file: steps/step-06-create-art.md
+    depends_on: step-05
+
+  - id: step-07
+    name: "Aprovação da Arte"
+    type: checkpoint
+    file: steps/step-07-approve-art.md
+    depends_on: step-06
+
+  - id: step-08
+    name: "Revisão de Qualidade"
+    type: agent
+    agent: reviewer
+    optional: true
+    tasks:
+      - score-content
+    file: steps/step-08-review.md
+    depends_on: step-07
+
+  - id: step-09
+    name: "Publicação no Instagram"
+    type: agent
+    agent: publisher
+    tasks:
+      - validate-publish
+    file: steps/step-09-publish.md
+    depends_on: step-08
+
+  - id: step-10
+    name: "Fechar Task no ClickUp"
+    type: agent
+    agent: pm
+    squad_integration: project-management
+    file: ../_shared/steps/step-close-task.md
+    depends_on: step-09
+
+checkpoints:
+  - step-01  # Input: tema + período
+  - step-03  # Seleção de insight
+  - step-05  # Aprovação do conceito visual + copy
+  - step-07  # Aprovação da arte renderizada
+
+output:
+  artifacts:
+    - output/research-focus.md
+    - output/ranked-insights.yaml
+    - output/selected-insight.yaml
+    - output/art-concept.md
+    - output/art/art.html
+    - output/art/art.png
+    - output/art/art.jpg
+    - output/review-report.md
+    - output/publish-report.md

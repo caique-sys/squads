@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+
+# Runtime / per-run state
+**/state.json
+
+# Squad outputs are client work — never commit
+squads/*/output/*
+!squads/*/output/.gitkeep
+
+# Investigations (Sherlock profile analyses) are private
+squads/*/_investigations/
+
+# Secrets — never commit
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# Local tooling
+.venv/
+node_modules/
+.playwright-mcp/
+_opensquad/_browser_profile/

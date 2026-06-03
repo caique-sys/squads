@@ -1,0 +1,57 @@
+name: "Data Intelligence Hub"
+code: "data-analyst"
+description: >
+  O melhor especialista em análise de dados de marketing digital.
+  Analisa dados de redes sociais, performance de site (GA4/GSC),
+  tráfego pago (Google Ads/Meta Ads) e competidores para gerar
+  estratégias com acurácia baseadas em evidências.
+icon: "📊"
+version: "1.0.0"
+created: "2026-03-15"
+mode: "alta-performance"
+
+company: "_opensquad/_memory/company.md"
+preferences: "_opensquad/_memory/preferences.md"
+memory: "_memory/memories.md"
+
+target_audience: "Times de marketing e agências que precisam de insights acionáveis baseados em dados"
+platform: "Multi-source: Social Media, GA4, GSC, Google Ads, Meta Ads"
+performance_mode: "alta-performance"
+
+skills:
+  - web_search
+  - web_fetch
+  - seo-content-writer
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+agents:
+  - id: collector
+    name: "Cláudia Coleta"
+    icon: "📥"
+    path: agents/collector.agent.md
+
+  - id: analyst
+    name: "Murilo Métricas"
+    icon: "📊"
+    path: agents/analyst.agent.md
+
+  - id: strategist
+    name: "Beatriz Bússola"
+    icon: "🎯"
+    path: agents/strategist.agent.md
+
+  - id: reviewer
+    name: "Renata Revisão"
+    icon: "✅"
+    path: agents/reviewer.agent.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+output_dir: output/
