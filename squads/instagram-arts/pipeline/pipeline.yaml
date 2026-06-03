@@ -2,7 +2,7 @@ name: "Pipeline — Fábrica de Artes"
 version: "1.1.0"
 created: "2026-03-14"
 updated: "2026-03-17"
-squad: "instagram-artes"
+squad: "instagram-arts"
 
 description: >
   Pipeline completo para transformar um tema em arte de imagem única publicada no Instagram.

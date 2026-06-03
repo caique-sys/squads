@@ -102,8 +102,8 @@ You should see the 5 squads listed.
    | Squad | Needs | Credentials? |
    |-------|-------|--------------|
    | data-analyst | `web_search`, `web_fetch`, `seo-content-writer` | none required |
-   | instagram-artes | + `image-creator`, `instagram-publisher` | Instagram Graph API + a CDN (e.g. Cloudinary) — **your** keys |
-   | instagram-carrossel | + `image-creator`, `instagram-publisher` | same as above |
+   | instagram-arts | + `image-creator`, `instagram-publisher` | Instagram Graph API + a CDN (e.g. Cloudinary) — **your** keys |
+   | instagram-carousel | + `image-creator`, `instagram-publisher` | same as above |
    | paid-traffic | `web_search`, `web_fetch` | ad-account access in-session |
    | technical-seo | + `apify`, `screaming-frog` | Screaming Frog v24+ (local MCP) + Apify key |
 
@@ -118,7 +118,7 @@ You should see the 5 squads listed.
 /opensquad run <squad-name>
 ```
 
-Examples: `/opensquad run technical-seo`, `/opensquad run instagram-carrossel`.
+Examples: `/opensquad run technical-seo`, `/opensquad run instagram-carousel`.
 
 The squad will:
 1. Load the JRPass company context automatically.

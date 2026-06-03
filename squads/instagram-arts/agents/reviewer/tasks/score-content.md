@@ -10,7 +10,7 @@ output:
 
 # Score Content
 
-Avalia a qualidade da arte e da legenda com base nos critérios ponderados do squad instagram-artes. Entrega nota final, feedback por critério, e recomendação de aprovação ou rejeição.
+Avalia a qualidade da arte e da legenda com base nos critérios ponderados do squad instagram-arts. Entrega nota final, feedback por critério, e recomendação de aprovação ou rejeição.
 
 ## Process
 

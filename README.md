@@ -10,8 +10,8 @@ whole workflow — from research to delivery.
 | Squad | What it does | Steps | Agents |
 |-------|--------------|:-----:|:------:|
 | [`data-analyst`](#1-data-analyst) | Digital-marketing data analysis (social, GA4/GSC, paid ads, competitors) → evidence-based strategy | 8 | 4 |
-| [`instagram-artes`](#2-instagram-artes) | Turns niche insights into single-image art (infographic, stat card, quote card) and publishes | 10 | 5 |
-| [`instagram-carrossel`](#3-instagram-carrossel) | Turns a text/news item into a didactic Instagram carousel and publishes via API | 14 | 5 |
+| [`instagram-arts`](#2-instagram-arts) | Turns niche insights into single-image art (infographic, stat card, quote card) and publishes | 10 | 5 |
+| [`instagram-carousel`](#3-instagram-carousel) | Turns a text/news item into a didactic Instagram carousel and publishes via API | 14 | 5 |
 | [`paid-traffic`](#4-paid-traffic) | Paid-traffic strategy & management (Google Ads / Meta Ads): campaigns, audiences, creatives, optimization | 7 | 4 |
 | [`technical-seo`](#5-technical-seo) | Technical SEO audit: crawl (Screaming Frog), Google Search Console, prioritization, fixes | 8 | 4 |
 
@@ -47,8 +47,8 @@ Copy the squad folders into your workspace:
 ```bash
 # from the root of this repository
 cp -R squads/data-analyst        /path/to/your-workspace/squads/
-cp -R squads/instagram-artes     /path/to/your-workspace/squads/
-cp -R squads/instagram-carrossel /path/to/your-workspace/squads/
+cp -R squads/instagram-arts     /path/to/your-workspace/squads/
+cp -R squads/instagram-carousel /path/to/your-workspace/squads/
 cp -R squads/paid-traffic        /path/to/your-workspace/squads/
 cp -R squads/technical-seo       /path/to/your-workspace/squads/
 
@@ -113,7 +113,7 @@ Examples:
 
 ```
 /opensquad run data-analyst
-/opensquad run instagram-carrossel
+/opensquad run instagram-carousel
 /opensquad run technical-seo
 ```
 
@@ -124,8 +124,8 @@ Examples:
 | Squad | Required skills / integrations | Notes |
 |-------|-------------------------------|-------|
 | data-analyst | `web_search`, `web_fetch`, `seo-content-writer` | No mandatory external credentials |
-| instagram-artes | `web_search`, `web_fetch`, `image-creator`, `instagram-publisher` | Publishing needs Instagram Graph API + a CDN (e.g. Cloudinary) — configure with **your** keys |
-| instagram-carrossel | `web_search`, `web_fetch`, `image-creator`, `instagram-publisher` | Same as above; renders HTML→image |
+| instagram-arts | `web_search`, `web_fetch`, `image-creator`, `instagram-publisher` | Publishing needs Instagram Graph API + a CDN (e.g. Cloudinary) — configure with **your** keys |
+| instagram-carousel | `web_search`, `web_fetch`, `image-creator`, `instagram-publisher` | Same as above; renders HTML→image |
 | paid-traffic | `web_search`, `web_fetch` | Ad-account access is handled in partnership with the user |
 | technical-seo | `web_search`, `web_fetch`, `apify`, `screaming-frog` | Screaming Frog v24+ via local MCP (SSE at `127.0.0.1:11435`); requires the app open + license + *Configuration → MCP Server* enabled |
 
@@ -148,7 +148,7 @@ evidence-based strategy.
 - **Checkpoints:** analysis focus, data validation, report approval
 - **Output:** analysis report + prioritized strategy brief
 
-### 2. instagram-artes
+### 2. instagram-arts
 Turns niche trends and data into **single-image art** (infographics, stat cards,
 tip cards, quote cards) — from theme to publication.
 
@@ -157,7 +157,7 @@ tip cards, quote cards) — from theme to publication.
 - **Requires:** `image-creator`, `instagram-publisher` (Graph API + CDN with your keys)
 - **Output:** creatives (HTML + image) + feed/story captions
 
-### 3. instagram-carrossel
+### 3. instagram-carousel
 Turns any text or news item into a **didactic, visual carousel** with automatic
 publishing via API.
 
@@ -197,8 +197,8 @@ with Screaming Frog crawling and Google Search Console integration.
 └── squads/
     ├── _shared/steps/        # shared step (task close-out)
     ├── data-analyst/
-    ├── instagram-artes/
-    ├── instagram-carrossel/
+    ├── instagram-arts/
+    ├── instagram-carousel/
     ├── paid-traffic/
     └── technical-seo/
         ├── squad.yaml         # definition (pipeline + agent party)

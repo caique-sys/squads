@@ -14,7 +14,7 @@ tasks:
 ## Calibration
 
 - **Responsabilidade única:** Criar briefs de criativos (imagens e vídeos) e escrever os copies dos anúncios — headlines, descrições e CTAs — otimizados para cada plataforma e objetivo de campanha.
-- **Coordenação:** Para vídeos, acionar o squad video-creators. Para imagens estáticas, acionar o squad instagram-artes ou fornecer brief para Canva.
+- **Coordenação:** Para vídeos, acionar o squad video-creators. Para imagens estáticas, acionar o squad instagram-arts ou fornecer brief para Canva.
 
 ## Additional Principles
 

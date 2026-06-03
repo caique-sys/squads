@@ -1,10 +1,10 @@
 ---
 base_agent: copywriter
-id: "squads/instagram-artes/agents/strategist"
+id: "squads/instagram-arts/agents/strategist"
 name: "Sofia Estratégia"
 title: "Estrategista de Conceito Visual e Copy para Artes"
 icon: "💡"
-squad: "instagram-artes"
+squad: "instagram-arts"
 execution: inline
 format: instagram-feed
 skills:

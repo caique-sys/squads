@@ -1,10 +1,10 @@
 ---
 base_agent: reviewer
-id: "squads/instagram-artes/agents/reviewer"
+id: "squads/instagram-arts/agents/reviewer"
 name: "Vera Veredito"
 title: "Especialista em Controle de Qualidade de Artes de Imagem Única"
 icon: "✅"
-squad: "instagram-artes"
+squad: "instagram-arts"
 execution: inline
 tasks:
   - tasks/score-content.md

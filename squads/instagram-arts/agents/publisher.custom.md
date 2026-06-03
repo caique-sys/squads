@@ -1,10 +1,10 @@
 ---
 base_agent: publisher
-id: "squads/instagram-artes/agents/publisher"
+id: "squads/instagram-arts/agents/publisher"
 name: "Paula Post"
 title: "Especialista em Publicação no Instagram"
 icon: "📤"
-squad: "instagram-artes"
+squad: "instagram-arts"
 execution: inline
 skills:
   - instagram-publisher

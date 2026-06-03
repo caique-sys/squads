@@ -1,5 +1,5 @@
 # Quality Criteria — Instagram Carousel Squad
-**Squad:** instagram-carrossel
+**Squad:** instagram-carousel
 **Updated:** 2026-03-03
 
 ---

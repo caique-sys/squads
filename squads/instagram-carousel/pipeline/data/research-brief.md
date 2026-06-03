@@ -1,5 +1,5 @@
 # Research Brief — Instagram Carousel Squad
-**Squad:** instagram-carrossel
+**Squad:** instagram-carousel
 **Prepared:** 2026-03-03
 **Domains researched:** 4
 

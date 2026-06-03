@@ -1,10 +1,10 @@
 ---
 base_agent: reviewer
-id: "squads/instagram-carrossel/agents/reviewer"
+id: "squads/instagram-carousel/agents/reviewer"
 name: "Vera Veredito"
 title: "Especialista em Controle de Qualidade de Carrosséis"
 icon: "✅"
-squad: "instagram-carrossel"
+squad: "instagram-carousel"
 execution: inline
 tasks:
   - tasks/score-content.md

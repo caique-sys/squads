@@ -1,10 +1,10 @@
 ---
 base_agent: researcher
-id: "squads/instagram-artes/agents/researcher"
+id: "squads/instagram-arts/agents/researcher"
 name: "Ângela Ângulo"
 title: "Especialista em Pesquisa e Curadoria de Insights"
 icon: "🔍"
-squad: "instagram-artes"
+squad: "instagram-arts"
 execution: subagent
 skills:
   - web_search

@@ -26,7 +26,7 @@ tasks:
 5. **Impression Share (Google)** — abaixo de 60% com budget disponível = aumentar lance ou melhorar quality score
 
 ### Decisões de otimização por contexto
-- **CPA alto + CTR baixo:** problema de criativo → acionar squad video-creators ou instagram-artes
+- **CPA alto + CTR baixo:** problema de criativo → acionar squad video-creators ou instagram-arts
 - **CPA alto + CTR OK + baixa conversão no site:** problema de landing page → acionar technical-seo
 - **CPA alto + tudo OK:** audiência errada → revisar segmentação com audience-builder
 - **ROAS ótimo:** escalar budget gradualmente (máximo +20%/dia no Meta para não resetar aprendizado)

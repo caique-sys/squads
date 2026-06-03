@@ -1,10 +1,10 @@
 ---
 base_agent: copywriter
-id: "squads/instagram-carrossel/agents/copywriter"
+id: "squads/instagram-carousel/agents/copywriter"
 name: "Carlos Carrossel"
 title: "Estrategista de Conteúdo e Copy de Carrossel"
 icon: "✍️"
-squad: "instagram-carrossel"
+squad: "instagram-carousel"
 execution: inline
 format: instagram-feed
 skills:

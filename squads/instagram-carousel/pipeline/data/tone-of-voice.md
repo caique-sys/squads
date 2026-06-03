@@ -1,5 +1,5 @@
 # Tone of Voice — Instagram Carousel Squad
-**Squad:** instagram-carrossel
+**Squad:** instagram-carousel
 **Marca:** Comunidade Sem Codar
 **Aprovado em:** 2026-03-03
 

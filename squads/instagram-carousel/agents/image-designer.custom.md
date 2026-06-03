@@ -1,10 +1,10 @@
 ---
 base_agent: image-designer
-id: "squads/instagram-carrossel/agents/image-designer"
+id: "squads/instagram-carousel/agents/image-designer"
 name: "Davi Design"
 title: "Especialista em Design Visual Bold & Colorido"
 icon: "🎨"
-squad: "instagram-carrossel"
+squad: "instagram-carousel"
 execution: inline
 skills:
   - image-creator

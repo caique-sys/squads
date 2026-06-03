@@ -1,10 +1,10 @@
 ---
 base_agent: image-designer
-id: "squads/instagram-artes/agents/art-director"
+id: "squads/instagram-arts/agents/art-director"
 name: "Artur Arte"
 title: "Especialista em Design Visual de Imagem Única para Instagram"
 icon: "🎨"
-squad: "instagram-artes"
+squad: "instagram-arts"
 execution: inline
 skills:
   - image-creator
