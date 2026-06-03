@@ -32,9 +32,9 @@ whole workflow — from research to delivery.
    - The core folder `_opensquad/core/` (Architect, Pipeline Runner, Skills Engine).
    - The skills referenced by the squads (see [Required skills](#required-skills--integrations-per-squad)).
 
-   If you don't have an OpenSquad workspace yet, ask the account owner for the base
-   setup (the engine and skills are distributed separately because they contain
-   integrations with credentials).
+   If you don't have an OpenSquad workspace yet, follow the **[SETUP.md](SETUP.md)**
+   guide — it walks you through installing Claude Code, assembling the workspace
+   (engine + skills), configuring, and running your first squad, step by step.
 
 ---
 

@@ -1,38 +1,44 @@
-<!-- NOT CONFIGURED -->
 # Company Profile
 
 > This file is loaded on **every** squad run. It gives the agents company,
 > audience, and tone-of-voice context.
->
-> While it contains the `<!-- NOT CONFIGURED -->` marker above, OpenSquad triggers
-> the **onboarding** flow the first time you run `/opensquad`. You can fill it in
-> manually below, or let onboarding research your website and fill it in for you.
 
 ## Identity
 
-**Name:** <your company name>
-**Website:** <yourdomain.com>
-**Sector:** <your sector>
-**Tagline:** <your tagline>
+**Name:** JRPass (JR Pass)
+**Website:** jrpass.com
+**Sector:** Travel & tourism e-commerce — rail travel in Japan
+**Tagline:** Explore Japan by rail — the Japan Rail Pass, made simple.
 
 ## Description
 
-<Describe in 2-4 lines what the company does.>
+JRPass is an online retailer that sells the Japan Rail Pass and related Japan rail
+products to international travelers. It helps tourists plan and book affordable,
+unlimited train travel across Japan — from Shinkansen bullet trains to regional
+lines — handling the pass purchase, delivery, and trip-planning guidance end to end.
 
 ## Services
 
-- <service 1>
-- <service 2>
+- **Japan Rail Pass (nationwide)** — 7/14/21-day unlimited JR network passes
+- **Regional JR passes** — area-specific passes (e.g. JR East, West, Kyushu)
+- **Seat reservations & Shinkansen support** — help booking reserved seats on bullet trains
+- **Travel resources** — itineraries, route guides, and how-to content for first-time visitors to Japan
+- **Pass delivery & e-ticket fulfillment** — international shipping and digital options
 
 ## Target Audience
 
-<Who your ideal clients are.>
+International tourists planning a trip to Japan — primarily English-speaking
+independent travelers from Europe, the Americas, and Oceania. Often first-time
+visitors who want a cost-effective, flexible way to travel between cities and need
+clear, trustworthy guidance to navigate Japan's rail system with confidence.
 
 ## Tone of Voice
 
-- <e.g. direct, confident, professional>
-- <e.g. accessible language with technical authority>
+- Helpful, knowledgeable, and reassuring — especially for first-time Japan travelers
+- Clear and jargon-free; explains rail logistics simply and accurately
+- Trustworthy and professional, with the warmth of an enthusiastic travel expert
+- Inspiring wanderlust while staying practical and honest about value and options
 
 ## Social Media
 
-- Instagram: <@yourhandle>
+- Instagram: @jrpass
